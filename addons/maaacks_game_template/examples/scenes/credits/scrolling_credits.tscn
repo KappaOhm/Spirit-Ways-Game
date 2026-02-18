@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://t2dui8ppm3a4"]
 
-[ext_resource type="Texture2D" uid="uid://led8hu8ajjmn" path="res://creditos.png" id="2_kq2mx"]
 [ext_resource type="PackedScene" uid="uid://bfvsqg5fi2ja0" path="res://addons/maaacks_game_template/examples/scenes/credits/credits_label.tscn" id="3_fbdex"]
 [ext_resource type="Script" uid="uid://bnub0cq2y0deh" path="res://addons/maaacks_game_template/examples/scenes/credits/scrolling_credits.gd" id="4"]
 
@@ -13,19 +12,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=96845507]
-layout_mode = 0
-offset_right = 1281.0
-offset_bottom = 719.0
-texture = ExtResource("2_kq2mx")
-expand_mode = 1
-
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1039720129]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-scroll_vertical = 1472
+scroll_vertical = 74
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
