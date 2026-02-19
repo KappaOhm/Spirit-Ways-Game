@@ -1,20 +1,31 @@
 [gd_scene format=3 uid="uid://ck74pbk747v5r"]
 
 [ext_resource type="Script" uid="uid://3bd6350v3ux5" path="res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level.gd" id="1_awc2m"]
-[ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_game_template/base/nodes/utilities/capture_focus.gd" id="2_v57fp"]
-[ext_resource type="Script" uid="uid://dvewqdtaf68y8" path="res://addons/maaacks_game_template/examples/scenes/game_scene/input_display_label.gd" id="3_nsv34"]
-[ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="4_e3xq8"]
-[ext_resource type="PackedScene" uid="uid://crcpowss0envr" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_1.tscn" id="5_xbaqx"]
+[ext_resource type="Texture2D" uid="uid://bwek021heb83a" path="res://sprites/back_lvl_1.png" id="2_xbaqx"]
+[ext_resource type="PackedScene" uid="uid://ovjq5oev4rmm" path="res://soul/soul.tscn" id="3_2ey7n"]
+[ext_resource type="Script" uid="uid://cqq4mkrtsep5w" path="res://world/world.gd" id="3_xbaqx"]
+[ext_resource type="PackedScene" uid="uid://j4n0vtfrpc6y" path="res://actors/actor.tscn" id="4_e3xq8"]
+[ext_resource type="Script" uid="uid://pr360oagdbm2" path="res://camera/camera.gd" id="5_e3xq8"]
+[ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
+[ext_resource type="PackedScene" uid="uid://ceosghqutgxop" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_2.tscn" id="8_ic8rr"]
 
-[node name="Level1" type="Control" unique_id=235822082]
+[node name="Level1" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "intro_from", "intro_to", "soul")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 4720.0
+offset_bottom = 2020.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_awc2m")
 next_level_path = "res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level_2.tscn"
+intro_duration = 5.5
+camera_rig = NodePath("World/CameraRig")
+intro_from = NodePath("World/Markers/Marker1")
+intro_to = NodePath("World/Markers/Marker2")
+soul = NodePath("World/Soul")
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]
 unique_name_in_owner = true
@@ -24,78 +35,47 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+mouse_filter = 2
+color = Color(0.63955367, 0.52889365, 0.66196525, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1051608179]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
+[node name="World" type="Node2D" parent="." unique_id=1168974750 node_paths=PackedStringArray("camera_rig")]
+script = ExtResource("3_xbaqx")
+camera_rig = NodePath("CameraRig")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1696412727]
-layout_mode = 2
-theme_override_constants/separation = 16
+[node name="Background" type="Sprite2D" parent="World" unique_id=1713924707]
+texture = ExtResource("2_xbaqx")
+centered = false
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1771422232]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Example Level #1"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Soul" parent="World" unique_id=180562038 instance=ExtResource("3_2ey7n")]
+position = Vector2(296, 2379)
+scale = Vector2(5, 5)
+max_speed = 600.0
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1105591262]
-layout_mode = 2
+[node name="Actor" parent="World" unique_id=1578154486 instance=ExtResource("4_e3xq8")]
+position = Vector2(1470, 1990)
+scale = Vector2(3, 3)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=580896160]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 32
-script = ExtResource("2_v57fp")
+[node name="Markers" type="Node2D" parent="World" unique_id=64962265]
+visible = false
 
-[node name="LoseButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1120638699]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Lose"
+[node name="Marker1" type="Marker2D" parent="World/Markers" unique_id=866335830]
 
-[node name="WinButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1019168185]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Win"
+[node name="Marker2" type="Marker2D" parent="World/Markers" unique_id=1846997022]
+position = Vector2(0, 2740)
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1186288776]
-layout_mode = 2
+[node name="CameraRig" type="Node2D" parent="World" unique_id=356133625 node_paths=PackedStringArray("camera", "background_sprite")]
+script = ExtResource("5_e3xq8")
+camera = NodePath("Camera2D")
+background_sprite = NodePath("../Background")
+follow_lerp_speed = 2.0
+locked_lerp_speed = 2.0
+locked_zoom = Vector2(0.6, 0.6)
+follow_zoom = Vector2(0.8, 0.8)
 
-[node name="TutorialButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=501380068]
-layout_mode = 2
-text = "Tutorial"
+[node name="Camera2D" type="Camera2D" parent="World/CameraRig" unique_id=1733688219]
+limit_enabled = false
 
-[node name="InputDisplayLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=743402689]
-layout_mode = 2
-size_flags_horizontal = 3
-horizontal_alignment = 1
-script = ExtResource("3_nsv34")
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1165919418]
-layout_mode = 2
-text = "Change Level Color: "
-
-[node name="ColorPickerButton" type="ColorPickerButton" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2109296008]
+[node name="TutorialManager" type="Node" parent="." unique_id=169414830]
 unique_name_in_owner = true
-layout_mode = 2
-text = "Change Color"
-
-[node name="TutorialManager" type="Node" parent="." unique_id=928060640]
-unique_name_in_owner = true
-script = ExtResource("4_e3xq8")
-tutorial_scenes = Array[PackedScene]([ExtResource("5_xbaqx")])
-
-[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/LoseButton" to="." method="_on_lose_button_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/WinButton" to="." method="_on_win_button_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/TutorialButton" to="." method="_on_tutorial_button_pressed"]
-[connection signal="color_changed" from="MarginContainer/VBoxContainer/HBoxContainer2/ColorPickerButton" to="." method="_on_color_picker_button_color_changed"]
+script = ExtResource("7_j40lb")
+tutorial_scenes = Array[PackedScene]([ExtResource("8_ic8rr")])
