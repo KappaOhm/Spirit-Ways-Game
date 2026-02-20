@@ -6,6 +6,11 @@
 [ext_resource type="Script" uid="uid://cqq4mkrtsep5w" path="res://world/world.gd" id="3_xbaqx"]
 [ext_resource type="PackedScene" uid="uid://j4n0vtfrpc6y" path="res://actors/actor.tscn" id="4_e3xq8"]
 [ext_resource type="Script" uid="uid://pr360oagdbm2" path="res://camera/camera.gd" id="5_e3xq8"]
+[ext_resource type="Script" uid="uid://sm71ksdoedxk" path="res://movement controller/movement_controller.gd" id="5_g4os0"]
+[ext_resource type="Texture2D" uid="uid://defqhhdq78onv" path="res://sprites/rabbit.png" id="5_is4cv"]
+[ext_resource type="Script" uid="uid://cav2oeoljt2mr" path="res://animations/scripted_waypoint.gd" id="6_is4cv"]
+[ext_resource type="Texture2D" uid="uid://wrl8go6tlhw4" path="res://sprites/snail.png" id="7_3xdoi"]
+[ext_resource type="Script" uid="uid://c3oa53r66ubaw" path="res://animations/scripted_possession.gd" id="7_i7uqc"]
 [ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
 [ext_resource type="PackedScene" uid="uid://ceosghqutgxop" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_2.tscn" id="8_ic8rr"]
 
@@ -19,7 +24,13 @@ size = Vector2(1129, 56)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ic8rr"]
 
-[node name="Level1" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "intro_from", "intro_to", "soul")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1har"]
+size = Vector2(2118, 1310)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ic8rr"]
+size = Vector2(1658.5, 1313)
+
+[node name="Level1" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "intro_from", "intro_to", "soul", "camera_regions")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,12 +42,12 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_awc2m")
 next_level_path = "res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level_2.tscn"
-intro_duration = 1.0
-intro_zoom = Vector2(0.6, 0.6)
+intro_duration = 0.0
 camera_rig = NodePath("World/CameraRig")
 intro_from = NodePath("World/Markers/Marker1")
 intro_to = NodePath("World/Markers/Marker2")
 soul = NodePath("World/Soul")
+camera_regions = NodePath("World/CameraRegions")
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]
 unique_name_in_owner = true
@@ -47,7 +58,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.63955367, 0.52889365, 0.66196525, 1)
+color = Color(0.44888037, 0.6152626, 0.56138664, 1)
 
 [node name="World" type="Node2D" parent="." unique_id=1168974750 node_paths=PackedStringArray("camera_rig")]
 script = ExtResource("3_xbaqx")
@@ -57,28 +68,69 @@ camera_rig = NodePath("CameraRig")
 texture = ExtResource("2_xbaqx")
 centered = false
 
-[node name="WorldCollisionExample" type="StaticBody2D" parent="World" unique_id=886124908]
+[node name="WorldCollision" type="StaticBody2D" parent="World" unique_id=886124908]
 position = Vector2(1978, 2112)
+scale = Vector2(2.7599976, 1)
 collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_j40lb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WorldCollisionExample" unique_id=1172648073]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WorldCollision" unique_id=1172648073]
 shape = SubResource("RectangleShape2D_j40lb")
 metadata/_edit_lock_ = true
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="World/WorldCollisionExample" unique_id=1334098630]
+[node name="MeshInstance2D" type="MeshInstance2D" parent="World/WorldCollision" unique_id=1334098630]
 scale = Vector2(1134.1, -55.6605)
 mesh = SubResource("BoxMesh_ic8rr")
 metadata/_edit_lock_ = true
 
-[node name="Actor" parent="World" unique_id=1578154486 instance=ExtResource("4_e3xq8")]
-position = Vector2(1470, 1990)
-scale = Vector2(3, 3)
-
-[node name="Soul" parent="World" unique_id=180562038 instance=ExtResource("3_2ey7n")]
-position = Vector2(296, 2379)
+[node name="Soul" parent="World" unique_id=472843395 instance=ExtResource("3_2ey7n")]
+position = Vector2(296.00003, 2379)
 scale = Vector2(5, 5)
 max_speed = 600.0
+
+[node name="Rabbit" parent="World" unique_id=1578154486 instance=ExtResource("4_e3xq8")]
+position = Vector2(1470, 1990)
+scale = Vector2(3, 3)
+actor_texture = ExtResource("5_is4cv")
+actor_scale = Vector2(0.02, 0.02)
+
+[node name="Movement" type="Node" parent="World/Rabbit" unique_id=1683857905]
+script = ExtResource("5_g4os0")
+
+[node name="Snail" parent="World" unique_id=180562038 instance=ExtResource("4_e3xq8")]
+position = Vector2(1785, 2464)
+actor_texture = ExtResource("7_3xdoi")
+actor_scale = Vector2(0.07, 0.07)
+
+[node name="ScriptedPath" type="Node2D" parent="World/Snail" unique_id=1303889551]
+
+[node name="P1" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=861829307]
+script = ExtResource("6_is4cv")
+
+[node name="P2" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=834543447]
+script = ExtResource("6_is4cv")
+
+[node name="ScriptedPossession" type="Node" parent="World/Snail" unique_id=414890704 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../ScriptedPath")
+
+[node name="CameraRegions" type="Node2D" parent="World" unique_id=1243428056]
+
+[node name="RegionA" type="Area2D" parent="World/CameraRegions" unique_id=1078874288]
+position = Vector2(1438, 2065)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionA" unique_id=379642252]
+position = Vector2(-374, 17)
+shape = SubResource("RectangleShape2D_e1har")
+metadata/_edit_lock_ = true
+
+[node name="RegionB" type="Area2D" parent="World/CameraRegions" unique_id=1084390244]
+position = Vector2(3563, 2022)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionB" unique_id=991780028]
+position = Vector2(-593.25, 58.5)
+shape = SubResource("RectangleShape2D_ic8rr")
+metadata/_edit_lock_ = true
 
 [node name="Markers" type="Node2D" parent="World" unique_id=64962265]
 visible = false
@@ -88,7 +140,8 @@ visible = false
 [node name="Marker2" type="Marker2D" parent="World/Markers" unique_id=1846997022]
 position = Vector2(0, 2740)
 
-[node name="CameraRig" type="Node2D" parent="World" unique_id=356133625 node_paths=PackedStringArray("camera", "background_sprite")]
+[node name="CameraRig" type="Node2D" parent="World" unique_id=356133625 node_paths=PackedStringArray("camera", "background_sprite", "fade_rect")]
+visible = false
 script = ExtResource("5_e3xq8")
 camera = NodePath("Camera2D")
 background_sprite = NodePath("../Background")
@@ -96,9 +149,21 @@ follow_lerp_speed = 2.0
 locked_lerp_speed = 2.0
 locked_zoom = Vector2(0.6, 0.6)
 follow_zoom = Vector2(0.8, 0.8)
+fade_rect = NodePath("FadeLayer/FadeRect")
 
 [node name="Camera2D" type="Camera2D" parent="World/CameraRig" unique_id=1733688219]
 limit_enabled = false
+
+[node name="FadeLayer" type="CanvasLayer" parent="World/CameraRig" unique_id=1701662951]
+
+[node name="FadeRect" type="ColorRect" parent="World/CameraRig/FadeLayer" unique_id=1140225096]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
 [node name="TutorialManager" type="Node" parent="." unique_id=169414830]
 unique_name_in_owner = true

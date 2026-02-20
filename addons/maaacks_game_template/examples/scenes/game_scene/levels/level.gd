@@ -18,10 +18,24 @@ var level_state: LevelStateExample
 
 @export var soul: Soul  # assign World/Soul in inspector
 
+# Camera regions (assign World/CameraRegions)
+@export var camera_regions: Node2D
+
+# Region switching frequency
+@export var region_update_hz: float = 10.0 # 0 = every frame
+
 var input_enabled: bool = false
 var possessed_actor: PossessableActor = null
 
+var _follow_target: Node2D = null
+var _current_region: Area2D = null
+var _region_accum: float = 0.0
+
 func _ready() -> void:
+	# Disable fade during intro pan
+	if camera_rig != null:
+		camera_rig.fade_enabled = false
+
 	await get_tree().process_frame
 
 	var vp := get_viewport()
@@ -34,10 +48,8 @@ func _ready() -> void:
 	if not level_state.tutorial_read:
 		open_tutorials()
 
-	# Disable all gameplay input during intro
 	set_input_enabled(false)
 
-	# Safety
 	if camera_rig == null or intro_from == null or intro_to == null:
 		push_error("Level: camera_rig / intro_from / intro_to not assigned in the inspector.")
 		set_input_enabled(true)
@@ -53,8 +65,28 @@ func _ready() -> void:
 
 	await tween.finished
 
-	# Enable gameplay input after intro
+	# After intro: snap bounds to the region containing the soul, then enable fade for gameplay
+	_follow_target = soul
+	_update_region_for_point(soul.global_position)
+
+	if camera_rig != null:
+		camera_rig.fade_enabled = true
+
 	set_input_enabled(true)
+
+func _process(delta: float) -> void:
+	if _follow_target == null:
+		return
+
+	if region_update_hz <= 0.0:
+		_update_region_for_point(_follow_target.global_position)
+		return
+
+	_region_accum += delta
+	var step := 1.0 / region_update_hz
+	if _region_accum >= step:
+		_region_accum = 0.0
+		_update_region_for_point(_follow_target.global_position)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled:
@@ -63,45 +95,88 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		var mouse_event := event as InputEventMouseButton
 
-		# Left click: possess current candidate (if any)
 		if mouse_event.button_index == MOUSE_BUTTON_LEFT:
 			if possessed_actor == null and soul != null and soul.current_candidate != null:
 				_possess(soul.current_candidate)
 				get_viewport().set_input_as_handled()
 
-		# Right click: unpossess
 		elif mouse_event.button_index == MOUSE_BUTTON_RIGHT:
 			if possessed_actor != null:
+				# Block unpossess if scripted is running
+				var sp := possessed_actor.get_node_or_null("ScriptedPossession") as ScriptedPossession
+				if sp != null and not sp.can_unpossess():
+					return
+
 				_unpossess()
 				get_viewport().set_input_as_handled()
 
 func _possess(actor: PossessableActor) -> void:
 	possessed_actor = actor
 
-	# Disable soul + fade out
 	soul.set_controls_enabled(false)
 	soul.fade_out()
 
-	# Enable actor controls
-	actor.set_controls_enabled(true)
-
-	# Camera follows actor (use your preferred zoom)
+	# Camera follow
 	camera_rig.set_follow(actor, intro_zoom)
+
+	_follow_target = actor
+	_update_region_for_point(actor.global_position)
+
+	# Scripted vs manual (Option B)
+	var sp := actor.get_node_or_null("ScriptedPossession") as ScriptedPossession
+	if sp != null:
+		actor.set_controls_enabled(false)
+		sp.start()
+	else:
+		actor.set_controls_enabled(true)
 
 func _unpossess() -> void:
 	if possessed_actor == null:
 		return
 
-	# Disable actor controls
+	# Capture where the actor is RIGHT NOW so the soul reappears there
+	var release_pos := possessed_actor.global_position
+
 	possessed_actor.set_controls_enabled(false)
 	possessed_actor = null
 
-	# Re-enable soul + fade in
+	# Move soul to release position before showing it
+	soul.global_position = release_pos
+	soul.velocity = Vector2.ZERO
+
 	soul.fade_in()
 	soul.set_controls_enabled(true)
 
-	# Return camera to locked mode at current camera position
 	camera_rig.set_locked_region(camera_rig.camera.global_position, intro_zoom)
+
+	_follow_target = soul
+	_update_region_for_point(soul.global_position)
+
+func _update_region_for_point(p: Vector2) -> void:
+	var region := _find_region_for_point(p)
+	if region == _current_region:
+		return
+
+	_current_region = region
+	if _current_region != null:
+		camera_rig.set_bounds_area(_current_region)
+	else:
+		camera_rig.clear_bounds_to_level()
+
+func _find_region_for_point(p: Vector2) -> Area2D:
+	if camera_regions == null:
+		return null
+
+	for child in camera_regions.get_children():
+		var area := child as Area2D
+		if area == null:
+			continue
+
+		var r := camera_rig.get_rect_from_area(area)
+		if r.has_point(p):
+			return area
+
+	return null
 
 func set_input_enabled(value: bool) -> void:
 	input_enabled = value

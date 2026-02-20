@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://j4n0vtfrpc6y"]
 
-[ext_resource type="Script" uid="uid://434xyxn5disn" path="res://addons/2d_controls_toolkit/SideScrollingControler2D.gd" id="1_12amm"]
-[ext_resource type="Texture2D" uid="uid://defqhhdq78onv" path="res://sprites/rabbit.png" id="1_dtsdg"]
 [ext_resource type="Shader" uid="uid://blxghueacm816" path="res://actors/outline.gdshader" id="1_k3sg3"]
 [ext_resource type="Script" uid="uid://cjs8dw5eaoook" path="res://actors/actor.gd" id="1_y4hdp"]
 [ext_resource type="Texture2D" uid="uid://4r8rcsh27xyu" path="res://sprites/mouse_left.png" id="5_qk0bj"]
@@ -15,45 +13,36 @@ shader_parameter/outline_size = 80.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_12amm"]
 
-[node name="Actor" type="Node2D" unique_id=180562038]
-
-[node name="ActorBody" type="CharacterBody2D" parent="." unique_id=939119080]
+[node name="ActorBody" type="CharacterBody2D" unique_id=939119080]
 collision_mask = 2
 script = ExtResource("1_y4hdp")
 
-[node name="Sprite2D" type="Sprite2D" parent="ActorBody" unique_id=1629444240]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1629444240]
 material = SubResource("ShaderMaterial_y4hdp")
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("1_dtsdg")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ActorBody" unique_id=893400231]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=893400231]
 visible = false
 position = Vector2(0, 3.000001)
 scale = Vector2(1.7199998, 1.8399993)
 shape = SubResource("CapsuleShape2D_rs0au")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="ActorBody" unique_id=645760977]
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=645760977]
 visible = false
 position = Vector2(0, 13.000002)
 scale = Vector2(20, 15)
 mesh = SubResource("CapsuleMesh_12amm")
 
-[node name="SideScrollingControler2D" type="Node2D" parent="ActorBody" unique_id=1564186452]
-script = ExtResource("1_12amm")
-Handle_Camera = false
+[node name="PossesPrompt" type="Sprite2D" parent="." unique_id=423188621]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -40)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("5_qk0bj")
 
-[node name="HoverArea" type="Area2D" parent="ActorBody" unique_id=1366400641]
+[node name="HoverArea" type="Area2D" parent="." unique_id=1366400641]
 
-[node name="HoverCollision" type="CollisionShape2D" parent="ActorBody/HoverArea" unique_id=1813986499]
+[node name="HoverCollision" type="CollisionShape2D" parent="HoverArea" unique_id=1813986499]
 visible = false
 position = Vector2(1, 1.000001)
 scale = Vector2(1.7966667, 2.1458824)
 shape = SubResource("CapsuleShape2D_rs0au")
 metadata/_edit_lock_ = true
-
-[node name="PossesPrompt" type="Sprite2D" parent="ActorBody" unique_id=423188621]
-visible = false
-modulate = Color(1, 1, 1, 0)
-position = Vector2(0, -40)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("5_qk0bj")

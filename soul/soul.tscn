@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ovjq5oev4rmm"]
 
 [ext_resource type="Texture2D" uid="uid://cdjnfo8s5pict" path="res://sprites/ghost.png" id="1_q0f01"]
-[ext_resource type="Script" uid="uid://cydcr1tkvmfwv" path="res://soul/sould.gd" id="1_rujom"]
+[ext_resource type="Script" uid="uid://cydcr1tkvmfwv" path="res://soul/soul.gd" id="1_rujom"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rs0au"]
 
