@@ -39,7 +39,7 @@ enabled=PackedStringArray("res://addons/2d_controls_toolkit/plugin.cfg", "res://
 
 [gui]
 
-theme/custom="res://addons/maaacks_game_template/examples/resources/themes/lab.tres"
+theme/custom="res://addons/maaacks_game_template/examples/resources/themes/expedition.tres"
 
 [input]
 

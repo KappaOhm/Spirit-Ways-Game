@@ -19,6 +19,7 @@ var level_state: LevelStateExample
 @export var soul: Soul  # assign World/Soul in inspector
 
 var input_enabled: bool = false
+var possessed_actor: PossessableActor = null
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -27,8 +28,8 @@ func _ready() -> void:
 	print("Level viewport:", vp)
 
 	vp.gui_disable_input = false
-	vp.physics_object_picking = true   # ← THIS is the key
-	
+	vp.physics_object_picking = true
+
 	level_state = GameStateExample.get_level_state(scene_file_path)
 	if not level_state.tutorial_read:
 		open_tutorials()
@@ -54,6 +55,53 @@ func _ready() -> void:
 
 	# Enable gameplay input after intro
 	set_input_enabled(true)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not input_enabled:
+		return
+
+	if event is InputEventMouseButton and event.pressed:
+		var mouse_event := event as InputEventMouseButton
+
+		# Left click: possess current candidate (if any)
+		if mouse_event.button_index == MOUSE_BUTTON_LEFT:
+			if possessed_actor == null and soul != null and soul.current_candidate != null:
+				_possess(soul.current_candidate)
+				get_viewport().set_input_as_handled()
+
+		# Right click: unpossess
+		elif mouse_event.button_index == MOUSE_BUTTON_RIGHT:
+			if possessed_actor != null:
+				_unpossess()
+				get_viewport().set_input_as_handled()
+
+func _possess(actor: PossessableActor) -> void:
+	possessed_actor = actor
+
+	# Disable soul + fade out
+	soul.set_controls_enabled(false)
+	soul.fade_out()
+
+	# Enable actor controls
+	actor.set_controls_enabled(true)
+
+	# Camera follows actor (use your preferred zoom)
+	camera_rig.set_follow(actor, intro_zoom)
+
+func _unpossess() -> void:
+	if possessed_actor == null:
+		return
+
+	# Disable actor controls
+	possessed_actor.set_controls_enabled(false)
+	possessed_actor = null
+
+	# Re-enable soul + fade in
+	soul.fade_in()
+	soul.set_controls_enabled(true)
+
+	# Return camera to locked mode at current camera position
+	camera_rig.set_locked_region(camera_rig.camera.global_position, intro_zoom)
 
 func set_input_enabled(value: bool) -> void:
 	input_enabled = value

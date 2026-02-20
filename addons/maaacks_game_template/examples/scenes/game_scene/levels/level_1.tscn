@@ -9,6 +9,16 @@
 [ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
 [ext_resource type="PackedScene" uid="uid://ceosghqutgxop" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_2.tscn" id="8_ic8rr"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j40lb"]
+friction = 0.77
+bounce = 0.16
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j40lb"]
+size = Vector2(1129, 56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ic8rr"]
+
 [node name="Level1" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "intro_from", "intro_to", "soul")]
 layout_mode = 3
 anchors_preset = 15
@@ -21,7 +31,8 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_awc2m")
 next_level_path = "res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level_2.tscn"
-intro_duration = 5.5
+intro_duration = 1.0
+intro_zoom = Vector2(0.6, 0.6)
 camera_rig = NodePath("World/CameraRig")
 intro_from = NodePath("World/Markers/Marker1")
 intro_to = NodePath("World/Markers/Marker2")
@@ -46,14 +57,28 @@ camera_rig = NodePath("CameraRig")
 texture = ExtResource("2_xbaqx")
 centered = false
 
-[node name="Soul" parent="World" unique_id=180562038 instance=ExtResource("3_2ey7n")]
-position = Vector2(296, 2379)
-scale = Vector2(5, 5)
-max_speed = 600.0
+[node name="WorldCollisionExample" type="StaticBody2D" parent="World" unique_id=886124908]
+position = Vector2(1978, 2112)
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_j40lb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WorldCollisionExample" unique_id=1172648073]
+shape = SubResource("RectangleShape2D_j40lb")
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="World/WorldCollisionExample" unique_id=1334098630]
+scale = Vector2(1134.1, -55.6605)
+mesh = SubResource("BoxMesh_ic8rr")
+metadata/_edit_lock_ = true
 
 [node name="Actor" parent="World" unique_id=1578154486 instance=ExtResource("4_e3xq8")]
 position = Vector2(1470, 1990)
 scale = Vector2(3, 3)
+
+[node name="Soul" parent="World" unique_id=180562038 instance=ExtResource("3_2ey7n")]
+position = Vector2(296, 2379)
+scale = Vector2(5, 5)
+max_speed = 600.0
 
 [node name="Markers" type="Node2D" parent="World" unique_id=64962265]
 visible = false

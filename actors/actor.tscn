@@ -4,20 +4,16 @@
 [ext_resource type="Texture2D" uid="uid://defqhhdq78onv" path="res://sprites/rabbit.png" id="1_dtsdg"]
 [ext_resource type="Shader" uid="uid://blxghueacm816" path="res://actors/outline.gdshader" id="1_k3sg3"]
 [ext_resource type="Script" uid="uid://cjs8dw5eaoook" path="res://actors/actor.gd" id="1_y4hdp"]
+[ext_resource type="Texture2D" uid="uid://4r8rcsh27xyu" path="res://sprites/mouse_left.png" id="5_qk0bj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y4hdp"]
 shader = ExtResource("1_k3sg3")
-shader_parameter/outline_color = Color(0.78818816, 0.83396184, 0.5802685, 1)
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
 shader_parameter/outline_size = 80.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rs0au"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_12amm"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q0f01"]
-size = Vector2(1129, 56)
-
-[sub_resource type="BoxMesh" id="BoxMesh_v5l0r"]
 
 [node name="Actor" type="Node2D" unique_id=180562038]
 
@@ -53,16 +49,11 @@ visible = false
 position = Vector2(1, 1.000001)
 scale = Vector2(1.7966667, 2.1458824)
 shape = SubResource("CapsuleShape2D_rs0au")
+metadata/_edit_lock_ = true
 
-[node name="WorldCollisionExample" type="StaticBody2D" parent="." unique_id=486843387]
-position = Vector2(581, 7)
-collision_layer = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldCollisionExample" unique_id=1242691666]
-position = Vector2(-29.5, 61)
-shape = SubResource("RectangleShape2D_q0f01")
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="WorldCollisionExample" unique_id=2128584253]
-position = Vector2(-25.95, 60)
-scale = Vector2(1134.1, -55.6605)
-mesh = SubResource("BoxMesh_v5l0r")
+[node name="PossesPrompt" type="Sprite2D" parent="ActorBody" unique_id=423188621]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -40)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("5_qk0bj")
