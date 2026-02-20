@@ -24,12 +24,18 @@ var level_state: LevelStateExample
 # Region switching frequency
 @export var region_update_hz: float = 10.0 # 0 = every frame
 
+# NEW: Soul cannot change camera regions while unpossessed
+@export var lock_soul_to_current_region: bool = true
+
 var input_enabled: bool = false
 var possessed_actor: PossessableActor = null
 
 var _follow_target: Node2D = null
 var _current_region: Area2D = null
 var _region_accum: float = 0.0
+
+# NEW: region that the soul is allowed to move within while unpossessed
+var _soul_locked_region: Area2D = null
 
 func _ready() -> void:
 	# Disable fade during intro pan
@@ -69,6 +75,9 @@ func _ready() -> void:
 	_follow_target = soul
 	_update_region_for_point(soul.global_position)
 
+	# NEW: lock soul to the starting region
+	_soul_locked_region = _current_region
+
 	if camera_rig != null:
 		camera_rig.fade_enabled = true
 
@@ -76,6 +85,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if _follow_target == null:
+		return
+
+	# NEW: only drive region switching while an actor is possessed.
+	# This prevents the soul from triggering camera transitions.
+	if possessed_actor == null:
 		return
 
 	if region_update_hz <= 0.0:
@@ -87,6 +101,33 @@ func _process(delta: float) -> void:
 	if _region_accum >= step:
 		_region_accum = 0.0
 		_update_region_for_point(_follow_target.global_position)
+
+func _physics_process(_delta: float) -> void:
+	# NEW: keep soul inside the locked region while unpossessed (no camera transitions)
+	if not lock_soul_to_current_region:
+		return
+	if possessed_actor != null:
+		return
+	if soul == null or _soul_locked_region == null:
+		return
+
+	var r := camera_rig.get_rect_from_area(_soul_locked_region)
+	var p := soul.global_position
+	if r.has_point(p):
+		return
+
+	var clamped := Vector2(
+		clamp(p.x, r.position.x, r.end.x),
+		clamp(p.y, r.position.y, r.end.y)
+	)
+
+	# Only kill velocity on the axis that hit the boundary (avoids “slow soul” feel)
+	if not is_equal_approx(clamped.x, p.x):
+		soul.velocity.x = 0.0
+	if not is_equal_approx(clamped.y, p.y):
+		soul.velocity.y = 0.0
+
+	soul.global_position = clamped
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled:
@@ -151,6 +192,9 @@ func _unpossess() -> void:
 
 	_follow_target = soul
 	_update_region_for_point(soul.global_position)
+
+	# NEW: after unpossess, lock soul to the region it reappeared in
+	_soul_locked_region = _current_region
 
 func _update_region_for_point(p: Vector2) -> void:
 	var region := _find_region_for_point(p)
