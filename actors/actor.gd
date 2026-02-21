@@ -4,6 +4,16 @@ class_name PossessableActor
 
 @export var outline_thickness_on_hover: float = 80.0
 
+@export_category("Camera")
+@export var possessed_zoom: Vector2 = Vector2.INF # INF = use level default
+
+@export_category("Unlock")
+@export var initially_locked: bool = false
+@export var unlocks_on_interact: Array[PossessableActor] = []
+
+var _unlocked: bool = true
+var _has_triggered_unlocks: bool = false
+
 @export_category("Visual")
 @export var actor_texture: Texture2D:
 	set(value):
@@ -29,6 +39,14 @@ var _soul_inside: bool = false
 func _ready() -> void:
 	add_to_group("possessable")
 
+	_unlocked = not initially_locked
+
+	# If this actor has ScriptedPossession, unlock chain when it finishes.
+	var sp := get_node_or_null("ScriptedPossession")
+	if sp != null and sp.has_signal("finished"):
+		if not sp.finished.is_connected(_on_interaction_completed):
+			sp.finished.connect(_on_interaction_completed)
+
 	# Unique shader instance per actor (outline works per-instance)
 	if sprite != null and sprite.material is ShaderMaterial:
 		sprite.material = sprite.material.duplicate()
@@ -50,6 +68,16 @@ func _ready() -> void:
 		set_controls_enabled(false)
 
 	_apply_visual_overrides()
+	_update_prompt()
+
+func is_unlocked() -> bool:
+	return _unlocked
+
+func set_unlocked(value: bool) -> void:
+	_unlocked = value
+	if not _unlocked:
+		_set_outline(0.0)
+	_update_prompt()
 
 func _apply_visual_overrides() -> void:
 	if sprite == null:
@@ -61,6 +89,7 @@ func _apply_visual_overrides() -> void:
 	sprite.scale = actor_scale
 
 func set_controls_enabled(value: bool) -> void:
+	var was_enabled := _controls_enabled
 	_controls_enabled = value
 
 	# Forward to movement module if present
@@ -69,13 +98,20 @@ func set_controls_enabled(value: bool) -> void:
 
 	_update_prompt()
 
+	# Interaction completed = possessed -> unpossessed (if your flow uses this)
+	if was_enabled and not value:
+		_on_interaction_completed()
+
 func set_soul_inside(value: bool) -> void:
 	_soul_inside = value
 	_update_prompt()
 
 func _on_hover_entered() -> void:
 	_hovered = true
-	_set_outline(outline_thickness_on_hover)
+	if _unlocked:
+		_set_outline(outline_thickness_on_hover)
+	else:
+		_set_outline(0.0)
 	_update_prompt()
 
 func _on_hover_exited() -> void:
@@ -84,15 +120,13 @@ func _on_hover_exited() -> void:
 	_update_prompt()
 
 func _update_prompt() -> void:
-	# show prompt only when soul is inside AND hovered AND not already possessed
-	var should_show := _soul_inside and _hovered and not _controls_enabled
+	var should_show := _unlocked and _soul_inside and _hovered and not _controls_enabled
 	_set_prompt_visible(should_show)
 
 func _set_prompt_visible(value: bool) -> void:
 	if not possess_prompt:
 		return
 
-	# In editor, avoid tweens constantly running
 	if Engine.is_editor_hint():
 		possess_prompt.visible = value
 		possess_prompt.modulate.a = 1.0 if value else 0.0
@@ -108,3 +142,15 @@ func _set_outline(value: float) -> void:
 	var mat := sprite.material
 	if mat is ShaderMaterial:
 		(mat as ShaderMaterial).set_shader_parameter("outline_size", value)
+
+func _on_interaction_completed() -> void:
+	if _has_triggered_unlocks:
+		return
+	if unlocks_on_interact.is_empty():
+		return
+
+	_has_triggered_unlocks = true
+
+	for a in unlocks_on_interact:
+		if a != null:
+			a.set_unlocked(true)

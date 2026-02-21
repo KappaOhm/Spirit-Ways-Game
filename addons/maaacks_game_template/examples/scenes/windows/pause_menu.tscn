@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://6gdbfi0172ji" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.tscn" id="1_gm3uv"]
 [ext_resource type="Script" uid="uid://bam78uxl5tbhb" path="res://addons/maaacks_game_template/examples/scenes/windows/pause_menu.gd" id="2_0ln3r"]
 [ext_resource type="PackedScene" uid="uid://xvu2k02xdqi6" path="res://addons/maaacks_game_template/examples/scenes/windows/pause_menu_options_window.tscn" id="3_wiw3s"]
+[ext_resource type="Script" uid="uid://b5oej1q4h7jvh" path="res://addons/maaacks_game_template/base/nodes/autoloads/ui_sound_controller/ui_sound_controller.gd" id="4_22px1"]
 [ext_resource type="PackedScene" uid="uid://cwt4p3bufkke5" path="res://addons/maaacks_game_template/base/nodes/windows/confirmation_overlaid_window.tscn" id="4_e5wrg"]
+[ext_resource type="AudioStream" uid="uid://20l11rcwmse2" path="res://sound/SFX/confirmation_002.ogg" id="5_hg3t1"]
 
 [node name="PauseMenu" unique_id=156357199 instance=ExtResource("1_gm3uv")]
 process_mode = 3
@@ -22,6 +24,11 @@ main_menu_confirmation_node_path = NodePath("MainMenuConfirmation")
 exit_confirmation_node_path = NodePath("ExitConfirmation")
 menu_container_node_path = NodePath("..")
 pauses_game = true
+
+[node name="UISoundController" type="Node" parent="." index="0" unique_id=1902238506]
+script = ExtResource("4_22px1")
+button_pressed = ExtResource("5_hg3t1")
+metadata/_custom_type_script = "uid://b5oej1q4h7jvh"
 
 [node name="TitleLabel" parent="ContentContainer/BoxContainer/TitleMargin/BoxContainer" parent_id_path=PackedInt32Array(1788474031) index="0" unique_id=1049966061]
 text = "Paused"
@@ -54,14 +61,14 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Exit Game"
 
-[node name="RestartConfirmation" parent="." index="1" unique_id=1405814931 instance=ExtResource("4_e5wrg")]
+[node name="RestartConfirmation" parent="." index="2" unique_id=1405814931 instance=ExtResource("4_e5wrg")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "Restart the game?"
 title = "Confirm Restart"
 
-[node name="MainMenuConfirmation" parent="." index="2" unique_id=1770307648 instance=ExtResource("4_e5wrg")]
+[node name="MainMenuConfirmation" parent="." index="3" unique_id=1770307648 instance=ExtResource("4_e5wrg")]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(220, 0)
@@ -69,7 +76,7 @@ layout_mode = 2
 text = "Exit to the main menu?"
 title = "Confirm Exit"
 
-[node name="ExitConfirmation" parent="." index="3" unique_id=1587469343 instance=ExtResource("4_e5wrg")]
+[node name="ExitConfirmation" parent="." index="4" unique_id=1587469343 instance=ExtResource("4_e5wrg")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2

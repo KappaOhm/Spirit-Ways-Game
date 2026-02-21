@@ -11,17 +11,20 @@ enum Mode { LOCKED_REGION, FOLLOW_TARGET }
 @export var locked_focus: Vector2 = Vector2.ZERO
 @export var follow_target: Node2D
 
-@export var follow_lerp_speed: float = 8.0
-@export var locked_lerp_speed: float = 6.0
+@export var follow_lerp_speed: float = 2.0
+@export var locked_lerp_speed: float = 0.5
 
-@export var locked_zoom: Vector2 = Vector2(1, 1)
-@export var follow_zoom: Vector2 = Vector2(1, 1)
+@export var locked_zoom: Vector2 = Vector2(0.6, 0.6)
+@export var follow_zoom: Vector2 = Vector2(0.8, 0.8)
 
 @export var bounds_transition_time: float = 0.25 # seconds; 0 = instant
 @export var fade_rect: ColorRect              # assign FadeLayer/FadeRect
 @export var fade_time_out: float = 0.6
-@export var fade_time_in: float = 0.8
+@export var fade_time_in: float = 0.7
 @export var fade_enabled: bool = true
+
+@export var zoom_transition_time: float = 0.25 # seconds; 0 = instant
+var _zoom_tween: Tween = null
 
 var _level_rect: Rect2
 var _bounds_rect: Rect2
@@ -118,7 +121,19 @@ func _clamp_camera_to_level(pos: Vector2) -> Vector2:
 func _apply_mode_zoom() -> void:
 	if camera == null:
 		return
-	camera.zoom = (locked_zoom if mode == Mode.LOCKED_REGION else follow_zoom)
+
+	var target := (locked_zoom if mode == Mode.LOCKED_REGION else follow_zoom)
+
+	if zoom_transition_time <= 0.0:
+		camera.zoom = target
+		return
+
+	if _zoom_tween != null and _zoom_tween.is_valid():
+		_zoom_tween.kill()
+
+	_zoom_tween = create_tween()
+	_zoom_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_zoom_tween.tween_property(camera, "zoom", target, zoom_transition_time)
 
 func _lerp_rect(a: Rect2, b: Rect2, t: float) -> Rect2:
 	return Rect2(a.position.lerp(b.position, t), a.size.lerp(b.size, t))

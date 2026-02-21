@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://cjs8dw5eaoook" path="res://actors/actor.gd" id="1_y4hdp"]
 [ext_resource type="Texture2D" uid="uid://4r8rcsh27xyu" path="res://sprites/mouse_left.png" id="5_qk0bj"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y4hdp"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k3sg3"]
 shader = ExtResource("1_k3sg3")
 shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
-shader_parameter/outline_size = 80.0
+shader_parameter/outline_size = 0.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rs0au"]
 
@@ -16,9 +16,11 @@ shader_parameter/outline_size = 80.0
 [node name="ActorBody" type="CharacterBody2D" unique_id=939119080]
 collision_mask = 2
 script = ExtResource("1_y4hdp")
+possessed_zoom = null
+initially_locked = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1629444240]
-material = SubResource("ShaderMaterial_y4hdp")
+material = SubResource("ShaderMaterial_k3sg3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=893400231]
 visible = false
@@ -33,6 +35,7 @@ scale = Vector2(20, 15)
 mesh = SubResource("CapsuleMesh_12amm")
 
 [node name="PossesPrompt" type="Sprite2D" parent="." unique_id=423188621]
+visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(0, -40)
 scale = Vector2(0.35, 0.35)

@@ -2,11 +2,15 @@ extends Node
 class_name ScriptedPossession
 
 @export_category("Scripted Path")
-@export var waypoints_root: Node2D            # assign ScriptedPath
+@export var waypoints_root: Node2D            # assign ScriptedPath (can be child of actor)
 @export var speed_px_per_sec: float = 120.0
 
 @export_category("Unpossess Rules")
 @export var lock_unpossess: bool = true
+
+@export_category("Ping-Pong")
+@export var ping_pong: bool = true
+@export var flip_visual_on_reverse: bool = true
 
 @export_category("Animation (optional)")
 @export var animated_sprite_path: NodePath
@@ -19,8 +23,16 @@ signal finished
 var _running: bool = false
 var _tween: Tween = null
 
+var _forward: bool = true
+var _baked_steps: Array = [] # Array[Dictionary] baked on first run
+
+var _base_flip_h_set: bool = false
+var _base_flip_h: bool = false
+
+
 func can_unpossess() -> bool:
 	return not (_running and lock_unpossess)
+
 
 func start() -> void:
 	if _running:
@@ -31,10 +43,20 @@ func start() -> void:
 		finished.emit()
 		return
 
-	var steps := _collect_steps()
-	if steps.is_empty():
+	# Bake once (CRITICAL when waypoints are parented to the moving actor)
+	if _baked_steps.is_empty():
+		_baked_steps = _collect_steps_baked()
+
+	if _baked_steps.is_empty():
 		finished.emit()
 		return
+
+	var steps: Array = _baked_steps.duplicate(true)
+	if ping_pong and not _forward:
+		steps.reverse()
+
+	if flip_visual_on_reverse:
+		_apply_facing(_forward)
 
 	_running = true
 
@@ -51,7 +73,7 @@ func start() -> void:
 		var idle_anim: StringName = s["idle_anim"]
 		var seg_speed: float = s["speed"]
 
-		var anim_to_play := move_anim if move_anim != &"" else default_move_anim
+		var anim_to_play: StringName = move_anim if move_anim != &"" else default_move_anim
 		if anim_to_play != &"":
 			_tween.tween_callback(Callable(self, "_play_anim").bind(anim_to_play))
 
@@ -61,14 +83,15 @@ func start() -> void:
 		_tween.tween_property(actor, "global_position", target_pos, duration)
 
 		if wait_s > 0.0:
-			var idle_to_play := idle_anim if idle_anim != &"" else default_idle_anim
+			var idle_to_play: StringName = idle_anim if idle_anim != &"" else default_idle_anim
 			if idle_to_play != &"":
 				_tween.tween_callback(Callable(self, "_play_anim").bind(idle_to_play))
 			_tween.tween_interval(wait_s)
 
 	_tween.tween_callback(Callable(self, "_end"))
 
-func _collect_steps() -> Array:
+
+func _collect_steps_baked() -> Array:
 	var out: Array = []
 	if waypoints_root == null:
 		return out
@@ -91,6 +114,7 @@ func _collect_steps() -> Array:
 			if sw.speed_override > 0.0:
 				seg_speed = sw.speed_override
 
+		# IMPORTANT: bake world-space position NOW
 		out.append({
 			"pos": m.global_position,
 			"wait": wait_s,
@@ -100,6 +124,43 @@ func _collect_steps() -> Array:
 		})
 
 	return out
+
+
+func _apply_facing(forward_now: bool) -> void:
+	var flip_node: Node = _get_flip_node()
+	if flip_node == null:
+		return
+
+	if flip_node is Sprite2D:
+		var sp := flip_node as Sprite2D
+		if not _base_flip_h_set:
+			_base_flip_h = sp.flip_h
+			_base_flip_h_set = true
+		sp.flip_h = _base_flip_h if forward_now else (not _base_flip_h)
+	elif flip_node is AnimatedSprite2D:
+		var asp := flip_node as AnimatedSprite2D
+		if not _base_flip_h_set:
+			_base_flip_h = asp.flip_h
+			_base_flip_h_set = true
+		asp.flip_h = _base_flip_h if forward_now else (not _base_flip_h)
+
+
+func _get_flip_node() -> Node:
+	# 1) Prefer explicit AnimatedSprite2D path if provided
+	if animated_sprite_path != NodePath():
+		var a := get_node_or_null(animated_sprite_path)
+		if a is AnimatedSprite2D:
+			return a
+
+	# 2) If parent is your PossessableActor, it has a $Sprite2D
+	var actor := get_parent()
+	if actor != null:
+		var s := actor.get_node_or_null("Sprite2D")
+		if s is Sprite2D:
+			return s
+
+	return null
+
 
 func _play_anim(anim_name: StringName) -> void:
 	if animated_sprite_path != NodePath():
@@ -114,6 +175,11 @@ func _play_anim(anim_name: StringName) -> void:
 			ap.play(anim_name)
 			return
 
+
 func _end() -> void:
 	_running = false
+
+	if ping_pong:
+		_forward = not _forward
+
 	finished.emit()

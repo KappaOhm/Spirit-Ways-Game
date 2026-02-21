@@ -51,6 +51,7 @@ layout_mode = 2
 alignment = 1
 
 [node name="ResetButton" type="Button" parent="VBoxContainer/InputMappingContainer/HBoxContainer" unique_id=14998312]
+visible = false
 layout_mode = 2
 text = "Reset"
 

@@ -5,11 +5,9 @@ class_name Soul
 @export var accel: float = 2500.0
 @export var drag: float = 4.0
 @export var deadzone: float = 0.4
-# New: settling (prevents vibration when cursor is still)
-@export var settle_radius: float = 8.0          # how close is "close enough"
-@export var settle_speed: float = 25.0          # how slow is "stopped enough"
+@export var settle_radius: float = 8.0
+@export var settle_speed: float = 25.0
 @export var detect_area: Area2D
-
 
 var _controls_enabled: bool = true
 var current_candidate: PossessableActor = null
@@ -27,6 +25,20 @@ func set_controls_enabled(value: bool) -> void:
 	set_process(value)
 	if not value:
 		velocity = Vector2.ZERO
+
+func _process(_delta: float) -> void:
+	# If something becomes unlocked while already overlapping, pick it up.
+	if not detect_area:
+		return
+
+	if current_candidate != null and not current_candidate.is_unlocked():
+		current_candidate = null
+
+	if current_candidate == null:
+		for b in detect_area.get_overlapping_bodies():
+			if b is PossessableActor and (b as PossessableActor).is_unlocked():
+				current_candidate = b
+				break
 
 func _physics_process(delta: float) -> void:
 	if not _controls_enabled:
@@ -69,13 +81,14 @@ func fade_in(duration: float = 0.2) -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if body is PossessableActor:
-		current_candidate = body
-		current_candidate.set_soul_inside(true)
+		var a := body as PossessableActor
+		a.set_soul_inside(true)
+		if a.is_unlocked():
+			current_candidate = a
 
 func _on_body_exited(body: Node) -> void:
 	if body is PossessableActor:
-		if body == current_candidate:
-			current_candidate.set_soul_inside(false)
+		var a := body as PossessableActor
+		a.set_soul_inside(false)
+		if a == current_candidate:
 			current_candidate = null
-		else:
-			(body as PossessableActor).set_soul_inside(false)

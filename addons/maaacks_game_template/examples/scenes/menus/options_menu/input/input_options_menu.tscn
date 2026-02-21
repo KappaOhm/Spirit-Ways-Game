@@ -11,4 +11,7 @@ input_icon_mapper = NodePath("../../../InputIconMapper")
 [node name="InputActionsTree" parent="VBoxContainer/InputMappingContainer" parent_id_path=PackedInt32Array(1004992485) index="2" unique_id=780755880 node_paths=PackedStringArray("input_icon_mapper")]
 input_icon_mapper = NodePath("../../../InputIconMapper")
 
+[node name="ResetButton" parent="VBoxContainer/InputMappingContainer/HBoxContainer" parent_id_path=PackedInt32Array(668442458) index="0" unique_id=14998312]
+visible = true
+
 [node name="InputIconMapper" parent="." index="6" unique_id=1326793573 instance=ExtResource("3_y3sxr")]

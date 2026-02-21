@@ -16,6 +16,7 @@ var level_state: LevelStateExample
 @export var intro_from: Marker2D
 @export var intro_to: Marker2D
 
+
 @export var soul: Soul  # assign World/Soul in inspector
 
 # Camera regions (assign World/CameraRegions)
@@ -33,9 +34,14 @@ var possessed_actor: PossessableActor = null
 var _follow_target: Node2D = null
 var _current_region: Area2D = null
 var _region_accum: float = 0.0
-
-# NEW: region that the soul is allowed to move within while unpossessed
 var _soul_locked_region: Area2D = null
+
+var _pre_cam_mode: CameraRig.Mode
+var _pre_locked_focus: Vector2
+var _pre_locked_zoom: Vector2
+var _pre_follow_target: Node2D
+var _pre_follow_zoom: Vector2
+var _has_pre_cam: bool = false
 
 func _ready() -> void:
 	# Disable fade during intro pan
@@ -45,7 +51,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 
 	var vp := get_viewport()
-	print("Level viewport:", vp)
+	#print("Level viewport:", vp)
 
 	vp.gui_disable_input = false
 	vp.physics_object_picking = true
@@ -156,9 +162,20 @@ func _possess(actor: PossessableActor) -> void:
 
 	soul.set_controls_enabled(false)
 	soul.fade_out()
+	# Save camera state so we can restore it on unpossess
+	_pre_cam_mode = camera_rig.mode
+	_pre_locked_focus = camera_rig.locked_focus
+	_pre_locked_zoom = camera_rig.locked_zoom
+	_pre_follow_target = camera_rig.follow_target
+	_pre_follow_zoom = camera_rig.follow_zoom
+	_has_pre_cam = true
 
+	# Per-actor zoom (fallback to intro_zoom)
+	var z := actor.possessed_zoom
+	if z == Vector2.INF:
+		z = intro_zoom
 	# Camera follow
-	camera_rig.set_follow(actor, intro_zoom)
+	camera_rig.set_follow(actor, z)
 
 	_follow_target = actor
 	_update_region_for_point(actor.global_position)
@@ -188,8 +205,16 @@ func _unpossess() -> void:
 	soul.fade_in()
 	soul.set_controls_enabled(true)
 
-	camera_rig.set_locked_region(camera_rig.camera.global_position, intro_zoom)
-
+	# Restore previous camera mode/zoom (with smooth transition handled by CameraRig)
+	if _has_pre_cam:
+		_has_pre_cam = false
+		if _pre_cam_mode == CameraRig.Mode.LOCKED_REGION:
+			camera_rig.set_locked_region(_pre_locked_focus, _pre_locked_zoom)
+		else:
+			camera_rig.set_follow(_pre_follow_target, _pre_follow_zoom)
+	else:
+		# Fallback (should rarely happen)
+		camera_rig.set_locked_region(soul.global_position, camera_rig.locked_zoom)
 	_follow_target = soul
 	_update_region_for_point(soul.global_position)
 

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bl4pabxe1cj0s"
+path="res://.godot/imported/The Verdant Grove.ogg-9b402e3526b5ab3c2a7bf67353f161dd.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/The Verdant Grove.ogg"
+dest_files=["res://.godot/imported/The Verdant Grove.ogg-9b402e3526b5ab3c2a7bf67353f161dd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
