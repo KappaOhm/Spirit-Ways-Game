@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cav2oeoljt2mr" path="res://animations/scripted_waypoint.gd" id="6_is4cv"]
 [ext_resource type="Script" uid="uid://c3oa53r66ubaw" path="res://animations/scripted_possession.gd" id="7_i7uqc"]
 [ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
+[ext_resource type="Texture2D" uid="uid://bcvyon2smawyq" path="res://sprites/arrow sign.png" id="8_dvpjc"]
 [ext_resource type="PackedScene" uid="uid://ceosghqutgxop" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_2.tscn" id="8_ic8rr"]
 [ext_resource type="Texture2D" uid="uid://djja6cfswr4rh" path="res://sprites/back_lvl_4.png" id="8_wsowr"]
 [ext_resource type="SpriteFrames" uid="uid://cljlxqocnlvgu" path="res://animations/snake.tres" id="13_k386y"]
@@ -34,12 +35,12 @@ tags = {
 }
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3v8ii"]
-friction = 0.35
+friction = 0.25
 bounce = 0.41
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_esfn8"]
-a = Vector2(-379, -142)
-b = Vector2(1095, 88)
+a = Vector2(-325, -186)
+b = Vector2(1152, 124)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3v8ii"]
 size = Vector2(147, 1115.25)
@@ -48,29 +49,29 @@ size = Vector2(147, 1115.25)
 size = Vector2(396.75, 213.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4m316"]
-size = Vector2(320.125, 131)
+size = Vector2(853.0625, 131)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_3v8ii"]
 a = Vector2(246, -185)
 b = Vector2(1066, 76)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_4m316"]
-a = Vector2(2232, -670)
+a = Vector2(2213, -683)
 b = Vector2(1718, -512)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_8ryg7"]
-a = Vector2(1829, -282)
+a = Vector2(1858, -287)
 b = Vector2(1080, 24)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_dvpjc"]
 a = Vector2(4076, -1461)
-b = Vector2(2236, -691)
+b = Vector2(2081, -624)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dvpjc"]
-size = Vector2(424.75, 479.5)
+size = Vector2(392.375, 446.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ryg7"]
-size = Vector2(310.1875, 25.367188)
+size = Vector2(192.1875, 52.367188)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4iyas"]
 size = Vector2(117.6875, 71.734375)
@@ -79,10 +80,13 @@ size = Vector2(117.6875, 71.734375)
 size = Vector2(155.375, 1003.7344)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nrttq"]
-size = Vector2(155.375, 58.4209)
+size = Vector2(240.6875, 34.21045)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ibfnc"]
 size = Vector2(155.375, 797)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2tipw"]
+size = Vector2(117.84375, 44.867188)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_k3sg3"]
 shader = ExtResource("16_2kp3q")
@@ -165,13 +169,18 @@ scale = Vector2(0.958, 1)
 texture = ExtResource("8_wsowr")
 centered = false
 
+[node name="ArrowSign" type="Sprite2D" parent="World" unique_id=230092798]
+position = Vector2(2199, 1793)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("8_dvpjc")
+
 [node name="SnakeCollisions" type="StaticBody2D" parent="World" unique_id=1766455890]
 position = Vector2(606, 1277)
 collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_3v8ii")
 
 [node name="1" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=878151256]
-position = Vector2(-206, 1346)
+position = Vector2(-219, 1388)
 shape = SubResource("SegmentShape2D_esfn8")
 
 [node name="2" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=573647169]
@@ -183,7 +192,7 @@ position = Vector2(1407.625, 1396.75)
 shape = SubResource("RectangleShape2D_esfn8")
 
 [node name="4" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1103287120]
-position = Vector2(1046.0625, 1407)
+position = Vector2(791.53125, 1477)
 shape = SubResource("RectangleShape2D_4m316")
 
 [node name="5" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=425501438]
@@ -203,11 +212,11 @@ position = Vector2(507, 1232)
 shape = SubResource("SegmentShape2D_dvpjc")
 
 [node name="9" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1435864161]
-position = Vector2(2554.625, 774.75)
+position = Vector2(2439.1875, 809.375)
 shape = SubResource("RectangleShape2D_dvpjc")
 
 [node name="10" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1111261081]
-position = Vector2(1796.9063, 906.3164)
+position = Vector2(1737.9063, 919.8164)
 shape = SubResource("RectangleShape2D_8ryg7")
 
 [node name="11" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1905616939]
@@ -215,16 +224,20 @@ position = Vector2(1650, 855)
 shape = SubResource("RectangleShape2D_4iyas")
 
 [node name="12" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=373621745]
-position = Vector2(1511, 318)
+position = Vector2(1518, 324)
 shape = SubResource("RectangleShape2D_udkwa")
 
 [node name="13" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1945428573]
-position = Vector2(1894, 631.78955)
+position = Vector2(1866, 626)
 shape = SubResource("RectangleShape2D_nrttq")
 
 [node name="14" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1113372979]
 position = Vector2(4654, -484.5)
 shape = SubResource("RectangleShape2D_ibfnc")
+
+[node name="15" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=780882495]
+position = Vector2(1884, 970)
+shape = SubResource("RectangleShape2D_2tipw")
 
 [node name="Soul" parent="World" unique_id=472843395 instance=ExtResource("3_2ey7n")]
 position = Vector2(724.00006, 2290)
@@ -247,8 +260,8 @@ animation = &"idle"
 script = ExtResource("14_3v8ii")
 air_accel = 1600.0
 ground_friction = 800.0
-gravity = 1000.0
-jump_velocity = -780.0
+gravity = 900.0
+jump_velocity = -720.0
 max_fall_speed = 1200.0
 body_path = NodePath("..")
 sprite_path = NodePath("../AnimatedSnake")
