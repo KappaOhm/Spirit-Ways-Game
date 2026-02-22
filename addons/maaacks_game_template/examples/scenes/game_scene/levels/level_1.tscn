@@ -10,13 +10,13 @@
 [ext_resource type="PackedScene" uid="uid://j4n0vtfrpc6y" path="res://actors/actor.tscn" id="4_e3xq8"]
 [ext_resource type="Script" uid="uid://pr360oagdbm2" path="res://camera/camera.gd" id="5_e3xq8"]
 [ext_resource type="Script" uid="uid://sm71ksdoedxk" path="res://movement controller/movement_controller.gd" id="5_g4os0"]
-[ext_resource type="Texture2D" uid="uid://defqhhdq78onv" path="res://sprites/rabbit.png" id="5_is4cv"]
 [ext_resource type="Script" uid="uid://cav2oeoljt2mr" path="res://animations/scripted_waypoint.gd" id="6_is4cv"]
-[ext_resource type="Texture2D" uid="uid://wrl8go6tlhw4" path="res://sprites/snail.png" id="7_3xdoi"]
 [ext_resource type="Script" uid="uid://c3oa53r66ubaw" path="res://animations/scripted_possession.gd" id="7_i7uqc"]
 [ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
 [ext_resource type="PackedScene" uid="uid://ceosghqutgxop" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_2.tscn" id="8_ic8rr"]
+[ext_resource type="SpriteFrames" uid="uid://6vqo0cv823sg" path="res://animations/white_rabbit.tres" id="13_ohobd"]
 [ext_resource type="PackedScene" uid="uid://bkcsjsk2ciff" path="res://addons/maaacks_game_template/base/nodes/music_players/background_music_player.tscn" id="14_oycfg"]
+[ext_resource type="SpriteFrames" uid="uid://dadnsh3n5w04a" path="res://animations/snail.tres" id="15_ohobd"]
 [ext_resource type="Shader" uid="uid://blxghueacm816" path="res://actors/outline.gdshader" id="16_2kp3q"]
 [ext_resource type="SpriteFrames" uid="uid://budorixr36ru8" path="res://animations/penguin.tres" id="16_41mty"]
 [ext_resource type="Texture2D" uid="uid://c77y4tlusuy8e" path="res://sprites/gear.png" id="17_y3fp6"]
@@ -28,10 +28,10 @@ bounce = 0.16
 absorbent = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j40lb"]
-size = Vector2(19.818089, 7.7653275)
+size = Vector2(18.926714, 7.7653275)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ctwju"]
-size = Vector2(138.15228, 74.25)
+size = Vector2(138.15228, 68)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fcirw"]
 size = Vector2(19.443, 285.00015)
@@ -40,19 +40,44 @@ size = Vector2(19.443, 285.00015)
 size = Vector2(39.61061, 285.00015)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2kp3q"]
-size = Vector2(3.0798054, 146.00049)
+size = Vector2(11.4132, 137.00049)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lwg47"]
+size = Vector2(74.34337, 71.00021)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j3d2e"]
+size = Vector2(74.34337, 71.00021)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0pl1m"]
+size = Vector2(56.374626, 266.50098)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pw1po"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k3sg3"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2kp3q"]
 shader = ExtResource("16_2kp3q")
-shader_parameter/outline_color = Color(0.47843137, 0.8235294, 0.6117647, 1)
+shader_parameter/outline_color = Color(0.97, 0.76, 0.45, 1)
 shader_parameter/outline_size = 0.0
 shader_parameter/samples = 24
+shader_parameter/max_outline_size = 5.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ohobd"]
 shader = ExtResource("16_2kp3q")
-shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
-shader_parameter/outline_size = 5.0
+shader_parameter/outline_color = Color(0.97, 0.76, 0.45, 1)
+shader_parameter/outline_size = 0.0
 shader_parameter/samples = 24
+shader_parameter/max_outline_size = 5.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1har"]
 size = Vector2(2118, 1310)
@@ -138,13 +163,13 @@ collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_j40lb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1172648073]
-position = Vector2(-174.63791, -82)
-scale = Vector2(2.973227, 5.496301)
+position = Vector2(-175.96307, -82)
+scale = Vector2(2.973227, 5.4963007)
 shape = SubResource("RectangleShape2D_j40lb")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=687086133]
-position = Vector2(33.82251, 91.875)
-scale = Vector2(0.9999999, 0.99999964)
+position = Vector2(33.82251, 95)
+scale = Vector2(0.9999999, 0.9999996)
 shape = SubResource("RectangleShape2D_ctwju")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1880342293]
@@ -158,9 +183,24 @@ scale = Vector2(0.9999997, 0.9999994)
 shape = SubResource("RectangleShape2D_41mty")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1232066692]
-position = Vector2(-36.865967, 56)
-scale = Vector2(0.9999989, 0.9999969)
+position = Vector2(-41.032593, 60.5)
+scale = Vector2(0.9999989, 0.9999967)
 shape = SubResource("RectangleShape2D_2kp3q")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=429087355]
+position = Vector2(-69.92766, 179)
+scale = Vector2(0.9999989, 0.9999963)
+shape = SubResource("RectangleShape2D_lwg47")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1570499149]
+position = Vector2(-146.377, 225)
+scale = Vector2(0.9999989, 0.9999963)
+shape = SubResource("RectangleShape2D_j3d2e")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1058416405]
+position = Vector2(-212.3191, 78.00001)
+scale = Vector2(0.9999989, 0.9999961)
+shape = SubResource("RectangleShape2D_0pl1m")
 
 [node name="Soul" parent="World" unique_id=472843395 instance=ExtResource("3_2ey7n")]
 position = Vector2(296.00003, 2379)
@@ -168,46 +208,75 @@ scale = Vector2(5, 5)
 max_speed = 600.0
 
 [node name="Rabbit" parent="World" unique_id=1578154486 instance=ExtResource("4_e3xq8")]
-position = Vector2(2786, 1633.0001)
+position = Vector2(2790, 1654.0001)
 scale = Vector2(3, 3)
+floor_snap_length = 2.1
+outline_material = SubResource("ShaderMaterial_pw1po")
 initially_locked = true
-actor_texture = ExtResource("5_is4cv")
-actor_scale = Vector2(0.02, 0.02)
+actor_scale = Vector2(0.3, 0.3)
+
+[node name="AnimatedRabbit" type="AnimatedSprite2D" parent="World/Rabbit" unique_id=1694340113]
+material = SubResource("ShaderMaterial_pw1po")
+position = Vector2(0.6666667, 2.999999)
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("13_ohobd")
+animation = &"idle"
 
 [node name="Movement" type="Node" parent="World/Rabbit" unique_id=1683857905]
 script = ExtResource("5_g4os0")
+body_path = NodePath("..")
+sprite_path = NodePath("../AnimatedRabbit")
+anim_run = &"walk"
+anim_fall = &"walk"
 
 [node name="Snail" parent="World" unique_id=180562038 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
-position = Vector2(947, 2618)
+position = Vector2(1058, 2594)
 motion_mode = 1
-initially_locked = true
+outline_material = SubResource("ShaderMaterial_k3sg3")
+camera_return_mode = 2
 unlocks_on_interact = [NodePath("../Rabbit")]
-actor_texture = ExtResource("7_3xdoi")
-actor_scale = Vector2(0.07, 0.07)
+
+[node name="AnimationSnail" type="AnimatedSprite2D" parent="World/Snail" unique_id=567247603]
+material = SubResource("ShaderMaterial_k3sg3")
+sprite_frames = ExtResource("15_ohobd")
+animation = &"idle"
 
 [node name="ScriptedPath" type="Node2D" parent="World/Snail" unique_id=1303889551]
 
-[node name="P1" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=861829307]
+[node name="P1" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=208536288]
 script = ExtResource("6_is4cv")
+move_anim = &"walk"
+idle_anim = &"idle"
+reverse_anim = &"walk"
 speed_override = 1000.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
-[node name="P2" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=834543447]
-position = Vector2(573, -49)
+[node name="P2" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=1367341957]
+position = Vector2(733, -141)
 script = ExtResource("6_is4cv")
+move_anim = &"walk"
+idle_anim = &"idle"
+reverse_anim = &"walk"
 speed_override = 1000.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
-[node name="P3" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=865747851]
-position = Vector2(1579, -590)
+[node name="P3" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=1009664586]
+position = Vector2(1428, -594)
 script = ExtResource("6_is4cv")
+idle_anim = &"idle"
 speed_override = 1000.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
 [node name="ScriptedPossession" type="Node" parent="World/Snail" unique_id=414890704 node_paths=PackedStringArray("waypoints_root")]
 script = ExtResource("7_i7uqc")
 waypoints_root = NodePath("../ScriptedPath")
+animated_sprite_path = NodePath("../AnimationSnail")
+default_move_anim = &"walk"
+default_idle_anim = &"idle"
 
 [node name="Penguin" parent="World" unique_id=939119080 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
 position = Vector2(704, 322)
-outline_thickness_on_hover = 0.0
+outline_material = SubResource("ShaderMaterial_2kp3q")
 unlocks_on_interact = [NodePath("../Goat")]
 
 [node name="PenguinAnimation" type="AnimatedSprite2D" parent="World/Penguin" unique_id=1535855259]
@@ -218,7 +287,6 @@ animation = &"penguin_walk"
 [node name="Node2D" type="Node2D" parent="World/Penguin" unique_id=162308290]
 
 [node name="1" type="Marker2D" parent="World/Penguin/Node2D" unique_id=632987235]
-position = Vector2(119, -31)
 script = ExtResource("6_is4cv")
 wait_seconds = 1.0
 move_anim = &"penguin_slide"
@@ -251,7 +319,8 @@ default_idle_anim = &"penguin_walk"
 metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 
 [node name="Goat" parent="World" unique_id=1578083524 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
-position = Vector2(540, 1936)
+position = Vector2(669, 1870)
+outline_material = SubResource("ShaderMaterial_ohobd")
 camera_return_mode = 2
 unlocks_on_interact = [NodePath("../Snail")]
 
@@ -272,7 +341,7 @@ speed_override = 500.0
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
 [node name="p2" type="Marker2D" parent="World/Goat/Path" unique_id=927324759]
-position = Vector2(440, -351)
+position = Vector2(463, -380)
 script = ExtResource("6_is4cv")
 wait_seconds = 1.0
 move_anim = &"jump up"

@@ -23,5 +23,5 @@ animations = [{
 }],
 "loop": true,
 "name": &"penguin_walk",
-"speed": 3.0
+"speed": 4.0
 }]

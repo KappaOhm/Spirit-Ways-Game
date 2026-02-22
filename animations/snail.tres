@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dadnsh3n5w04a"]
+
+[ext_resource type="Texture2D" uid="uid://c8cjxustejmdp" path="res://sprites/props/proop__0051_Cara-53.png" id="1_qwntl"]
+[ext_resource type="Texture2D" uid="uid://ddnwh8ndit1h3" path="res://sprites/props/proop__0052_Cara-54.png" id="2_t5sxb"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qwntl")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qwntl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_t5sxb")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 3.0
+}]

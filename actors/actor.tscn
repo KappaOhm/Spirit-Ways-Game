@@ -9,10 +9,11 @@ shader = ExtResource("1_k3sg3")
 shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
 shader_parameter/outline_size = 0.0
 shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rs0au"]
-radius = 19.480518
-height = 47.532894
+radius = 7.7922077
+height = 20.504385
 
 [node name="ActorBody" type="CharacterBody2D" unique_id=939119080]
 collision_mask = 2
@@ -28,13 +29,11 @@ scale = Vector2(1.7199998, 1.8399993)
 shape = SubResource("CapsuleShape2D_rs0au")
 
 [node name="PossesPrompt" type="Sprite2D" parent="." unique_id=423188621]
-visible = false
 modulate = Color(1, 1, 1, 0)
-position = Vector2(0, -100)
+position = Vector2(0, -78)
 texture = ExtResource("5_qk0bj")
 
 [node name="HoverArea" type="Area2D" parent="." unique_id=1366400641]
-visible = false
 
 [node name="HoverCollision" type="CollisionShape2D" parent="HoverArea" unique_id=1813986499]
 position = Vector2(1, 1.000001)

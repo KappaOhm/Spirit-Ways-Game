@@ -6,29 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://o125sxe3hn7k" path="res://sprites/props/proop__0059_pen-61.png" id="3_ykrsh"]
 [ext_resource type="Texture2D" uid="uid://bl3e5qde8yvro" path="res://sprites/props/proop__0060_pen-62.png" id="4_g14j6"]
 [ext_resource type="SpriteFrames" uid="uid://b0s6igwip1vu0" path="res://animations/goat.tres" id="4_vbegm"]
+[ext_resource type="SpriteFrames" uid="uid://dadnsh3n5w04a" path="res://animations/snail.tres" id="5_ehkex"]
 [ext_resource type="SpriteFrames" uid="uid://6jnmsrkh4gkb" path="res://animations/soul.tres" id="5_ykrsh"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_00tp4"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_ppyta")
-}],
-"loop": true,
-"name": &"penguin_slide",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_ykrsh")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_g14j6")
-}],
-"loop": true,
-"name": &"penguin_walk",
-"speed": 3.0
-}]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_77dp3"]
 animations = [{
@@ -105,7 +84,7 @@ position = Vector2(3, -2)
 sprite_frames = ExtResource("1_37kl0")
 animation = &"penguin_walk"
 autoplay = "penguin_walk"
-frame_progress = 0.2727919
+frame_progress = 0.5761616
 
 [node name="WhiteRabbit" type="AnimatedSprite2D" parent="." unique_id=375071069]
 visible = false
@@ -114,7 +93,6 @@ position = Vector2(3, -2)
 sprite_frames = ExtResource("2_00tp4")
 animation = &"walk"
 autoplay = "idle"
-frame_progress = 0.74056536
 
 [node name="Soul" type="AnimatedSprite2D" parent="." unique_id=1638833762]
 visible = false
@@ -126,19 +104,19 @@ autoplay = "idle"
 frame_progress = 0.057650026
 
 [node name="Goat" type="AnimatedSprite2D" parent="." unique_id=2033887561]
-texture_filter = 1
-position = Vector2(3, -2)
-sprite_frames = ExtResource("4_vbegm")
-animation = &"jump down"
-autoplay = "idle"
-
-[node name="Penguin5" type="AnimatedSprite2D" parent="." unique_id=727093123]
 visible = false
 texture_filter = 1
 position = Vector2(3, -2)
-sprite_frames = SubResource("SpriteFrames_00tp4")
-animation = &"penguin_walk"
-autoplay = "penguin_walk"
+sprite_frames = ExtResource("4_vbegm")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Snail" type="AnimatedSprite2D" parent="." unique_id=727093123]
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("5_ehkex")
+animation = &"walk"
+autoplay = "idle"
 
 [node name="Penguin6" type="AnimatedSprite2D" parent="." unique_id=797097157]
 visible = false

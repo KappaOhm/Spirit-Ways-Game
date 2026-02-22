@@ -2,8 +2,8 @@
 extends CharacterBody2D
 class_name PossessableActor
 
-@export var outline_thickness_on_hover: float = 5.0
-
+@export var outline_thickness_on_hover: float = 3.0
+@export var outline_material: ShaderMaterial
 @export_category("Camera")
 @export var possessed_zoom: Vector2 = Vector2.INF # INF = use level default
 
@@ -65,10 +65,10 @@ func _ready() -> void:
 	# - Base actor.tscn already has the ShaderMaterial on Sprite2D.
 	# - Instance AnimatedSprite2D usually has no material; copy it over.
 	if _outline_visual != null:
-		if _outline_visual.material is ShaderMaterial:
-			_outline_visual.material = _outline_visual.material.duplicate()
-		elif sprite != null and sprite.material is ShaderMaterial:
-			_outline_visual.material = sprite.material.duplicate()
+		if outline_material != null:
+			_outline_visual.material = outline_material
+		elif _outline_visual.material is ShaderMaterial:
+			outline_material = _outline_visual.material as ShaderMaterial
 
 	# Hover signals (keep hover ONLY for prompt; outline is driven by soul overlap)
 	if hover_area != null:
@@ -81,8 +81,8 @@ func _ready() -> void:
 		possess_prompt.visible = false
 		possess_prompt.modulate.a = 0.0
 
-	# Start hidden
-	_set_outline(0.0)
+	# Start at configured thickness if you want it visible immediately, otherwise 0.
+	_set_outline(outline_thickness_on_hover if (_unlocked and _soul_inside) else 0.0)
 
 	# Start disabled until possessed (only in-game; keep editor view intact)
 	if not Engine.is_editor_hint():
