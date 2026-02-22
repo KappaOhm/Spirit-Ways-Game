@@ -45,6 +45,10 @@ var _has_pre_cam: bool = false
 var _post_follow_actor: PossessableActor = null
 var _post_follow_until_msec: int = 0
 
+# Scripted possession auto-release hook (internal)
+var _scripted_finish_source: Object = null
+var _scripted_finish_callable: Callable = Callable()
+
 func _ready() -> void:
 	add_to_group("level")
 
@@ -182,6 +186,22 @@ func _unhandled_input(event: InputEvent) -> void:
 				_unpossess()
 				get_viewport().set_input_as_handled()
 
+func _clear_scripted_finish_hook() -> void:
+	if _scripted_finish_source != null and is_instance_valid(_scripted_finish_source):
+		if _scripted_finish_source.has_signal("finished") and _scripted_finish_source.is_connected("finished", _scripted_finish_callable):
+			_scripted_finish_source.disconnect("finished", _scripted_finish_callable)
+	_scripted_finish_source = null
+	_scripted_finish_callable = Callable()
+
+func _on_scripted_possession_finished(actor: PossessableActor) -> void:
+	# Automatic unpossess when scripted path finishes for the currently possessed actor.
+	if actor == null:
+		return
+	if possessed_actor != actor:
+		return
+	_clear_scripted_finish_hook()
+	_unpossess()
+
 func _possess(actor: PossessableActor) -> void:
 	possessed_actor = actor
 
@@ -211,12 +231,21 @@ func _possess(actor: PossessableActor) -> void:
 	if sp != null and sp.has_method("start"):
 		actor.set_controls_enabled(false)
 		sp.call("start")
+
+		# Auto-unpossess when the scripted path finishes (no per-animal wiring)
+		_clear_scripted_finish_hook()
+		if sp.has_signal("finished"):
+			_scripted_finish_source = sp
+			_scripted_finish_callable = Callable(self, "_on_scripted_possession_finished").bind(actor)
+			sp.connect("finished", _scripted_finish_callable)
 	else:
 		actor.set_controls_enabled(true)
 
 func _unpossess() -> void:
 	if possessed_actor == null:
 		return
+
+	_clear_scripted_finish_hook()
 
 	var released_actor := possessed_actor
 	var release_pos := released_actor.global_position
