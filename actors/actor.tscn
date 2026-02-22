@@ -16,6 +16,9 @@ shader_parameter/outline_size = 0.0
 [node name="ActorBody" type="CharacterBody2D" unique_id=939119080]
 collision_mask = 2
 script = ExtResource("1_y4hdp")
+possessed_zoom = Vector2(inf, inf)
+camera_return_mode = null
+post_unpossess_follow_seconds = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1629444240]
 material = SubResource("ShaderMaterial_k3sg3")
@@ -32,16 +35,13 @@ scale = Vector2(20, 15)
 mesh = SubResource("CapsuleMesh_12amm")
 
 [node name="PossesPrompt" type="Sprite2D" parent="." unique_id=423188621]
-visible = false
 modulate = Color(1, 1, 1, 0)
-position = Vector2(0, -40)
-scale = Vector2(0.35, 0.35)
+position = Vector2(0, -100)
 texture = ExtResource("5_qk0bj")
 
 [node name="HoverArea" type="Area2D" parent="." unique_id=1366400641]
 
 [node name="HoverCollision" type="CollisionShape2D" parent="HoverArea" unique_id=1813986499]
-visible = false
 position = Vector2(1, 1.000001)
 scale = Vector2(1.7966667, 2.1458824)
 shape = SubResource("CapsuleShape2D_rs0au")

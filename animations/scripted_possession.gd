@@ -29,6 +29,15 @@ var _baked_steps: Array = [] # Array[Dictionary] baked on first run
 var _base_flip_h_set: bool = false
 var _base_flip_h: bool = false
 
+func _ready() -> void:
+	# ... keep your existing _ready code ...
+	var s := get_node_or_null(animated_sprite_path) as AnimatedSprite2D
+	# Ensure default idle is playing before any interaction
+	if s != null:
+		if default_idle_anim != &"":
+			s.play(default_idle_anim)
+		else:
+			s.play()
 
 func can_unpossess() -> bool:
 	return not (_running and lock_unpossess)

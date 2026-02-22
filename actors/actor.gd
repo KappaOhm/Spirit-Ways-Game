@@ -7,6 +7,15 @@ class_name PossessableActor
 @export_category("Camera")
 @export var possessed_zoom: Vector2 = Vector2.INF # INF = use level default
 
+enum CameraReturnMode {
+	RESTORE_PREVIOUS,
+	LOCK_ON_RELEASE_POS,
+	FOLLOW_ACTOR_BRIEFLY
+}
+
+@export var camera_return_mode: CameraReturnMode = CameraReturnMode.LOCK_ON_RELEASE_POS
+@export var post_unpossess_follow_seconds: float = 0.8
+
 @export_category("Unlock")
 @export var initially_locked: bool = false
 @export var unlocks_on_interact: Array[PossessableActor] = []
@@ -44,8 +53,9 @@ func _ready() -> void:
 	# If this actor has ScriptedPossession, unlock chain when it finishes.
 	var sp := get_node_or_null("ScriptedPossession")
 	if sp != null and sp.has_signal("finished"):
-		if not sp.finished.is_connected(_on_interaction_completed):
-			sp.finished.connect(_on_interaction_completed)
+		var cb := Callable(self, "_on_interaction_completed")
+		if not sp.is_connected("finished", cb):
+			sp.connect("finished", cb)
 
 	# Unique shader instance per actor (outline works per-instance)
 	if sprite != null and sprite.material is ShaderMaterial:

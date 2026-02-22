@@ -1,0 +1,354 @@
+[gd_scene format=3 uid="uid://ck74pbk747v5r"]
+
+[ext_resource type="Script" uid="uid://3bd6350v3ux5" path="res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level.gd" id="1_awc2m"]
+[ext_resource type="Texture2D" uid="uid://bwek021heb83a" path="res://sprites/back_lvl_1.png" id="2_xbaqx"]
+[ext_resource type="Theme" uid="uid://cc7juu78cpxfb" path="res://addons/maaacks_game_template/examples/resources/themes/expedition.tres" id="2_y3fp6"]
+[ext_resource type="PackedScene" uid="uid://ovjq5oev4rmm" path="res://soul/soul.tscn" id="3_2ey7n"]
+[ext_resource type="AudioStream" uid="uid://p5l8eau3xkvm" path="res://sound/night_theme_1.wav" id="3_oycfg"]
+[ext_resource type="Script" uid="uid://cqq4mkrtsep5w" path="res://world/world.gd" id="3_xbaqx"]
+[ext_resource type="Script" uid="uid://1dqm6j05a23n" path="res://addons/maaacks_game_template/examples/scenes/game_scene/levels/settings_button.gd" id="4_ctwju"]
+[ext_resource type="PackedScene" uid="uid://j4n0vtfrpc6y" path="res://actors/actor.tscn" id="4_e3xq8"]
+[ext_resource type="Script" uid="uid://pr360oagdbm2" path="res://camera/camera.gd" id="5_e3xq8"]
+[ext_resource type="Script" uid="uid://sm71ksdoedxk" path="res://movement controller/movement_controller.gd" id="5_g4os0"]
+[ext_resource type="Texture2D" uid="uid://defqhhdq78onv" path="res://sprites/rabbit.png" id="5_is4cv"]
+[ext_resource type="Script" uid="uid://cav2oeoljt2mr" path="res://animations/scripted_waypoint.gd" id="6_is4cv"]
+[ext_resource type="Texture2D" uid="uid://wrl8go6tlhw4" path="res://sprites/snail.png" id="7_3xdoi"]
+[ext_resource type="Script" uid="uid://c3oa53r66ubaw" path="res://animations/scripted_possession.gd" id="7_i7uqc"]
+[ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
+[ext_resource type="PackedScene" uid="uid://ceosghqutgxop" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_2.tscn" id="8_ic8rr"]
+[ext_resource type="PackedScene" uid="uid://bkcsjsk2ciff" path="res://addons/maaacks_game_template/base/nodes/music_players/background_music_player.tscn" id="14_oycfg"]
+[ext_resource type="Shader" uid="uid://blxghueacm816" path="res://actors/outline.gdshader" id="16_2kp3q"]
+[ext_resource type="SpriteFrames" uid="uid://budorixr36ru8" path="res://animations/penguin.tres" id="16_41mty"]
+[ext_resource type="Texture2D" uid="uid://dlta2ifm1rtp0" path="res://sprites/goat.png" id="17_41mty"]
+[ext_resource type="Texture2D" uid="uid://c77y4tlusuy8e" path="res://sprites/gear.png" id="17_y3fp6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j40lb"]
+friction = 0.77
+bounce = 0.16
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j40lb"]
+size = Vector2(19.818089, 7.7653275)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ctwju"]
+size = Vector2(138.15228, 74.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fcirw"]
+size = Vector2(19.443, 285.00015)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_41mty"]
+size = Vector2(39.61061, 285.00015)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kp3q"]
+size = Vector2(3.0798054, 146.00049)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ohobd"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1har"]
+size = Vector2(2118, 1310)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ic8rr"]
+size = Vector2(1658.5, 1313)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ohobd"]
+size = Vector2(2781, 1371)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pw1po"]
+size = Vector2(1921, 1140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hk3x6"]
+size = Vector2(2340, 1350)
+
+[node name="Level1" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "intro_from", "intro_to", "soul", "camera_regions")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 4720.0
+offset_bottom = 2020.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_awc2m")
+next_level_path = "res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level_2.tscn"
+intro_duration = 0.0
+intro_zoom = null
+camera_rig = NodePath("World/CameraRig")
+intro_from = NodePath("World/Markers/Marker1")
+intro_to = NodePath("World/Markers/Marker2")
+soul = NodePath("World/Soul")
+camera_regions = NodePath("World/CameraRegions")
+region_update_hz = null
+lock_soul_to_current_region = null
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1763432367]
+
+[node name="SettingsButton" type="Button" parent="UI" unique_id=1046934411]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 136.0
+offset_bottom = 96.0
+grow_vertical = 0
+scale = Vector2(0.3, 0.3)
+theme = ExtResource("2_y3fp6")
+icon = ExtResource("17_y3fp6")
+script = ExtResource("4_ctwju")
+
+[node name="BackgroundMusicPlayer" parent="." unique_id=1446051342 instance=ExtResource("14_oycfg")]
+stream = ExtResource("3_oycfg")
+volume_db = -2.909
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -26.0
+offset_top = 3.0
+offset_right = -248.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.44888037, 0.6152626, 0.56138664, 1)
+
+[node name="World" type="Node2D" parent="." unique_id=1168974750 node_paths=PackedStringArray("camera_rig")]
+script = ExtResource("3_xbaqx")
+camera_rig = NodePath("CameraRig")
+
+[node name="Background" type="Sprite2D" parent="World" unique_id=1713924707]
+scale = Vector2(0.958, 1)
+texture = ExtResource("2_xbaqx")
+centered = false
+
+[node name="RabbitCollision" type="StaticBody2D" parent="World" unique_id=886124908]
+position = Vector2(3254.0002, 1831)
+scale = Vector2(2.7599976, 1)
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_j40lb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1172648073]
+position = Vector2(-174.63791, -82)
+scale = Vector2(2.973227, 5.496301)
+shape = SubResource("RectangleShape2D_j40lb")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=687086133]
+position = Vector2(33.82251, 91.875)
+scale = Vector2(0.9999999, 0.99999964)
+shape = SubResource("RectangleShape2D_ctwju")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1880342293]
+position = Vector2(92.39133, -93)
+scale = Vector2(0.99999946, 0.9999986)
+shape = SubResource("RectangleShape2D_fcirw")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1900447298]
+position = Vector2(-221.01471, -255)
+scale = Vector2(0.9999997, 0.9999994)
+shape = SubResource("RectangleShape2D_41mty")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1232066692]
+position = Vector2(-36.865967, 56)
+scale = Vector2(0.9999989, 0.9999969)
+shape = SubResource("RectangleShape2D_2kp3q")
+
+[node name="Soul" parent="World" unique_id=472843395 instance=ExtResource("3_2ey7n")]
+position = Vector2(296.00003, 2379)
+scale = Vector2(5, 5)
+max_speed = 600.0
+
+[node name="Rabbit" parent="World" unique_id=1578154486 instance=ExtResource("4_e3xq8")]
+position = Vector2(2786, 1633.0001)
+scale = Vector2(3, 3)
+initially_locked = true
+actor_texture = ExtResource("5_is4cv")
+actor_scale = Vector2(0.02, 0.02)
+
+[node name="Movement" type="Node" parent="World/Rabbit" unique_id=1683857905]
+script = ExtResource("5_g4os0")
+
+[node name="Snail" parent="World" unique_id=180562038 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
+position = Vector2(947, 2618)
+motion_mode = 1
+initially_locked = true
+unlocks_on_interact = [NodePath("../Rabbit")]
+actor_texture = ExtResource("7_3xdoi")
+actor_scale = Vector2(0.07, 0.07)
+
+[node name="ScriptedPath" type="Node2D" parent="World/Snail" unique_id=1303889551]
+
+[node name="P1" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=861829307]
+script = ExtResource("6_is4cv")
+speed_override = 1000.0
+
+[node name="P2" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=834543447]
+position = Vector2(573, -49)
+script = ExtResource("6_is4cv")
+speed_override = 1000.0
+
+[node name="P3" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=865747851]
+position = Vector2(1579, -590)
+script = ExtResource("6_is4cv")
+speed_override = 1000.0
+
+[node name="ScriptedPossession" type="Node" parent="World/Snail" unique_id=414890704 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../ScriptedPath")
+
+[node name="Penguin" parent="World" unique_id=939119080 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
+position = Vector2(704, 322)
+unlocks_on_interact = [NodePath("../Goat")]
+
+[node name="PenguinAnimation" type="AnimatedSprite2D" parent="World/Penguin" unique_id=1535855259]
+material = SubResource("ShaderMaterial_ohobd")
+sprite_frames = ExtResource("16_41mty")
+animation = &"penguin_walk"
+
+[node name="Node2D" type="Node2D" parent="World/Penguin" unique_id=162308290]
+
+[node name="1" type="Marker2D" parent="World/Penguin/Node2D" unique_id=632987235]
+position = Vector2(119, -31)
+script = ExtResource("6_is4cv")
+wait_seconds = 1.0
+move_anim = &"penguin_slide"
+idle_anim = &"penguin_walk"
+speed_override = 800.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="2" type="Marker2D" parent="World/Penguin/Node2D" unique_id=785164847]
+position = Vector2(654, 298)
+script = ExtResource("6_is4cv")
+move_anim = &"penguin_slide"
+idle_anim = &"penguin_walk"
+speed_override = 800.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="3" type="Marker2D" parent="World/Penguin/Node2D" unique_id=280392447]
+position = Vector2(1679, -48)
+script = ExtResource("6_is4cv")
+move_anim = &"penguin_slide"
+idle_anim = &"penguin_walk"
+speed_override = 700.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="ScriptedPossession" type="Node" parent="World/Penguin" unique_id=115695208 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../Node2D")
+animated_sprite_path = NodePath("../PenguinAnimation")
+default_move_anim = &"penguin_slide"
+default_idle_anim = &"penguin_walk"
+metadata/_custom_type_script = "uid://c3oa53r66ubaw"
+
+[node name="Goat" parent="World" unique_id=1578083524 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
+position = Vector2(697, 1867)
+unlocks_on_interact = [NodePath("../Snail")]
+actor_texture = ExtResource("17_41mty")
+actor_scale = Vector2(0.1, 0.1)
+
+[node name="Path" type="Node2D" parent="World/Goat" unique_id=1134455392]
+
+[node name="p1" type="Marker2D" parent="World/Goat/Path" unique_id=813613508]
+script = ExtResource("6_is4cv")
+wait_seconds = 1.0
+speed_override = 500.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="p2" type="Marker2D" parent="World/Goat/Path" unique_id=927324759]
+position = Vector2(440, -351)
+script = ExtResource("6_is4cv")
+wait_seconds = 1.0
+speed_override = 600.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="p3" type="Marker2D" parent="World/Goat/Path" unique_id=1243686570]
+position = Vector2(297, -1088)
+script = ExtResource("6_is4cv")
+speed_override = 500.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="ScriptedPossession" type="Node" parent="World/Goat" unique_id=858466250 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../Path")
+metadata/_custom_type_script = "uid://c3oa53r66ubaw"
+
+[node name="CameraRegions" type="Node2D" parent="World" unique_id=1243428056]
+visible = false
+
+[node name="RegionA" type="Area2D" parent="World/CameraRegions" unique_id=1078874288]
+position = Vector2(1060, 2086)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionA" unique_id=379642252]
+shape = SubResource("RectangleShape2D_e1har")
+metadata/_edit_lock_ = true
+
+[node name="RegionB" type="Area2D" parent="World/CameraRegions" unique_id=1084390244]
+position = Vector2(2957, 2085)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionB" unique_id=991780028]
+shape = SubResource("RectangleShape2D_ic8rr")
+metadata/_edit_lock_ = true
+
+[node name="RegionC" type="Area2D" parent="World/CameraRegions" unique_id=1441626182]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionC" unique_id=26504545]
+position = Vector2(1380.5, 698.5)
+shape = SubResource("RectangleShape2D_ohobd")
+metadata/_edit_lock_ = true
+
+[node name="RegionD" type="Area2D" parent="World/CameraRegions" unique_id=1907885736]
+position = Vector2(3849, 1527)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionD" unique_id=111477691]
+position = Vector2(920.5, 624)
+shape = SubResource("RectangleShape2D_pw1po")
+metadata/_edit_lock_ = true
+
+[node name="RegioE" type="Area2D" parent="World/CameraRegions" unique_id=245648073]
+position = Vector2(3401, 541)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegioE" unique_id=584928149]
+position = Vector2(1184, 197)
+shape = SubResource("RectangleShape2D_hk3x6")
+metadata/_edit_lock_ = true
+
+[node name="Markers" type="Node2D" parent="World" unique_id=64962265]
+visible = false
+
+[node name="Marker1" type="Marker2D" parent="World/Markers" unique_id=866335830]
+
+[node name="Marker2" type="Marker2D" parent="World/Markers" unique_id=1846997022]
+position = Vector2(0, 2740)
+
+[node name="CameraRig" type="Node2D" parent="World" unique_id=356133625 node_paths=PackedStringArray("camera", "background_sprite", "fade_rect")]
+visible = false
+script = ExtResource("5_e3xq8")
+camera = NodePath("Camera2D")
+background_sprite = NodePath("../Background")
+fade_rect = NodePath("FadeLayer/FadeRect")
+
+[node name="Camera2D" type="Camera2D" parent="World/CameraRig" unique_id=1733688219]
+limit_enabled = false
+
+[node name="FadeLayer" type="CanvasLayer" parent="World/CameraRig" unique_id=1701662951]
+
+[node name="FadeRect" type="ColorRect" parent="World/CameraRig/FadeLayer" unique_id=1140225096]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -23.0
+offset_top = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="TutorialManager" type="Node" parent="." unique_id=169414830]
+unique_name_in_owner = true
+script = ExtResource("7_j40lb")
+tutorial_scenes = Array[PackedScene]([ExtResource("8_ic8rr")])

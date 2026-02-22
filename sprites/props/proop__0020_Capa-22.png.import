@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://capfnwb7j42l6"
-path="res://.godot/imported/proops_game.png-e406a9e72cf92ad9b9d3fe4bb1ffcd39.ctex"
+uid="uid://cllqa65y3b10a"
+path="res://.godot/imported/proop__0020_Capa-22.png-366a397a040158668a400ebe7ea41a73.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/proops_game.png"
-dest_files=["res://.godot/imported/proops_game.png-e406a9e72cf92ad9b9d3fe4bb1ffcd39.ctex"]
+source_file="res://sprites/props/proop__0020_Capa-22.png"
+dest_files=["res://.godot/imported/proop__0020_Capa-22.png-366a397a040158668a400ebe7ea41a73.ctex"]
 
 [params]
 

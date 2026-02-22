@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://fd87hdyhrkeo"]
+
+[ext_resource type="SpriteFrames" uid="uid://budorixr36ru8" path="res://animations/penguin.tres" id="1_37kl0"]
+
+[node name="Node2D" type="Node2D" unique_id=2113464922]
+
+[node name="Penguin" type="AnimatedSprite2D" parent="." unique_id=1532204863]
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("1_37kl0")
+animation = &"penguin_slide"
+autoplay = "penguin_walk"
+frame_progress = 0.11575013

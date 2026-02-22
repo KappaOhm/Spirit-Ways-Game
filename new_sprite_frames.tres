@@ -1,0 +1,37 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dl6ikc1a6tw22"]
+
+[ext_resource type="Texture2D" uid="uid://drysj5y6afmgc" path="res://sprites/animals sprite.png" id="1_o5qi2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppyta"]
+atlas = ExtResource("1_o5qi2")
+region = Rect2(342, 0, 142, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6uqi0"]
+atlas = ExtResource("1_o5qi2")
+region = Rect2(177, 0, 147, 223)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8uh7m"]
+atlas = ExtResource("1_o5qi2")
+region = Rect2(30, 0, 147, 223)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppyta")
+}],
+"loop": true,
+"name": &"penguin_slide",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6uqi0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8uh7m")
+}],
+"loop": true,
+"name": &"penguin_walk",
+"speed": 4.0
+}]
