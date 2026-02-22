@@ -17,6 +17,7 @@ class_name ScriptedPossession
 @export var animation_player_path: NodePath
 @export var default_move_anim: StringName = &""
 @export var default_idle_anim: StringName = &""
+@export var default_reverse_move_anim: StringName = &"" # NEW
 
 signal finished
 
@@ -30,7 +31,6 @@ var _base_flip_h_set: bool = false
 var _base_flip_h: bool = false
 
 func _ready() -> void:
-	# ... keep your existing _ready code ...
 	var s := get_node_or_null(animated_sprite_path) as AnimatedSprite2D
 	# Ensure default idle is playing before any interaction
 	if s != null:
@@ -41,7 +41,6 @@ func _ready() -> void:
 
 func can_unpossess() -> bool:
 	return not (_running and lock_unpossess)
-
 
 func start() -> void:
 	if _running:
@@ -75,14 +74,26 @@ func start() -> void:
 	_tween = create_tween()
 	_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-	for s in steps:
-		var target_pos: Vector2 = s["pos"]
-		var wait_s: float = s["wait"]
-		var move_anim: StringName = s["move_anim"]
-		var idle_anim: StringName = s["idle_anim"]
-		var seg_speed: float = s["speed"]
+	for step in steps:
+		var target_pos: Vector2 = step["pos"]
+		var wait_s: float = step["wait"]
+		var move_anim: StringName = step["move_anim"]
+		var idle_anim: StringName = step["idle_anim"]
+		var reverse_move_anim: StringName = step["reverse_move_anim"] # NEW (per-waypoint optional)
+		var seg_speed: float = step["speed"]
 
-		var anim_to_play: StringName = move_anim if move_anim != &"" else default_move_anim
+		# Choose move animation depending on forward/reverse
+		var chosen_default_move: StringName = default_move_anim if _forward else (
+			default_reverse_move_anim if default_reverse_move_anim != &"" else default_move_anim
+		)
+
+		var anim_to_play: StringName
+		if _forward:
+			anim_to_play = move_anim if move_anim != &"" else chosen_default_move
+		else:
+			# reverse: prefer per-waypoint reverse anim, else default reverse, else default move
+			anim_to_play = reverse_move_anim if reverse_move_anim != &"" else chosen_default_move
+
 		if anim_to_play != &"":
 			_tween.tween_callback(Callable(self, "_play_anim").bind(anim_to_play))
 
@@ -99,7 +110,6 @@ func start() -> void:
 
 	_tween.tween_callback(Callable(self, "_end"))
 
-
 func _collect_steps_baked() -> Array:
 	var out: Array = []
 	if waypoints_root == null:
@@ -113,6 +123,7 @@ func _collect_steps_baked() -> Array:
 		var wait_s := 0.0
 		var move_anim: StringName = &""
 		var idle_anim: StringName = &""
+		var reverse_move_anim: StringName = &"" # NEW
 		var seg_speed := speed_px_per_sec
 
 		if m is ScriptedWaypoint:
@@ -120,20 +131,25 @@ func _collect_steps_baked() -> Array:
 			wait_s = sw.wait_seconds
 			move_anim = sw.move_anim
 			idle_anim = sw.idle_anim
+			# Optional field (only works if you add it to ScriptedWaypoint.gd)
+			if sw.has_method("get_reverse_move_anim"):
+				reverse_move_anim = sw.get_reverse_move_anim()
+			elif sw.has_meta("reverse_move_anim"):
+				reverse_move_anim = sw.get_meta("reverse_move_anim")
+			# speed override
 			if sw.speed_override > 0.0:
 				seg_speed = sw.speed_override
 
-		# IMPORTANT: bake world-space position NOW
 		out.append({
 			"pos": m.global_position,
 			"wait": wait_s,
 			"move_anim": move_anim,
 			"idle_anim": idle_anim,
+			"reverse_move_anim": reverse_move_anim, # NEW
 			"speed": seg_speed
 		})
 
 	return out
-
 
 func _apply_facing(forward_now: bool) -> void:
 	var flip_node: Node = _get_flip_node()
@@ -153,7 +169,6 @@ func _apply_facing(forward_now: bool) -> void:
 			_base_flip_h_set = true
 		asp.flip_h = _base_flip_h if forward_now else (not _base_flip_h)
 
-
 func _get_flip_node() -> Node:
 	# 1) Prefer explicit AnimatedSprite2D path if provided
 	if animated_sprite_path != NodePath():
@@ -170,7 +185,6 @@ func _get_flip_node() -> Node:
 
 	return null
 
-
 func _play_anim(anim_name: StringName) -> void:
 	if animated_sprite_path != NodePath():
 		var s := get_node_or_null(animated_sprite_path) as AnimatedSprite2D
@@ -183,7 +197,6 @@ func _play_anim(anim_name: StringName) -> void:
 		if ap != null:
 			ap.play(anim_name)
 			return
-
 
 func _end() -> void:
 	_running = false

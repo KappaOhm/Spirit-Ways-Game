@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://6jnmsrkh4gkb"]
+
+[ext_resource type="Texture2D" uid="uid://cjuiipq70btlc" path="res://sprites/soul/soul1.png" id="1_6whsc"]
+[ext_resource type="Texture2D" uid="uid://b1gfgsmvf25tj" path="res://sprites/soul/soul2.png" id="2_7o54w"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6whsc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7o54w")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]

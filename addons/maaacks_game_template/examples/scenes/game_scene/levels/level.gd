@@ -46,6 +46,7 @@ var _post_follow_actor: PossessableActor = null
 var _post_follow_until_msec: int = 0
 
 func _ready() -> void:
+	# Disable fade during intro pan
 	if camera_rig != null:
 		camera_rig.fade_enabled = false
 
@@ -76,8 +77,11 @@ func _ready() -> void:
 
 	await tween.finished
 
+	# After intro: snap bounds to the region containing the soul, then enable fade for gameplay
 	_follow_target = soul
 	_update_region_for_point(soul.global_position)
+
+	# lock soul to the starting region
 	_soul_locked_region = _current_region
 
 	if camera_rig != null:
@@ -89,12 +93,23 @@ func _process(delta: float) -> void:
 	if _follow_target == null:
 		return
 
+	# Only drive region switching while an actor is possessed.
+	# This prevents the soul from triggering camera transitions.
 	if possessed_actor == null:
+		# If we were following an actor briefly, end by centering the locked region (old “nice” behavior)
 		if _post_follow_actor != null and Time.get_ticks_msec() >= _post_follow_until_msec:
 			_post_follow_actor = null
 			_post_follow_until_msec = 0
+
 			_follow_target = soul
-			camera_rig.set_follow(soul, intro_zoom)
+
+			# Center camera to the current locked region (not to soul position)
+			if _soul_locked_region != null:
+				var rr := camera_rig.get_rect_from_area(_soul_locked_region)
+				var center := rr.position + rr.size * 0.5
+				camera_rig.set_locked_region(center, intro_zoom)
+			else:
+				camera_rig.set_follow(soul, intro_zoom)
 		return
 
 	if region_update_hz <= 0.0:
@@ -108,6 +123,7 @@ func _process(delta: float) -> void:
 		_update_region_for_point(_follow_target.global_position)
 
 func _physics_process(_delta: float) -> void:
+	# keep soul inside the locked region while unpossessed (no camera transitions)
 	if not lock_soul_to_current_region:
 		return
 	if possessed_actor != null:
@@ -125,6 +141,7 @@ func _physics_process(_delta: float) -> void:
 		clamp(p.y, r.position.y, r.end.y)
 	)
 
+	# Only kill velocity on the axis that hit the boundary
 	if not is_equal_approx(clamped.x, p.x):
 		soul.velocity.x = 0.0
 	if not is_equal_approx(clamped.y, p.y):
@@ -146,6 +163,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		elif mouse_event.button_index == MOUSE_BUTTON_RIGHT:
 			if possessed_actor != null:
+				# Block unpossess if scripted is running
 				var sp := possessed_actor.get_node_or_null("ScriptedPossession") as ScriptedPossession
 				if sp != null and not sp.can_unpossess():
 					return
@@ -159,6 +177,7 @@ func _possess(actor: PossessableActor) -> void:
 	soul.set_controls_enabled(false)
 	soul.fade_out()
 
+	# Save camera state so we can restore it on unpossess
 	_pre_cam_mode = camera_rig.mode
 	_pre_locked_focus = camera_rig.locked_focus
 	_pre_locked_zoom = camera_rig.locked_zoom
@@ -166,6 +185,7 @@ func _possess(actor: PossessableActor) -> void:
 	_pre_follow_zoom = camera_rig.follow_zoom
 	_has_pre_cam = true
 
+	# Per-actor zoom (fallback to intro_zoom)
 	var z := actor.possessed_zoom
 	if z == Vector2.INF:
 		z = intro_zoom
@@ -175,6 +195,7 @@ func _possess(actor: PossessableActor) -> void:
 	_follow_target = actor
 	_update_region_for_point(actor.global_position)
 
+	# Scripted vs manual
 	var sp := actor.get_node_or_null("ScriptedPossession") as ScriptedPossession
 	if sp != null:
 		actor.set_controls_enabled(false)
@@ -192,17 +213,57 @@ func _unpossess() -> void:
 	released_actor.set_controls_enabled(false)
 	possessed_actor = null
 
+	# Move soul to release position before showing it
 	soul.global_position = release_pos
 	soul.velocity = Vector2.ZERO
 
 	soul.fade_in()
 	soul.set_controls_enabled(true)
 
-	camera_rig.set_locked_region(release_pos, intro_zoom)
+	# Clear any previous post-follow state by default
+	_post_follow_actor = null
+	_post_follow_until_msec = 0
 
-	_follow_target = soul
+	# Ensure bounds/region reflect where the soul reappeared
 	_update_region_for_point(release_pos)
 	_soul_locked_region = _current_region
+
+	# Per-actor camera return behavior (RESTORED)
+	match released_actor.camera_return_mode:
+		PossessableActor.CameraReturnMode.RESTORE_PREVIOUS:
+			if _has_pre_cam:
+				_has_pre_cam = false
+				if _pre_cam_mode == CameraRig.Mode.LOCKED_REGION:
+					camera_rig.set_locked_region(_pre_locked_focus, _pre_locked_zoom)
+				else:
+					camera_rig.set_follow(_pre_follow_target, _pre_follow_zoom)
+			else:
+				# fallback: center region
+				if _soul_locked_region != null:
+					var rr := camera_rig.get_rect_from_area(_soul_locked_region)
+					camera_rig.set_locked_region(rr.position + rr.size * 0.5, intro_zoom)
+				else:
+					camera_rig.set_follow(soul, intro_zoom)
+
+			_follow_target = soul
+
+		PossessableActor.CameraReturnMode.LOCK_ON_RELEASE_POS:
+			_has_pre_cam = false
+			_follow_target = soul
+			camera_rig.set_locked_region(release_pos, intro_zoom)
+
+		PossessableActor.CameraReturnMode.FOLLOW_ACTOR_BRIEFLY:
+			_has_pre_cam = false
+
+			_post_follow_actor = released_actor
+			_post_follow_until_msec = Time.get_ticks_msec() + int(released_actor.post_unpossess_follow_seconds * 1000.0)
+
+			var z := released_actor.possessed_zoom
+			if z == Vector2.INF:
+				z = intro_zoom
+
+			_follow_target = released_actor
+			camera_rig.set_follow(released_actor, z)
 
 func _update_region_for_point(p: Vector2) -> void:
 	var region := _find_region_for_point(p)

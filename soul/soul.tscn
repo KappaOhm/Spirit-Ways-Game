@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://ovjq5oev4rmm"]
 
-[ext_resource type="Texture2D" uid="uid://cdjnfo8s5pict" path="res://sprites/ghost.png" id="1_q0f01"]
 [ext_resource type="Script" uid="uid://cydcr1tkvmfwv" path="res://soul/soul.gd" id="1_rujom"]
+[ext_resource type="SpriteFrames" uid="uid://6jnmsrkh4gkb" path="res://animations/soul.tres" id="3_53ixt"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rs0au"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_12amm"]
+radius = 7.0
+height = 20.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rujom"]
 
@@ -16,18 +16,13 @@ motion_mode = 1
 script = ExtResource("1_rujom")
 detect_area = NodePath("DetectionArea")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1629444240]
-scale = Vector2(0.009, 0.009)
-texture = ExtResource("1_q0f01")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1336394548]
+scale = Vector2(0.25, 0.25)
+sprite_frames = ExtResource("3_53ixt")
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=893400231]
 shape = SubResource("CapsuleShape2D_rs0au")
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=645760977]
-visible = false
-position = Vector2(0, 1.90735e-06)
-scale = Vector2(20, 15)
-mesh = SubResource("CapsuleMesh_12amm")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=93470153]
 collision_layer = 4

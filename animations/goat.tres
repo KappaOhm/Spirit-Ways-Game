@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b0s6igwip1vu0"]
+
+[ext_resource type="Texture2D" uid="uid://dldpm10tri770" path="res://sprites/props/proop__0064_cabra-67.png" id="1_6yne7"]
+[ext_resource type="Texture2D" uid="uid://fniwsayu15hd" path="res://sprites/props/proop__0064_cabra-68.png" id="2_m60me"]
+[ext_resource type="Texture2D" uid="uid://51v4ba0x34su" path="res://sprites/props/proop__0064_cabra-70.png" id="3_o2fe0"]
+[ext_resource type="Texture2D" uid="uid://bg2lgxue3q7qc" path="res://sprites/props/proop__0064_cabra-69.png" id="4_cu1xu"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6yne7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_m60me")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_o2fe0")
+}],
+"loop": false,
+"name": &"jump down",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_m60me")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cu1xu")
+}],
+"loop": false,
+"name": &"jump up",
+"speed": 3.0
+}]

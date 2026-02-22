@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://6vqo0cv823sg"]
+
+[ext_resource type="Texture2D" uid="uid://cqibsh4pqbxux" path="res://sprites/props/proop__0041_bunw-43.png" id="1_pl20v"]
+[ext_resource type="Texture2D" uid="uid://cdfmid12oah2j" path="res://sprites/props/proop__0043_bunw-45.png" id="2_i8yv3"]
+[ext_resource type="Texture2D" uid="uid://bxafi5gsxp284" path="res://sprites/props/proop__0042_bunw-44.png" id="3_dytw7"]
+[ext_resource type="Texture2D" uid="uid://bn6q082pkwkin" path="res://sprites/props/proop__0044_bunw-46.png" id="4_82tf7"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pl20v")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i8yv3")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_dytw7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i8yv3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_82tf7")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 4.0
+}]
