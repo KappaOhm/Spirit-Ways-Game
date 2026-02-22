@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd3w6tykvm1f3"
-path="res://.godot/imported/connect.png-6acac27acec8eee19e6fa4f6db597d69.ctex"
+uid="uid://hfnv1f4jg112"
+path="res://.godot/imported/back_lvl_2.png-12f19557f6bff932b3a473f9c93a42ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/connect.png"
-dest_files=["res://.godot/imported/connect.png-6acac27acec8eee19e6fa4f6db597d69.ctex"]
+source_file="res://sprites/back_lvl_2.png"
+dest_files=["res://.godot/imported/back_lvl_2.png-12f19557f6bff932b3a473f9c93a42ec.ctex"]
 
 [params]
 
