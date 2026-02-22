@@ -1,0 +1,322 @@
+[gd_scene format=3 uid="uid://dmp6dy7clkfrt"]
+
+[ext_resource type="Script" uid="uid://3bd6350v3ux5" path="res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level.gd" id="1_awc2m"]
+[ext_resource type="Theme" uid="uid://cc7juu78cpxfb" path="res://addons/maaacks_game_template/examples/resources/themes/expedition.tres" id="2_y3fp6"]
+[ext_resource type="PackedScene" uid="uid://ovjq5oev4rmm" path="res://soul/soul.tscn" id="3_2ey7n"]
+[ext_resource type="Script" uid="uid://cqq4mkrtsep5w" path="res://world/world.gd" id="3_xbaqx"]
+[ext_resource type="Script" uid="uid://1dqm6j05a23n" path="res://addons/maaacks_game_template/examples/scenes/game_scene/levels/settings_button.gd" id="4_ctwju"]
+[ext_resource type="PackedScene" uid="uid://j4n0vtfrpc6y" path="res://actors/actor.tscn" id="4_e3xq8"]
+[ext_resource type="Script" uid="uid://pr360oagdbm2" path="res://camera/camera.gd" id="5_e3xq8"]
+[ext_resource type="Script" uid="uid://cav2oeoljt2mr" path="res://animations/scripted_waypoint.gd" id="6_is4cv"]
+[ext_resource type="AudioStream" uid="uid://bl4pabxe1cj0s" path="res://sound/The Verdant Grove.ogg" id="6_j0lhu"]
+[ext_resource type="Script" uid="uid://c3oa53r66ubaw" path="res://animations/scripted_possession.gd" id="7_i7uqc"]
+[ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
+[ext_resource type="PackedScene" uid="uid://ceosghqutgxop" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_2.tscn" id="8_ic8rr"]
+[ext_resource type="Texture2D" uid="uid://djja6cfswr4rh" path="res://sprites/back_lvl_4.png" id="8_wsowr"]
+[ext_resource type="SpriteFrames" uid="uid://cljlxqocnlvgu" path="res://animations/snake.tres" id="13_k386y"]
+[ext_resource type="Script" uid="uid://sm71ksdoedxk" path="res://movement controller/movement_controller.gd" id="14_3v8ii"]
+[ext_resource type="SpriteFrames" uid="uid://bejtq3vu3tfsa" path="res://animations/finalsnail.tres" id="14_dvpjc"]
+[ext_resource type="PackedScene" uid="uid://bkcsjsk2ciff" path="res://addons/maaacks_game_template/base/nodes/music_players/background_music_player.tscn" id="14_oycfg"]
+[ext_resource type="Shader" uid="uid://blxghueacm816" path="res://actors/outline.gdshader" id="16_2kp3q"]
+[ext_resource type="Texture2D" uid="uid://c77y4tlusuy8e" path="res://sprites/gear.png" id="17_y3fp6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3v8ii"]
+friction = 0.35
+bounce = 0.41
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_esfn8"]
+a = Vector2(-379, -142)
+b = Vector2(1095, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3v8ii"]
+size = Vector2(147, 1115.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esfn8"]
+size = Vector2(396.75, 213.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4m316"]
+size = Vector2(320.125, 131)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_3v8ii"]
+a = Vector2(246, -185)
+b = Vector2(1066, 76)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_4m316"]
+a = Vector2(2232, -670)
+b = Vector2(1718, -512)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_8ryg7"]
+a = Vector2(1829, -282)
+b = Vector2(1080, 24)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_dvpjc"]
+a = Vector2(4076, -1461)
+b = Vector2(2236, -691)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dvpjc"]
+size = Vector2(424.75, 479.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ryg7"]
+size = Vector2(310.1875, 25.367188)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4iyas"]
+size = Vector2(117.6875, 71.734375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_udkwa"]
+size = Vector2(155.375, 1003.7344)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nrttq"]
+size = Vector2(155.375, 58.4209)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ibfnc"]
+size = Vector2(155.375, 797)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k3sg3"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4m316"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1har"]
+size = Vector2(2095, 1310)
+
+[node name="Level4" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "intro_from", "intro_to", "soul", "camera_regions")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 4720.0
+offset_bottom = 2020.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_awc2m")
+next_level_path = "res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level_2.tscn"
+intro_duration = 0.0
+camera_rig = NodePath("World/CameraRig")
+intro_from = NodePath("World/Markers/Marker1")
+intro_to = NodePath("World/Markers/Marker2")
+soul = NodePath("World/Soul")
+camera_regions = NodePath("World/CameraRegions")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1763432367]
+
+[node name="SettingsButton" type="Button" parent="UI" unique_id=1046934411]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 136.0
+offset_bottom = 96.0
+grow_vertical = 0
+scale = Vector2(0.3, 0.3)
+focus_mode = 0
+theme = ExtResource("2_y3fp6")
+icon = ExtResource("17_y3fp6")
+flat = true
+script = ExtResource("4_ctwju")
+
+[node name="BackgroundMusicPlayer" parent="." unique_id=1446051342 instance=ExtResource("14_oycfg")]
+stream = ExtResource("6_j0lhu")
+volume_db = -2.909
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -26.0
+offset_top = 3.0
+offset_right = -248.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.64604425, 0.75432605, 0.92514104, 0.6313726)
+
+[node name="World" type="Node2D" parent="." unique_id=1168974750 node_paths=PackedStringArray("camera_rig")]
+script = ExtResource("3_xbaqx")
+camera_rig = NodePath("CameraRig")
+
+[node name="Background" type="Sprite2D" parent="World" unique_id=1713924707]
+scale = Vector2(0.958, 1)
+texture = ExtResource("8_wsowr")
+centered = false
+
+[node name="SnakeCollisions" type="StaticBody2D" parent="World" unique_id=1766455890]
+position = Vector2(606, 1277)
+collision_layer = 2
+physics_material_override = SubResource("PhysicsMaterial_3v8ii")
+
+[node name="1" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=878151256]
+position = Vector2(-206, 1346)
+shape = SubResource("SegmentShape2D_esfn8")
+
+[node name="2" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=573647169]
+position = Vector2(-572, 671.375)
+shape = SubResource("RectangleShape2D_3v8ii")
+
+[node name="3" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1432260532]
+position = Vector2(1407.625, 1396.75)
+shape = SubResource("RectangleShape2D_esfn8")
+
+[node name="4" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1103287120]
+position = Vector2(1046.0625, 1407)
+shape = SubResource("RectangleShape2D_4m316")
+
+[node name="5" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=425501438]
+position = Vector2(-270, 1102)
+shape = SubResource("SegmentShape2D_3v8ii")
+
+[node name="6" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1904185941]
+position = Vector2(179, 1122)
+shape = SubResource("SegmentShape2D_4m316")
+
+[node name="8" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1904799896]
+position = Vector2(510, 1267)
+shape = SubResource("SegmentShape2D_8ryg7")
+
+[node name="7" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1990979691]
+position = Vector2(507, 1232)
+shape = SubResource("SegmentShape2D_dvpjc")
+
+[node name="9" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1435864161]
+position = Vector2(2554.625, 774.75)
+shape = SubResource("RectangleShape2D_dvpjc")
+
+[node name="10" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1111261081]
+position = Vector2(1796.9063, 906.3164)
+shape = SubResource("RectangleShape2D_8ryg7")
+
+[node name="11" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1905616939]
+position = Vector2(1650, 855)
+shape = SubResource("RectangleShape2D_4iyas")
+
+[node name="12" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=373621745]
+position = Vector2(1511, 318)
+shape = SubResource("RectangleShape2D_udkwa")
+
+[node name="13" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1945428573]
+position = Vector2(1894, 631.78955)
+shape = SubResource("RectangleShape2D_nrttq")
+
+[node name="14" type="CollisionShape2D" parent="World/SnakeCollisions" unique_id=1113372979]
+position = Vector2(4654, -484.5)
+shape = SubResource("RectangleShape2D_ibfnc")
+
+[node name="Soul" parent="World" unique_id=472843395 instance=ExtResource("3_2ey7n")]
+position = Vector2(724.00006, 2290)
+scale = Vector2(5, 5)
+max_speed = 600.0
+
+[node name="Snake" parent="World" unique_id=939119080 instance=ExtResource("4_e3xq8")]
+position = Vector2(516, 2482)
+outline_material = SubResource("ShaderMaterial_k3sg3")
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
+
+[node name="AnimatedSnake" type="AnimatedSprite2D" parent="World/Snake" unique_id=1683843709]
+sprite_frames = ExtResource("13_k386y")
+animation = &"idle"
+
+[node name="Movement" type="Node" parent="World/Snake" unique_id=377463637]
+script = ExtResource("14_3v8ii")
+air_accel = 1600.0
+ground_friction = 800.0
+gravity = 1000.0
+jump_velocity = -780.0
+max_fall_speed = 1200.0
+body_path = NodePath("..")
+sprite_path = NodePath("../AnimatedSnake")
+anim_run = &"walk"
+anim_jump = &"idle"
+anim_fall = &"walk"
+
+[node name="FinalSnail" parent="World" unique_id=1864642502 instance=ExtResource("4_e3xq8")]
+position = Vector2(5435, 917)
+outline_material = SubResource("ShaderMaterial_4m316")
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
+
+[node name="AnimatedSnail" type="AnimatedSprite2D" parent="World/FinalSnail" unique_id=1497441393]
+sprite_frames = ExtResource("14_dvpjc")
+animation = &"idle"
+
+[node name="Node2D" type="Node2D" parent="World/FinalSnail" unique_id=109843866]
+
+[node name="1" type="Marker2D" parent="World/FinalSnail/Node2D" unique_id=404344310]
+script = ExtResource("6_is4cv")
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="2" type="Marker2D" parent="World/FinalSnail/Node2D" unique_id=1761612805]
+position = Vector2(201, -104)
+script = ExtResource("6_is4cv")
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="ScriptedPossession" type="Node" parent="World/FinalSnail" unique_id=1766181372 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../Node2D")
+ping_pong = false
+animated_sprite_path = NodePath("../AnimatedSnail")
+default_move_anim = &"walk"
+default_idle_anim = &"walk"
+win_level_on_finish = true
+metadata/_custom_type_script = "uid://c3oa53r66ubaw"
+
+[node name="CameraRegions" type="Node2D" parent="World" unique_id=1243428056]
+visible = false
+
+[node name="RegionA" type="Area2D" parent="World/CameraRegions" unique_id=1078874288]
+position = Vector2(1041, 657)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionA" unique_id=379642252]
+position = Vector2(12, 1401)
+shape = SubResource("RectangleShape2D_e1har")
+
+[node name="CameraRig" type="Node2D" parent="World" unique_id=356133625 node_paths=PackedStringArray("camera", "background_sprite", "fade_rect")]
+visible = false
+script = ExtResource("5_e3xq8")
+camera = NodePath("Camera2D")
+background_sprite = NodePath("../Background")
+fade_rect = NodePath("FadeLayer/FadeRect")
+
+[node name="Camera2D" type="Camera2D" parent="World/CameraRig" unique_id=1733688219]
+limit_enabled = false
+
+[node name="FadeLayer" type="CanvasLayer" parent="World/CameraRig" unique_id=1701662951]
+
+[node name="FadeRect" type="ColorRect" parent="World/CameraRig/FadeLayer" unique_id=1140225096]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -23.0
+offset_top = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Markers" type="Node2D" parent="World" unique_id=26976162]
+visible = false
+
+[node name="Marker1" type="Marker2D" parent="World/Markers" unique_id=89859611]
+position = Vector2(83, 496)
+
+[node name="Marker2" type="Marker2D" parent="World/Markers" unique_id=1679573421]
+position = Vector2(339, 2381)
+
+[node name="TutorialManager" type="Node" parent="." unique_id=169414830]
+unique_name_in_owner = true
+script = ExtResource("7_j40lb")
+tutorial_scenes = Array[PackedScene]([ExtResource("8_ic8rr")])

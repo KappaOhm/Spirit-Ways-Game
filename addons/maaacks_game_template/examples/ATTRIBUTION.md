@@ -1,24 +1,14 @@
 # Attribution
+
 ## Collaborators
 
 ### Role
-Person 1  
-Person 2  
-[Person w/ Link]()  
-
-## Sourced
-### Asset Type
-#### Use Case
-Author: [Name]()  
-Source: [Domain : webpage.html]()  
-License: [License]()
-
-### Godot Wild Jam Logos
-Author: [Dawk](https://coreyaroberts.com/)  
-Source: [godotwildjam.com](https://godotwildjam.com/branding/)  
-License: Copyrighted
+Jeyson Ardila – Programmer & Gameplay Design  
+Wilson Cáceres – Artist & Character Design  
+Sara Acosta – Level Design  
 
 ## Tools
+
 #### Godot
 ![Godot Engine Logo](/addons/maaacks_game_template/examples/assets/godot_engine_logo/logo_vertical_color_dark.png)  
 Author: [Juan Linietsky, Ariel Manzur, and contributors](https://godotengine.org/contact)  
@@ -30,6 +20,10 @@ License: [MIT License](https://github.com/godotengine/godot/blob/master/LICENSE.
 Author: [Marek Belski and contributors](https://github.com/Maaack/Godot-Game-Template/graphs/contributors)  
 Source: [github: Godot-Game-Template](https://github.com/Maaack/Godot-Game-Template)  
 License: [MIT License](LICENSE.txt)  
+
+#### Clip Studio Paint
+![Clip Studio Paint Logo](/addons/maaacks_game_template/examples/assets/clip_studio_logo/clip_studio.png)  
+License: [Perpetual License](https://www.clipstudio.net/es/purchase/)
 
 #### Git
 ![Git Logo](/addons/maaacks_game_template/examples/assets/git_logo/Git-Logo-2Color.png)  

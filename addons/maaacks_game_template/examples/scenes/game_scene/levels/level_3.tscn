@@ -1,0 +1,563 @@
+[gd_scene format=3 uid="uid://bqef2ed87jfgm"]
+
+[ext_resource type="Script" uid="uid://3bd6350v3ux5" path="res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level.gd" id="1_awc2m"]
+[ext_resource type="Theme" uid="uid://cc7juu78cpxfb" path="res://addons/maaacks_game_template/examples/resources/themes/expedition.tres" id="2_y3fp6"]
+[ext_resource type="PackedScene" uid="uid://ovjq5oev4rmm" path="res://soul/soul.tscn" id="3_2ey7n"]
+[ext_resource type="Script" uid="uid://cqq4mkrtsep5w" path="res://world/world.gd" id="3_xbaqx"]
+[ext_resource type="Script" uid="uid://1dqm6j05a23n" path="res://addons/maaacks_game_template/examples/scenes/game_scene/levels/settings_button.gd" id="4_ctwju"]
+[ext_resource type="PackedScene" uid="uid://j4n0vtfrpc6y" path="res://actors/actor.tscn" id="4_e3xq8"]
+[ext_resource type="Script" uid="uid://pr360oagdbm2" path="res://camera/camera.gd" id="5_e3xq8"]
+[ext_resource type="Script" uid="uid://cav2oeoljt2mr" path="res://animations/scripted_waypoint.gd" id="6_is4cv"]
+[ext_resource type="AudioStream" uid="uid://bl4pabxe1cj0s" path="res://sound/The Verdant Grove.ogg" id="6_j0lhu"]
+[ext_resource type="Script" uid="uid://c3oa53r66ubaw" path="res://animations/scripted_possession.gd" id="7_i7uqc"]
+[ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
+[ext_resource type="PackedScene" uid="uid://ceosghqutgxop" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_2.tscn" id="8_ic8rr"]
+[ext_resource type="Texture2D" uid="uid://y6dowtjs2rm4" path="res://sprites/back_lvl_3.png" id="8_j0lhu"]
+[ext_resource type="SpriteFrames" uid="uid://dqn2cfrukjwon" path="res://animations/flyq.tres" id="12_3dipm"]
+[ext_resource type="PackedScene" uid="uid://bkcsjsk2ciff" path="res://addons/maaacks_game_template/base/nodes/music_players/background_music_player.tscn" id="14_oycfg"]
+[ext_resource type="SpriteFrames" uid="uid://dq7c6ba3opanv" path="res://animations/frog.tres" id="15_dianw"]
+[ext_resource type="Shader" uid="uid://blxghueacm816" path="res://actors/outline.gdshader" id="16_2kp3q"]
+[ext_resource type="SpriteFrames" uid="uid://gsk5a0rb2gcl" path="res://animations/bee.tres" id="16_kh4hp"]
+[ext_resource type="SpriteFrames" uid="uid://upxenyfpaa01" path="res://animations/flower.tres" id="17_rvfxv"]
+[ext_resource type="Texture2D" uid="uid://c77y4tlusuy8e" path="res://sprites/gear.png" id="17_y3fp6"]
+[ext_resource type="Script" uid="uid://cjs8dw5eaoook" path="res://actors/actor.gd" id="18_cjx7e"]
+[ext_resource type="SpriteFrames" uid="uid://btng4vjj341o5" path="res://animations/hoja.tres" id="18_pbcdu"]
+[ext_resource type="SpriteFrames" uid="uid://d1nvaimjp3jb4" path="res://grillo.tres" id="18_r5uuh"]
+[ext_resource type="Texture2D" uid="uid://d02w266qx53q8" path="res://sprites/props/proop__0013_Capa-15.png" id="18_rx1gg"]
+[ext_resource type="Texture2D" uid="uid://4r8rcsh27xyu" path="res://sprites/mouse_left.png" id="19_pbcdu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kh4hp"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dianw"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k3sg3"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r5uuh"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m7amr"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rs0au"]
+radius = 12.790699
+height = 25.581398
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rx1gg"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1har"]
+size = Vector2(2541, 1310)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qkdpa"]
+size = Vector2(2286.5, 1310)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kh4hp"]
+size = Vector2(2286.5, 1310)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7amr"]
+size = Vector2(2286.5, 1310)
+
+[node name="Level3" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "intro_from", "intro_to", "soul", "camera_regions")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 4720.0
+offset_bottom = 2020.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_awc2m")
+next_level_path = "uid://crxt3cxcnk4e2"
+intro_duration = 3.0
+camera_rig = NodePath("World/CameraRig")
+intro_from = NodePath("World/Markers/Marker1")
+intro_to = NodePath("World/Markers/Marker2")
+soul = NodePath("World/Soul")
+camera_regions = NodePath("World/CameraRegions")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1763432367]
+
+[node name="SettingsButton" type="Button" parent="UI" unique_id=1046934411]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 136.0
+offset_bottom = 96.0
+grow_vertical = 0
+scale = Vector2(0.3, 0.3)
+focus_mode = 0
+theme = ExtResource("2_y3fp6")
+icon = ExtResource("17_y3fp6")
+flat = true
+script = ExtResource("4_ctwju")
+
+[node name="BackgroundMusicPlayer" parent="." unique_id=1446051342 instance=ExtResource("14_oycfg")]
+stream = ExtResource("6_j0lhu")
+volume_db = -2.909
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -26.0
+offset_top = 3.0
+offset_right = -248.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.6994505, 0.76044285, 0.781308, 0.6313726)
+
+[node name="World" type="Node2D" parent="." unique_id=1168974750 node_paths=PackedStringArray("camera_rig")]
+script = ExtResource("3_xbaqx")
+camera_rig = NodePath("CameraRig")
+
+[node name="Background" type="Sprite2D" parent="World" unique_id=1713924707]
+scale = Vector2(0.958, 1)
+texture = ExtResource("8_j0lhu")
+centered = false
+
+[node name="Flor1" type="Sprite2D" parent="World" unique_id=1239803633]
+position = Vector2(1189, 2338)
+texture = ExtResource("18_rx1gg")
+
+[node name="Soul" parent="World" unique_id=472843395 instance=ExtResource("3_2ey7n")]
+position = Vector2(1385.9999, 689.0001)
+scale = Vector2(5, 5)
+max_speed = 600.0
+
+[node name="FlyQ" parent="World" unique_id=939119080 instance=ExtResource("4_e3xq8")]
+position = Vector2(367, 602)
+outline_material = SubResource("ShaderMaterial_kh4hp")
+initially_locked = true
+actor_scale = Vector2(1, 1.2)
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
+
+[node name="AnimatedFlyQ" type="AnimatedSprite2D" parent="World/FlyQ" unique_id=1575653897]
+material = SubResource("ShaderMaterial_kh4hp")
+scale = Vector2(1, 1.2)
+sprite_frames = ExtResource("12_3dipm")
+animation = &"idle"
+
+[node name="Node2D" type="Node2D" parent="World/FlyQ" unique_id=1293907183]
+
+[node name="1" type="Marker2D" parent="World/FlyQ/Node2D" unique_id=1365652934]
+script = ExtResource("6_is4cv")
+move_anim = &"idle"
+idle_anim = &"idle"
+reverse_anim = &"idle"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="2" type="Marker2D" parent="World/FlyQ/Node2D" unique_id=2035461125]
+position = Vector2(292, 60)
+script = ExtResource("6_is4cv")
+move_anim = &"fly"
+idle_anim = &"idle"
+reverse_anim = &"fly"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="3" type="Marker2D" parent="World/FlyQ/Node2D" unique_id=140835110]
+position = Vector2(540, 1793)
+script = ExtResource("6_is4cv")
+move_anim = &"fly"
+idle_anim = &"idle"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="4" type="Marker2D" parent="World/FlyQ/Node2D" unique_id=893961332]
+position = Vector2(598, 1810)
+script = ExtResource("6_is4cv")
+move_anim = &"idle"
+idle_anim = &"idle"
+speed_override = 1200.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="ScriptedPossession" type="Node" parent="World/FlyQ" unique_id=1771033362 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../Node2D")
+speed_px_per_sec = 280.0
+animated_sprite_path = NodePath("../AnimatedFlyQ")
+default_move_anim = &"fly"
+default_idle_anim = &"idle"
+metadata/_custom_type_script = "uid://c3oa53r66ubaw"
+
+[node name="Frog" parent="World" unique_id=2065648717 instance=ExtResource("4_e3xq8")]
+position = Vector2(1673, 2465)
+outline_material = SubResource("ShaderMaterial_dianw")
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
+
+[node name="AnimatedFrog" type="AnimatedSprite2D" parent="World/Frog" unique_id=398285470]
+material = SubResource("ShaderMaterial_dianw")
+sprite_frames = ExtResource("15_dianw")
+animation = &"idle"
+
+[node name="Node2D" type="Node2D" parent="World/Frog" unique_id=1257320012]
+
+[node name="1" type="Marker2D" parent="World/Frog/Node2D" unique_id=1919320631]
+script = ExtResource("6_is4cv")
+move_anim = &"idle"
+idle_anim = &"idle"
+reverse_anim = &"idle"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="2" type="Marker2D" parent="World/Frog/Node2D" unique_id=1957862874]
+position = Vector2(135, -46)
+script = ExtResource("6_is4cv")
+move_anim = &"walk"
+idle_anim = &"idle"
+reverse_anim = &"walk"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="3" type="Marker2D" parent="World/Frog/Node2D" unique_id=1453363473]
+position = Vector2(314, -94)
+script = ExtResource("6_is4cv")
+move_anim = &"walk"
+idle_anim = &"idle"
+reverse_anim = &"walk"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="4" type="Marker2D" parent="World/Frog/Node2D" unique_id=237797534]
+position = Vector2(436, -53)
+script = ExtResource("6_is4cv")
+move_anim = &"walk"
+idle_anim = &"idle"
+reverse_anim = &"walk"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="5" type="Marker2D" parent="World/Frog/Node2D" unique_id=58536537]
+position = Vector2(526, -13)
+script = ExtResource("6_is4cv")
+move_anim = &"idle"
+idle_anim = &"idle"
+reverse_anim = &"walk"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="ScriptedPossession" type="Node" parent="World/Frog" unique_id=475581702 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../Node2D")
+speed_px_per_sec = 280.0
+animated_sprite_path = NodePath("../AnimatedFrog")
+default_move_anim = &"walk"
+default_idle_anim = &"idle"
+metadata/_custom_type_script = "uid://c3oa53r66ubaw"
+
+[node name="Flower" type="AnimatedSprite2D" parent="World" unique_id=963080190]
+position = Vector2(1534, 2008)
+sprite_frames = ExtResource("17_rvfxv")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Flower2" type="AnimatedSprite2D" parent="World" unique_id=1600478892]
+position = Vector2(3226, 1949)
+sprite_frames = ExtResource("17_rvfxv")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Hoja" parent="World" unique_id=1768319926 instance=ExtResource("4_e3xq8")]
+position = Vector2(3461, 2001)
+outline_material = SubResource("ShaderMaterial_k3sg3")
+actor_scale = Vector2(0.6, 0.6)
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
+
+[node name="AnimatedHoja" type="AnimatedSprite2D" parent="World/Hoja" unique_id=567450051]
+sprite_frames = ExtResource("18_pbcdu")
+animation = &"idle"
+
+[node name="Path" type="Node2D" parent="World/Hoja" unique_id=2053990597]
+
+[node name="1" type="Marker2D" parent="World/Hoja/Path" unique_id=1576811363]
+script = ExtResource("6_is4cv")
+move_anim = &"walk"
+idle_anim = &"idle"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="2" type="Marker2D" parent="World/Hoja/Path" unique_id=1536084302]
+position = Vector2(106, -285)
+script = ExtResource("6_is4cv")
+move_anim = &"walk"
+idle_anim = &"idle"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="3" type="Marker2D" parent="World/Hoja/Path" unique_id=490467235]
+position = Vector2(268, -822)
+script = ExtResource("6_is4cv")
+move_anim = &"walk"
+idle_anim = &"idle"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="4" type="Marker2D" parent="World/Hoja/Path" unique_id=1320136713]
+position = Vector2(799, -1703)
+script = ExtResource("6_is4cv")
+move_anim = &"walk"
+idle_anim = &"idle"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="ScriptedPossession" type="Node" parent="World/Hoja" unique_id=925260458 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../Path")
+speed_px_per_sec = 340.0
+animated_sprite_path = NodePath("../AnimatedHoja")
+default_move_anim = &"walk"
+default_idle_anim = &"idle"
+win_level_on_finish = true
+win_level_path_override = "uid://crxt3cxcnk4e2"
+metadata/_custom_type_script = "uid://c3oa53r66ubaw"
+
+[node name="Grillo" type="CharacterBody2D" parent="World" unique_id=27380887 node_paths=PackedStringArray("unlocks_on_interact")]
+position = Vector2(1310, 342)
+collision_mask = 2
+script = ExtResource("18_cjx7e")
+outline_thickness_on_hover = 80.0
+outline_material = SubResource("ShaderMaterial_r5uuh")
+unlocks_on_interact = [NodePath("../FlyQ")]
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Grillo" unique_id=1629444240]
+material = SubResource("ShaderMaterial_m7amr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Grillo" unique_id=893400231]
+position = Vector2(0, 3.000001)
+scale = Vector2(1.7199998, 1.8399993)
+shape = SubResource("CapsuleShape2D_rs0au")
+
+[node name="PossesPrompt" type="Sprite2D" parent="World/Grillo" unique_id=423188621]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -78)
+texture = ExtResource("19_pbcdu")
+
+[node name="HoverArea" type="Area2D" parent="World/Grillo" unique_id=1366400641]
+
+[node name="HoverCollision" type="CollisionShape2D" parent="World/Grillo/HoverArea" unique_id=1813986499]
+position = Vector2(1, 1.000001)
+scale = Vector2(1.7966667, 2.1458824)
+shape = SubResource("CapsuleShape2D_rs0au")
+metadata/_edit_lock_ = true
+
+[node name="AnimatedGrillo" type="AnimatedSprite2D" parent="World/Grillo" unique_id=951335679]
+sprite_frames = ExtResource("18_r5uuh")
+animation = &"idle"
+
+[node name="Node2D" type="Node2D" parent="World/Grillo" unique_id=513699794]
+
+[node name="2" type="Marker2D" parent="World/Grillo/Node2D" unique_id=1737639228]
+script = ExtResource("6_is4cv")
+move_anim = &"idle"
+idle_anim = &"idle"
+reverse_anim = &"idle"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="1" type="Marker2D" parent="World/Grillo/Node2D" unique_id=1397679920]
+position = Vector2(50, -14)
+script = ExtResource("6_is4cv")
+move_anim = &"idle"
+idle_anim = &"idle"
+reverse_anim = &"walk"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="3" type="Marker2D" parent="World/Grillo/Node2D" unique_id=630376011]
+position = Vector2(279, -206)
+script = ExtResource("6_is4cv")
+move_anim = &"walk"
+idle_anim = &"idle"
+reverse_anim = &"idle"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="4" type="Marker2D" parent="World/Grillo/Node2D" unique_id=416491767]
+position = Vector2(535, -222)
+script = ExtResource("6_is4cv")
+move_anim = &"idle"
+idle_anim = &"idle"
+reverse_anim = &"walk"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="5" type="Marker2D" parent="World/Grillo/Node2D" unique_id=1233920549]
+position = Vector2(623, 11)
+script = ExtResource("6_is4cv")
+move_anim = &"walk"
+idle_anim = &"idle"
+reverse_anim = &"walk"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="6" type="Marker2D" parent="World/Grillo/Node2D" unique_id=151428457]
+position = Vector2(686, 113)
+script = ExtResource("6_is4cv")
+move_anim = &"idle"
+idle_anim = &"idle"
+reverse_anim = &"walk"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="ScriptedPossession" type="Node" parent="World/Grillo" unique_id=1568972977 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../Node2D")
+speed_px_per_sec = 280.0
+animated_sprite_path = NodePath("../AnimatedGrillo")
+default_move_anim = &"walk"
+default_idle_anim = &"idle"
+metadata/_custom_type_script = "uid://c3oa53r66ubaw"
+
+[node name="Bee" parent="World" unique_id=1878292526 instance=ExtResource("4_e3xq8")]
+position = Vector2(1518, 1985)
+outline_thickness_on_hover = 30.0
+outline_material = SubResource("ShaderMaterial_rx1gg")
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
+
+[node name="AnimatedBee" type="AnimatedSprite2D" parent="World/Bee" unique_id=1459686678]
+material = SubResource("ShaderMaterial_rx1gg")
+sprite_frames = ExtResource("16_kh4hp")
+animation = &"fly"
+
+[node name="Node2D" type="Node2D" parent="World/Bee" unique_id=1113327709]
+
+[node name="1" type="Marker2D" parent="World/Bee/Node2D" unique_id=1445576462]
+script = ExtResource("6_is4cv")
+wait_seconds = 1.0
+move_anim = &"fly"
+idle_anim = &"fly"
+reverse_anim = &"fly"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="2" type="Marker2D" parent="World/Bee/Node2D" unique_id=2140891527]
+position = Vector2(368, -124)
+script = ExtResource("6_is4cv")
+move_anim = &"fly"
+idle_anim = &"fly"
+reverse_anim = &"fly"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="3" type="Marker2D" parent="World/Bee/Node2D" unique_id=908809486]
+position = Vector2(848, -228)
+script = ExtResource("6_is4cv")
+move_anim = &"fly"
+idle_anim = &"fly"
+reverse_anim = &"fly"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="4" type="Marker2D" parent="World/Bee/Node2D" unique_id=951047574]
+position = Vector2(1193, -163)
+script = ExtResource("6_is4cv")
+move_anim = &"fly"
+idle_anim = &"fly"
+reverse_anim = &"fly"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="5" type="Marker2D" parent="World/Bee/Node2D" unique_id=1819742787]
+position = Vector2(1725, -77)
+script = ExtResource("6_is4cv")
+move_anim = &"fly"
+idle_anim = &"fly"
+reverse_anim = &"fly"
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="ScriptedPossession" type="Node" parent="World/Bee" unique_id=553937275 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../Node2D")
+speed_px_per_sec = 320.0
+animated_sprite_path = NodePath("../AnimatedBee")
+default_move_anim = &"fly"
+default_idle_anim = &"fly"
+metadata/_custom_type_script = "uid://c3oa53r66ubaw"
+
+[node name="CameraRegions" type="Node2D" parent="World" unique_id=1243428056]
+visible = false
+
+[node name="RegionA" type="Area2D" parent="World/CameraRegions" unique_id=1078874288]
+position = Vector2(1041, 657)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionA" unique_id=379642252]
+position = Vector2(234.5, 0)
+shape = SubResource("RectangleShape2D_e1har")
+
+[node name="RegionB" type="Area2D" parent="World/CameraRegions" unique_id=1017908069]
+position = Vector2(1041, 657)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionB" unique_id=264756919]
+position = Vector2(119.75, 1315)
+shape = SubResource("RectangleShape2D_qkdpa")
+
+[node name="RegionC" type="Area2D" parent="World/CameraRegions" unique_id=726786435]
+position = Vector2(1041, 657)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionC" unique_id=975278069]
+position = Vector2(2417, 1357)
+shape = SubResource("RectangleShape2D_kh4hp")
+
+[node name="RegionD" type="Area2D" parent="World/CameraRegions" unique_id=583464469]
+position = Vector2(1041, 657)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionD" unique_id=1930820728]
+position = Vector2(3002, 39)
+shape = SubResource("RectangleShape2D_m7amr")
+
+[node name="CameraRig" type="Node2D" parent="World" unique_id=356133625 node_paths=PackedStringArray("camera", "background_sprite", "fade_rect")]
+visible = false
+script = ExtResource("5_e3xq8")
+camera = NodePath("Camera2D")
+background_sprite = NodePath("../Background")
+fade_rect = NodePath("FadeLayer/FadeRect")
+
+[node name="Camera2D" type="Camera2D" parent="World/CameraRig" unique_id=1733688219]
+limit_enabled = false
+
+[node name="FadeLayer" type="CanvasLayer" parent="World/CameraRig" unique_id=1701662951]
+
+[node name="FadeRect" type="ColorRect" parent="World/CameraRig/FadeLayer" unique_id=1140225096]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -23.0
+offset_top = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Markers" type="Node2D" parent="World" unique_id=26976162]
+
+[node name="Marker1" type="Marker2D" parent="World/Markers" unique_id=89859611]
+position = Vector2(39, 57)
+
+[node name="Marker2" type="Marker2D" parent="World/Markers" unique_id=1679573421]
+position = Vector2(311, 752)
+
+[node name="TutorialManager" type="Node" parent="." unique_id=169414830]
+unique_name_in_owner = true
+script = ExtResource("7_j40lb")
+tutorial_scenes = Array[PackedScene]([ExtResource("8_ic8rr")])

@@ -12,13 +12,16 @@ shader_parameter/samples = 24
 shader_parameter/max_outline_size = 6.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rs0au"]
-radius = 7.7922077
-height = 20.504385
+radius = 12.790699
+height = 25.581398
 
 [node name="ActorBody" type="CharacterBody2D" unique_id=939119080]
 collision_mask = 2
 script = ExtResource("1_y4hdp")
 outline_thickness_on_hover = 80.0
+override_prompt_transform = null
+prompt_position_override = null
+prompt_scale_override = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1629444240]
 material = SubResource("ShaderMaterial_k3sg3")

@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://upxenyfpaa01"]
+
+[ext_resource type="Texture2D" uid="uid://gtfkni2jp4le" path="res://sprites/props/proop__0029_Capa-31.png" id="1_pd33l"]
+[ext_resource type="Texture2D" uid="uid://dium7ayeva23a" path="res://sprites/props/proop__0030_Capa-32.png" id="2_rujq2"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pd33l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rujq2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]

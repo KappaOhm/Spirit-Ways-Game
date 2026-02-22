@@ -2,12 +2,22 @@
 
 [ext_resource type="SpriteFrames" uid="uid://budorixr36ru8" path="res://animations/penguin.tres" id="1_37kl0"]
 [ext_resource type="SpriteFrames" uid="uid://6vqo0cv823sg" path="res://animations/white_rabbit.tres" id="2_00tp4"]
+[ext_resource type="SpriteFrames" uid="uid://pem5vvojuay8" path="res://animations/brown_rabbit.tres" id="2_ehkex"]
 [ext_resource type="SpriteFrames" uid="uid://b0s6igwip1vu0" path="res://animations/goat.tres" id="4_vbegm"]
 [ext_resource type="SpriteFrames" uid="uid://dadnsh3n5w04a" path="res://animations/snail.tres" id="5_ehkex"]
 [ext_resource type="SpriteFrames" uid="uid://6jnmsrkh4gkb" path="res://animations/soul.tres" id="5_ykrsh"]
 [ext_resource type="SpriteFrames" uid="uid://swyh2hbg03v7" path="res://animations/worm.tres" id="6_xersf"]
 [ext_resource type="SpriteFrames" uid="uid://dp4q2dt3cex20" path="res://animations/foca.tres" id="7_00tp4"]
 [ext_resource type="SpriteFrames" uid="uid://bxblrm8x3yhg7" path="res://animations/bird.tres" id="8_ehkex"]
+[ext_resource type="SpriteFrames" uid="uid://cxk3qghvt5ylj" path="res://animations/snail2.tres" id="10_00tp4"]
+[ext_resource type="SpriteFrames" uid="uid://ufupliay0il0" path="res://animations/bird2.tres" id="11_77dp3"]
+[ext_resource type="SpriteFrames" uid="uid://dqn2cfrukjwon" path="res://animations/flyq.tres" id="12_5tkv4"]
+[ext_resource type="SpriteFrames" uid="uid://dq7c6ba3opanv" path="res://animations/frog.tres" id="13_0m0f1"]
+[ext_resource type="SpriteFrames" uid="uid://gsk5a0rb2gcl" path="res://animations/bee.tres" id="14_b0q6j"]
+[ext_resource type="SpriteFrames" uid="uid://d1nvaimjp3jb4" path="res://grillo.tres" id="15_mhym6"]
+[ext_resource type="SpriteFrames" uid="uid://btng4vjj341o5" path="res://animations/hoja.tres" id="16_a3se8"]
+[ext_resource type="SpriteFrames" uid="uid://cljlxqocnlvgu" path="res://animations/snake.tres" id="17_uty7l"]
+[ext_resource type="SpriteFrames" uid="uid://bejtq3vu3tfsa" path="res://animations/finalsnail.tres" id="18_45l4g"]
 
 [node name="Node2D" type="Node2D" unique_id=2113464922]
 
@@ -18,7 +28,7 @@ position = Vector2(3, -2)
 sprite_frames = ExtResource("1_37kl0")
 animation = &"slide"
 autoplay = "walk"
-frame_progress = 0.58626086
+frame_progress = 0.39755327
 
 [node name="WhiteRabbit" type="AnimatedSprite2D" parent="." unique_id=375071069]
 visible = false
@@ -70,6 +80,7 @@ animation = &"walk"
 autoplay = "idle"
 
 [node name="Bird" type="AnimatedSprite2D" parent="." unique_id=520478867]
+visible = false
 texture_filter = 1
 position = Vector2(3, -2)
 sprite_frames = ExtResource("8_ehkex")
@@ -77,3 +88,88 @@ animation = &"walk"
 autoplay = "idle"
 frame = 1
 frame_progress = 0.98356825
+
+[node name="BrownRabbit" type="AnimatedSprite2D" parent="." unique_id=1570199925]
+visible = false
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("2_ehkex")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Snail2" type="AnimatedSprite2D" parent="." unique_id=2055895225]
+visible = false
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("10_00tp4")
+animation = &"walk"
+autoplay = "idle"
+frame = 1
+frame_progress = 0.46799543
+
+[node name="Bird2" type="AnimatedSprite2D" parent="." unique_id=1757969939]
+visible = false
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("11_77dp3")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.053148758
+
+[node name="FlyQ" type="AnimatedSprite2D" parent="." unique_id=373703204]
+visible = false
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("12_5tkv4")
+animation = &"fly"
+autoplay = "idle"
+
+[node name="Frog" type="AnimatedSprite2D" parent="." unique_id=1612612145]
+visible = false
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("13_0m0f1")
+animation = &"walk"
+autoplay = "idle"
+
+[node name="Bee" type="AnimatedSprite2D" parent="." unique_id=513651210]
+visible = false
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("14_b0q6j")
+animation = &"fly"
+frame_progress = 0.20329306
+
+[node name="Flower" type="AnimatedSprite2D" parent="." unique_id=810363914]
+visible = false
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("15_mhym6")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Hoja" type="AnimatedSprite2D" parent="." unique_id=1281014823]
+visible = false
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("16_a3se8")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.37373182
+
+[node name="Snake" type="AnimatedSprite2D" parent="." unique_id=1536822182]
+visible = false
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("17_uty7l")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.6594319
+
+[node name="FinalSnail" type="AnimatedSprite2D" parent="." unique_id=1653122103]
+texture_filter = 1
+position = Vector2(3, -2)
+sprite_frames = ExtResource("18_45l4g")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.30764994

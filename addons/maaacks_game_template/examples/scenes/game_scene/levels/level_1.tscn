@@ -157,7 +157,6 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_awc2m")
 next_level_path = "uid://camxil5il3e5g"
-intro_duration = 0.0
 camera_rig = NodePath("World/CameraRig")
 intro_from = NodePath("World/Markers/Marker1")
 intro_to = NodePath("World/Markers/Marker2")
@@ -178,6 +177,7 @@ scale = Vector2(0.3, 0.3)
 focus_mode = 0
 theme = ExtResource("2_y3fp6")
 icon = ExtResource("17_y3fp6")
+flat = true
 script = ExtResource("4_ctwju")
 
 [node name="BackgroundMusicPlayer" parent="." unique_id=1446051342 instance=ExtResource("14_oycfg")]
@@ -304,8 +304,12 @@ shape = SubResource("RectangleShape2D_fyew5")
 position = Vector2(3233, 2090)
 outline_material = SubResource("ShaderMaterial_hk3x6")
 initially_locked = true
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
 
 [node name="AnimatedWorm" type="AnimatedSprite2D" parent="World/Worm" unique_id=756400762]
+material = SubResource("ShaderMaterial_hk3x6")
 sprite_frames = ExtResource("11_pw1po")
 animation = &"walk"
 
@@ -379,8 +383,12 @@ centered = false
 position = Vector2(4149, 869)
 scale = Vector2(0.8, 0.8)
 outline_material = SubResource("ShaderMaterial_j3d2e")
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
 
 [node name="AnimatedBird" type="AnimatedSprite2D" parent="World/Bird" unique_id=2013585996]
+material = SubResource("ShaderMaterial_j3d2e")
 sprite_frames = ExtResource("16_lwg47")
 animation = &"idle"
 
@@ -442,8 +450,12 @@ metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 [node name="Foca" parent="World" unique_id=2144522925 instance=ExtResource("4_e3xq8")]
 position = Vector2(1506, 2023)
 outline_material = SubResource("ShaderMaterial_lwg47")
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
 
 [node name="AnimatedFoca" type="AnimatedSprite2D" parent="World/Foca" unique_id=2052642031]
+material = SubResource("ShaderMaterial_lwg47")
 sprite_frames = ExtResource("16_hk3x6")
 animation = &"walk"
 
@@ -495,6 +507,7 @@ prompt_position_override = Vector2(0, -35)
 prompt_scale_override = Vector2(0.3, 0.3)
 
 [node name="AnimatedRabbit" type="AnimatedSprite2D" parent="World/Rabbit" unique_id=1694340113]
+material = SubResource("ShaderMaterial_pw1po")
 position = Vector2(0.6666667, 2.999999)
 scale = Vector2(0.3, 0.3)
 sprite_frames = ExtResource("13_ohobd")
@@ -513,11 +526,12 @@ motion_mode = 1
 outline_material = SubResource("ShaderMaterial_k3sg3")
 camera_return_mode = 2
 unlocks_on_interact = [NodePath("../Rabbit")]
-override_prompt_transform = null
-prompt_position_override = null
-prompt_scale_override = null
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
 
 [node name="AnimationSnail" type="AnimatedSprite2D" parent="World/Snail" unique_id=567247603]
+material = SubResource("ShaderMaterial_k3sg3")
 sprite_frames = ExtResource("15_ohobd")
 animation = &"idle"
 
@@ -554,9 +568,9 @@ animated_sprite_path = NodePath("../AnimationSnail")
 position = Vector2(704, 322)
 outline_material = SubResource("ShaderMaterial_2kp3q")
 unlocks_on_interact = [NodePath("../Goat")]
-override_prompt_transform = null
-prompt_position_override = null
-prompt_scale_override = null
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
 
 [node name="PenguinAnimation" type="AnimatedSprite2D" parent="World/Penguin" unique_id=1535855259]
 material = SubResource("ShaderMaterial_2kp3q")
@@ -602,9 +616,9 @@ position = Vector2(669, 1870)
 outline_material = SubResource("ShaderMaterial_ohobd")
 camera_return_mode = 2
 unlocks_on_interact = [NodePath("../Snail")]
-override_prompt_transform = null
-prompt_position_override = null
-prompt_scale_override = null
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
 
 [node name="GoatAnimation" type="AnimatedSprite2D" parent="World/Goat" unique_id=1006872316]
 material = SubResource("ShaderMaterial_ohobd")

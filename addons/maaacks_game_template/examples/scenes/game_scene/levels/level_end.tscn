@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://bvlxlf3qm30ix"]
+
+[ext_resource type="Script" uid="uid://3bd6350v3ux5" path="res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level.gd" id="1_awc2m"]
+[ext_resource type="Theme" uid="uid://cc7juu78cpxfb" path="res://addons/maaacks_game_template/examples/resources/themes/expedition.tres" id="2_y3fp6"]
+[ext_resource type="PackedScene" uid="uid://ovjq5oev4rmm" path="res://soul/soul.tscn" id="3_2ey7n"]
+[ext_resource type="Script" uid="uid://cqq4mkrtsep5w" path="res://world/world.gd" id="3_xbaqx"]
+[ext_resource type="Script" uid="uid://1dqm6j05a23n" path="res://addons/maaacks_game_template/examples/scenes/game_scene/levels/settings_button.gd" id="4_ctwju"]
+[ext_resource type="Script" uid="uid://pr360oagdbm2" path="res://camera/camera.gd" id="5_e3xq8"]
+[ext_resource type="AudioStream" uid="uid://dnxpxlykv10ue" path="res://sound/WAV_Arcane_loop.wav" id="6_oa15a"]
+[ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
+[ext_resource type="PackedScene" uid="uid://ceosghqutgxop" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_2.tscn" id="8_ic8rr"]
+[ext_resource type="Texture2D" uid="uid://cmbbos3fywjen" path="res://sprites/back_lvl_5.png" id="8_oa15a"]
+[ext_resource type="PackedScene" uid="uid://bkcsjsk2ciff" path="res://addons/maaacks_game_template/base/nodes/music_players/background_music_player.tscn" id="14_oycfg"]
+[ext_resource type="Texture2D" uid="uid://c77y4tlusuy8e" path="res://sprites/gear.png" id="17_y3fp6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1har"]
+size = Vector2(4898, 2613.5)
+
+[node name="END" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "intro_from", "intro_to", "soul", "camera_regions")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 4720.0
+offset_bottom = 2020.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_awc2m")
+next_level_path = "res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level_2.tscn"
+intro_zoom = Vector2(0.45, 0.45)
+camera_rig = NodePath("World/CameraRig")
+intro_from = NodePath("World/Markers/Marker1")
+intro_to = NodePath("World/Markers/Marker2")
+soul = NodePath("World/Soul")
+camera_regions = NodePath("World/CameraRegions")
+lock_soul_to_current_region = false
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1763432367]
+
+[node name="SettingsButton" type="Button" parent="UI" unique_id=1046934411]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 136.0
+offset_bottom = 96.0
+grow_vertical = 0
+scale = Vector2(0.3, 0.3)
+focus_mode = 0
+theme = ExtResource("2_y3fp6")
+icon = ExtResource("17_y3fp6")
+flat = true
+script = ExtResource("4_ctwju")
+
+[node name="BackgroundMusicPlayer" parent="." unique_id=1446051342 instance=ExtResource("14_oycfg")]
+stream = ExtResource("6_oa15a")
+volume_db = -2.909
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -26.0
+offset_top = 3.0
+offset_right = -248.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9591195, 0.62981915, 0.80352646, 0.6313726)
+
+[node name="World" type="Node2D" parent="." unique_id=1168974750 node_paths=PackedStringArray("camera_rig")]
+script = ExtResource("3_xbaqx")
+camera_rig = NodePath("CameraRig")
+
+[node name="Background" type="Sprite2D" parent="World" unique_id=1713924707]
+scale = Vector2(0.958, 1)
+texture = ExtResource("8_oa15a")
+centered = false
+
+[node name="Soul" parent="World" unique_id=472843395 instance=ExtResource("3_2ey7n")]
+position = Vector2(2640, 1360.0002)
+scale = Vector2(5, 5)
+max_speed = 600.0
+
+[node name="CameraRegions" type="Node2D" parent="World" unique_id=1243428056]
+visible = false
+
+[node name="RegionA" type="Area2D" parent="World/CameraRegions" unique_id=1078874288]
+position = Vector2(1041, 657)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionA" unique_id=379642252]
+position = Vector2(1800, 733.75)
+shape = SubResource("RectangleShape2D_e1har")
+
+[node name="CameraRig" type="Node2D" parent="World" unique_id=356133625 node_paths=PackedStringArray("camera", "background_sprite", "fade_rect")]
+visible = false
+script = ExtResource("5_e3xq8")
+camera = NodePath("Camera2D")
+background_sprite = NodePath("../Background")
+fade_rect = NodePath("FadeLayer/FadeRect")
+
+[node name="Camera2D" type="Camera2D" parent="World/CameraRig" unique_id=1733688219]
+limit_enabled = false
+
+[node name="FadeLayer" type="CanvasLayer" parent="World/CameraRig" unique_id=1701662951]
+
+[node name="FadeRect" type="ColorRect" parent="World/CameraRig/FadeLayer" unique_id=1140225096]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -23.0
+offset_top = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Markers" type="Node2D" parent="World" unique_id=26976162]
+
+[node name="Marker1" type="Marker2D" parent="World/Markers" unique_id=89859611]
+position = Vector2(1263, 1981)
+
+[node name="Marker2" type="Marker2D" parent="World/Markers" unique_id=1679573421]
+position = Vector2(3069, 1552)
+
+[node name="TutorialManager" type="Node" parent="." unique_id=169414830]
+unique_name_in_owner = true
+script = ExtResource("7_j40lb")
+tutorial_scenes = Array[PackedScene]([ExtResource("8_ic8rr")])

@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://btng4vjj341o5"]
+
+[ext_resource type="Texture2D" uid="uid://bx00taskj4snv" path="res://sprites/props/proop__0063_leave-65.png" id="1_dxhjl"]
+[ext_resource type="Texture2D" uid="uid://c412pmyw4cywt" path="res://sprites/props/viento.png" id="2_vuv45"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dxhjl")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vuv45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_dxhjl")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": true,
+"name": &"walk",
+"speed": 3.0
+}]

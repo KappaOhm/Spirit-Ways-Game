@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dqn2cfrukjwon"]
+
+[ext_resource type="Texture2D" uid="uid://eksxgnqbr0or" path="res://sprites/props/proop__0064_ard-72.png" id="1_yiw7p"]
+[ext_resource type="Texture2D" uid="uid://d0xwakgpujqjs" path="res://sprites/props/proop__0064_ard-71.png" id="2_v47ct"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_yiw7p")
+}],
+"loop": false,
+"name": &"fly",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_v47ct")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 0.0
+}]

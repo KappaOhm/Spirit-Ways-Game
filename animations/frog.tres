@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dq7c6ba3opanv"]
+
+[ext_resource type="Texture2D" uid="uid://knaxwae80kad" path="res://sprites/props/proop__0024_sapo-26.png" id="1_27pw6"]
+[ext_resource type="Texture2D" uid="uid://crqlkfkhyccor" path="res://sprites/props/proop__0025_sapo-27.png" id="2_3n7nu"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_27pw6")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3n7nu")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 4.0
+}]

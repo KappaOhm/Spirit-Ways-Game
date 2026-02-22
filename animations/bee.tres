@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://gsk5a0rb2gcl"]
+
+[ext_resource type="Texture2D" uid="uid://ct0nh6ljmej7v" path="res://sprites/props/proop__0031_bee-33.png" id="1_myu3f"]
+[ext_resource type="Texture2D" uid="uid://crlrpkr06tw8u" path="res://sprites/props/proop__0032_bee-34.png" id="2_nmecx"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_myu3f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_nmecx")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 4.0
+}]
