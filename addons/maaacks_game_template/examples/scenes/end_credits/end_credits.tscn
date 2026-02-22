@@ -10,6 +10,7 @@
 script = ExtResource("2_6pwj4")
 main_menu_scene_path = ""
 force_mouse_mode_visible = false
+scroll_paused = false
 
 [node name="BackgroundMusicPlayer" parent="." index="0" unique_id=1411252862 instance=ExtResource("3_v7acr")]
 
@@ -25,7 +26,7 @@ texture = ExtResource("3_2kp8t")
 expand_mode = 1
 
 [node name="ScrollContainer" parent="." index="2" unique_id=1039720129]
-scroll_vertical = 1828
+scroll_vertical = 30
 
 [node name="FooterSpace" parent="ScrollContainer/VBoxContainer" parent_id_path=PackedInt32Array(2067921385) index="2" unique_id=1703782196]
 mouse_filter = 2

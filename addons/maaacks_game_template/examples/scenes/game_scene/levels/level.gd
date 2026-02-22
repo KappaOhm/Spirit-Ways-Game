@@ -59,13 +59,22 @@ func _ready() -> void:
 	vp.physics_object_picking = true
 
 	level_state = GameStateExample.get_level_state(scene_file_path)
-	if not level_state.tutorial_read:
-		open_tutorials()
+	#if not level_state.tutorial_read:
+		#open_tutorials()
 
 	set_input_enabled(false)
 
-	if camera_rig == null or intro_from == null or intro_to == null:
-		push_error("Level: camera_rig / intro_from / intro_to not assigned in the inspector.")
+	if camera_rig == null:
+		push_error("Level: camera_rig is not assigned in the inspector.")
+		set_input_enabled(true)
+		return
+
+	# If intro nodes are missing, skip intro and start gameplay immediately.
+	if intro_from == null or intro_to == null:
+		_follow_target = soul
+		_update_region_for_point(soul.global_position)
+		_soul_locked_region = _current_region
+		camera_rig.fade_enabled = true
 		set_input_enabled(true)
 		return
 

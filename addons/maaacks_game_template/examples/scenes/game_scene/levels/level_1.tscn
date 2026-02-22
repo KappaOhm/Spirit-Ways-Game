@@ -288,6 +288,7 @@ shape = SubResource("RectangleShape2D_j3d2e")
 position = Vector2(14.492637, -197)
 scale = Vector2(0.99999946, 0.9999978)
 shape = SubResource("SegmentShape2D_0pl1m")
+one_way_collision = true
 
 [node name="CollisionShape2D10" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=223203634]
 position = Vector2(74.999954, -373)
@@ -511,7 +512,6 @@ position = Vector2(1058, 2594)
 motion_mode = 1
 outline_material = SubResource("ShaderMaterial_k3sg3")
 camera_return_mode = 2
-initially_locked = true
 unlocks_on_interact = [NodePath("../Rabbit")]
 override_prompt_transform = null
 prompt_position_override = null
@@ -537,7 +537,7 @@ reverse_anim = &"walk"
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
 [node name="P3" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=1009664586]
-position = Vector2(3012, -1499)
+position = Vector2(1461, -676)
 script = ExtResource("6_is4cv")
 move_anim = &"walk"
 idle_anim = &"idle"
@@ -651,6 +651,7 @@ default_reverse_move_anim = &"jump down"
 metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 
 [node name="CameraRegions" type="Node2D" parent="World" unique_id=1243428056]
+visible = false
 
 [node name="RegionA" type="Area2D" parent="World/CameraRegions" unique_id=1078874288]
 position = Vector2(1060, 2086)

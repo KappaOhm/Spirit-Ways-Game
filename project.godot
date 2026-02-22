@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Game"
-config/description="Wilky & Kappa"
+config/name="Spirit Ways"
+config/description="Brackeys Game Jam 2026.1"
 config/version="0.7.1"
 run/main_scene="uid://sikc02ddepyt"
 config/features=PackedStringArray("4.6", "GL Compatibility")
@@ -36,7 +36,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/2d_controls_toolkit/plugin.cfg", "res://addons/maaacks_game_template/plugin.cfg")
+enabled=PackedStringArray("res://addons/maaacks_game_template/plugin.cfg")
 
 [gui]
 
