@@ -46,6 +46,8 @@ var _post_follow_actor: PossessableActor = null
 var _post_follow_until_msec: int = 0
 
 func _ready() -> void:
+	add_to_group("level")
+
 	# Disable fade during intro pan
 	if camera_rig != null:
 		camera_rig.fade_enabled = false
@@ -164,8 +166,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif mouse_event.button_index == MOUSE_BUTTON_RIGHT:
 			if possessed_actor != null:
 				# Block unpossess if scripted is running
-				var sp := possessed_actor.get_node_or_null("ScriptedPossession") as ScriptedPossession
-				if sp != null and not sp.can_unpossess():
+				var sp := possessed_actor.get_node_or_null("ScriptedPossession")
+				if sp != null and sp.has_method("can_unpossess") and not bool(sp.call("can_unpossess")):
 					return
 
 				_unpossess()
@@ -196,10 +198,10 @@ func _possess(actor: PossessableActor) -> void:
 	_update_region_for_point(actor.global_position)
 
 	# Scripted vs manual
-	var sp := actor.get_node_or_null("ScriptedPossession") as ScriptedPossession
-	if sp != null:
+	var sp := actor.get_node_or_null("ScriptedPossession")
+	if sp != null and sp.has_method("start"):
 		actor.set_controls_enabled(false)
-		sp.start()
+		sp.call("start")
 	else:
 		actor.set_controls_enabled(true)
 
@@ -304,3 +306,13 @@ func open_tutorials() -> void:
 	%TutorialManager.open_tutorials()
 	level_state.tutorial_read = true
 	GlobalState.save()
+
+# Called by ScriptedPossession (optional) to trigger the template's LevelManager flow.
+func win_level(path: String = "") -> void:
+	var p: String = path
+	if p == "":
+		p = next_level_path
+	if p == "":
+		push_warning("Level.win_level(): next_level_path is empty.")
+		return
+	level_won.emit(p)

@@ -366,6 +366,7 @@ metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 [node name="ScriptedPossession" type="Node" parent="World/Worm" unique_id=1722761878 node_paths=PackedStringArray("waypoints_root")]
 script = ExtResource("7_i7uqc")
 waypoints_root = NodePath("../ScriptedPath")
+animated_sprite_path = NodePath("../AnimatedWorm")
 metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 
 [node name="WormBack" type="Sprite2D" parent="World" unique_id=683840563]
@@ -431,6 +432,10 @@ script = ExtResource("7_i7uqc")
 waypoints_root = NodePath("../NodePath")
 speed_px_per_sec = 380.0
 animated_sprite_path = NodePath("../AnimatedBird")
+default_move_anim = &"walk"
+default_idle_anim = &"idle"
+win_level_on_finish = true
+win_level_path_override = "uid://camxil5il3e5g"
 metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 
 [node name="Foca" parent="World" unique_id=2144522925 instance=ExtResource("4_e3xq8")]
@@ -445,9 +450,7 @@ animation = &"walk"
 
 [node name="1" type="Marker2D" parent="World/Foca/NodePath" unique_id=937071551]
 script = ExtResource("6_is4cv")
-move_anim = &"walk"
 idle_anim = &"idle"
-reverse_anim = &"walk"
 speed_override = 250.0
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
@@ -473,6 +476,9 @@ metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 script = ExtResource("7_i7uqc")
 waypoints_root = NodePath("../NodePath")
 speed_px_per_sec = 250.0
+animated_sprite_path = NodePath("../AnimatedFoca")
+default_move_anim = &"walk"
+default_idle_anim = &"idle"
 metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 
 [node name="Rabbit" parent="World" unique_id=1578154486 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
@@ -518,9 +524,7 @@ animation = &"idle"
 
 [node name="P1" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=208536288]
 script = ExtResource("6_is4cv")
-move_anim = &"walk"
 idle_anim = &"idle"
-reverse_anim = &"walk"
 speed_override = 1000.0
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
@@ -544,6 +548,7 @@ metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 script = ExtResource("7_i7uqc")
 waypoints_root = NodePath("../ScriptedPath")
 speed_px_per_sec = 1200.0
+animated_sprite_path = NodePath("../AnimationSnail")
 
 [node name="Penguin" parent="World" unique_id=1162706492 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
 position = Vector2(704, 322)
@@ -587,6 +592,9 @@ metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 [node name="ScriptedPossession" type="Node" parent="World/Penguin" unique_id=115695208 node_paths=PackedStringArray("waypoints_root")]
 script = ExtResource("7_i7uqc")
 waypoints_root = NodePath("../Node2D")
+animated_sprite_path = NodePath("../PenguinAnimation")
+default_move_anim = &"walk"
+default_idle_anim = &"idle"
 metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 
 [node name="Goat" parent="World" unique_id=1578083524 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
@@ -636,6 +644,10 @@ metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 [node name="ScriptedPossession" type="Node" parent="World/Goat" unique_id=858466250 node_paths=PackedStringArray("waypoints_root")]
 script = ExtResource("7_i7uqc")
 waypoints_root = NodePath("../Path")
+animated_sprite_path = NodePath("../GoatAnimation")
+default_move_anim = &"jump up"
+default_idle_anim = &"idle"
+default_reverse_move_anim = &"jump down"
 metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 
 [node name="CameraRegions" type="Node2D" parent="World" unique_id=1243428056]

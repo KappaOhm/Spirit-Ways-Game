@@ -19,6 +19,11 @@ class_name ScriptedPossession
 @export var default_idle_anim: StringName = &""
 @export var default_reverse_move_anim: StringName = &"" # NEW
 
+@export_category("On Finish (optional)")
+@export var win_level_on_finish: bool = false
+@export_file("*.tscn") var win_level_path_override: String = "" # empty = use Level.next_level_path
+@export var debug_logs: bool = false
+
 signal finished
 
 var _running: bool = false
@@ -49,6 +54,7 @@ func start() -> void:
 	var actor := get_parent() as Node2D
 	if actor == null:
 		finished.emit()
+		_try_win_level()
 		return
 
 	# Bake once (CRITICAL when waypoints are parented to the moving actor)
@@ -57,6 +63,7 @@ func start() -> void:
 
 	if _baked_steps.is_empty():
 		finished.emit()
+		_try_win_level()
 		return
 
 	var steps: Array = _baked_steps.duplicate(true)
@@ -205,3 +212,45 @@ func _end() -> void:
 		_forward = not _forward
 
 	finished.emit()
+	_try_win_level()
+
+func _log(msg: String) -> void:
+	if debug_logs:
+		print("[ScriptedPossession] " + msg)
+
+func _try_win_level() -> void:
+	if not win_level_on_finish:
+		return
+
+	# 1) If an explicit target scene is provided, just load it (works regardless of LevelManager wiring).
+	if win_level_path_override != "":
+		_log("SceneLoader.load_scene('%s')" % win_level_path_override)
+		SceneLoader.load_scene(win_level_path_override)
+		return
+
+	# 2) Otherwise, try to delegate to the level (so it can use next_level_path).
+	var level: Node = _find_level_node()
+	if level == null:
+		_log("win_level_on_finish: no override path and could not find level node")
+		return
+
+	if level.has_method("win_level"):
+		_log("calling level.win_level('') to use level.next_level_path")
+		level.call("win_level", "")
+		return
+
+	_log("win_level_on_finish: no override path and level has no win_level()")
+
+func _find_level_node() -> Node:
+	# If your level root calls add_to_group('level'), this will find it reliably.
+	var g: Node = get_tree().get_first_node_in_group("level")
+	if g != null:
+		return g
+
+	# Otherwise walk up ancestors looking for a node that can win_level or emits level_won.
+	var cur: Node = self
+	while cur != null:
+		if cur.has_method("win_level") or cur.has_signal("level_won"):
+			return cur
+		cur = cur.get_parent()
+	return null
