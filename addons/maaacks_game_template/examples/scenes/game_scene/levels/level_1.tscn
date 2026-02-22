@@ -25,9 +25,11 @@
 [ext_resource type="SpriteFrames" uid="uid://bxblrm8x3yhg7" path="res://animations/bird.tres" id="16_lwg47"]
 [ext_resource type="Texture2D" uid="uid://c77y4tlusuy8e" path="res://sprites/gear.png" id="17_y3fp6"]
 [ext_resource type="SpriteFrames" uid="uid://b0s6igwip1vu0" path="res://animations/goat.tres" id="18_2kp3q"]
+[ext_resource type="Script" uid="uid://xfugmpspqbcc" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.gd" id="26_0pl1m"]
+[ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_game_template/base/nodes/utilities/capture_focus.gd" id="27_6wted"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j40lb"]
-friction = 0.77
+friction = 0.25
 bounce = 0.16
 absorbent = true
 
@@ -60,7 +62,7 @@ size = Vector2(63.04347, 69.53145)
 size = Vector2(50.90586, 274.0317)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mtoqg"]
-size = Vector2(35.9979, 48.062668)
+size = Vector2(45.172897, 61.031456)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f2j2e"]
 size = Vector2(58.333443, 118.758095)
@@ -69,7 +71,7 @@ size = Vector2(58.333443, 118.758095)
 size = Vector2(6.042428, 225.51617)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j3d2e"]
-size = Vector2(41.368546, 33.51571)
+size = Vector2(47.858223, 33.51571)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_0pl1m"]
 a = Vector2(-21.014526, -15)
@@ -265,8 +267,8 @@ scale = Vector2(0.99999946, 0.9999979)
 shape = SubResource("RectangleShape2D_bdk7s")
 
 [node name="CollisionShape2D11" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=82557467]
-position = Vector2(263.88513, -401)
-scale = Vector2(0.99999946, 0.999998)
+position = Vector2(260.63013, -406)
+scale = Vector2(0.99999946, 0.99999785)
 shape = SubResource("RectangleShape2D_mtoqg")
 
 [node name="CollisionShape2D12" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1648946933]
@@ -275,13 +277,13 @@ scale = Vector2(0.99999946, 0.99999774)
 shape = SubResource("RectangleShape2D_f2j2e")
 
 [node name="CollisionShape2D13" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=597269831]
-position = Vector2(367.15198, -660.2422)
+position = Vector2(372.8263, -651)
 scale = Vector2(0.99999946, 0.9999977)
 shape = SubResource("RectangleShape2D_eeecd")
 
 [node name="CollisionShape2D14" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1896794367]
-position = Vector2(362.68134, -526)
-scale = Vector2(0.99999946, 0.9999978)
+position = Vector2(361.61047, -517)
+scale = Vector2(0.99999946, 0.99999774)
 shape = SubResource("RectangleShape2D_j3d2e")
 
 [node name="CollisionShape2D15" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1377371812]
@@ -525,6 +527,7 @@ position = Vector2(1058, 2594)
 motion_mode = 1
 outline_material = SubResource("ShaderMaterial_k3sg3")
 camera_return_mode = 2
+initially_locked = true
 unlocks_on_interact = [NodePath("../Rabbit")]
 override_prompt_transform = false
 prompt_position_override = Vector2(0, 0)
@@ -739,3 +742,189 @@ color = Color(0, 0, 0, 0)
 unique_name_in_owner = true
 script = ExtResource("7_j40lb")
 tutorial_scenes = Array[PackedScene]([ExtResource("8_ic8rr")])
+
+[node name="OverlaidWindow" type="PanelContainer" parent="." unique_id=1876550858]
+visible = false
+custom_minimum_size = Vector2(420, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2165.0
+offset_top = 651.0
+offset_right = -1745.0
+offset_bottom = 851.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("26_0pl1m")
+exclusive = false
+exclusive_background_color = Color(0, 0, 0, 0.5)
+ui_cancel_closes = false
+update_content = true
+text = "Click the Win button to progress.
+Click the Lose button to try again."
+title = "Tutorial"
+title_font_size = 20
+
+[node name="ContentContainer" type="MarginContainer" parent="OverlaidWindow" unique_id=1755486830]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="BoxContainer" type="BoxContainer" parent="OverlaidWindow/ContentContainer" unique_id=394030069]
+layout_mode = 2
+vertical = true
+
+[node name="TitleMargin" type="MarginContainer" parent="OverlaidWindow/ContentContainer/BoxContainer" unique_id=1262022916]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = -14
+theme_override_constants/margin_top = -14
+theme_override_constants/margin_right = -14
+theme_override_constants/margin_bottom = 8
+
+[node name="BoxContainer" type="BoxContainer" parent="OverlaidWindow/ContentContainer/BoxContainer/TitleMargin" unique_id=1788474031]
+layout_mode = 2
+theme_override_constants/separation = 0
+vertical = true
+
+[node name="TitleLabel" type="Label" parent="OverlaidWindow/ContentContainer/BoxContainer/TitleMargin/BoxContainer" unique_id=1049966061]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Tutorial"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="OverlaidWindow/ContentContainer/BoxContainer/TitleMargin/BoxContainer" unique_id=33373596]
+layout_mode = 2
+
+[node name="BodyMargin" type="MarginContainer" parent="OverlaidWindow/ContentContainer/BoxContainer" unique_id=590613964]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="OverlaidWindow/ContentContainer/BoxContainer/BodyMargin" unique_id=617407155]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Click the Win button to progress.
+Click the Lose button to try again."
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtonsMargin" type="MarginContainer" parent="OverlaidWindow/ContentContainer/BoxContainer" unique_id=1413292752]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+
+[node name="MenuButtons" type="BoxContainer" parent="OverlaidWindow/ContentContainer/BoxContainer/MenuButtonsMargin" unique_id=1371114575]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+alignment = 1
+vertical = true
+script = ExtResource("27_6wted")
+
+[node name="CloseButton" type="Button" parent="OverlaidWindow/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" unique_id=314526102]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"
+
+[node name="OverlaidWindow2" type="PanelContainer" parent="." unique_id=1242779120]
+custom_minimum_size = Vector2(420, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2206.0
+offset_top = 791.0
+offset_right = -1786.0
+offset_bottom = 991.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("26_0pl1m")
+exclusive = false
+exclusive_background_color = Color(0, 0, 0, 0.5)
+update_content = true
+text = "Click the Win button to progress.
+Click the Lose button to try again."
+title = "Tutorial"
+title_font_size = 20
+
+[node name="ContentContainer" type="MarginContainer" parent="OverlaidWindow2" unique_id=483762874]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="BoxContainer" type="BoxContainer" parent="OverlaidWindow2/ContentContainer" unique_id=1605152980]
+layout_mode = 2
+vertical = true
+
+[node name="TitleMargin" type="MarginContainer" parent="OverlaidWindow2/ContentContainer/BoxContainer" unique_id=1574767612]
+layout_mode = 2
+theme_override_constants/margin_left = -14
+theme_override_constants/margin_top = -14
+theme_override_constants/margin_right = -14
+theme_override_constants/margin_bottom = 8
+
+[node name="BoxContainer" type="BoxContainer" parent="OverlaidWindow2/ContentContainer/BoxContainer/TitleMargin" unique_id=1943204412]
+layout_mode = 2
+theme_override_constants/separation = 0
+vertical = true
+
+[node name="TitleLabel" type="Label" parent="OverlaidWindow2/ContentContainer/BoxContainer/TitleMargin/BoxContainer" unique_id=1536691346]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Tutorial"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="OverlaidWindow2/ContentContainer/BoxContainer/TitleMargin/BoxContainer" unique_id=615184945]
+layout_mode = 2
+
+[node name="BodyMargin" type="MarginContainer" parent="OverlaidWindow2/ContentContainer/BoxContainer" unique_id=1391457625]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="OverlaidWindow2/ContentContainer/BoxContainer/BodyMargin" unique_id=1185576402]
+layout_mode = 2
+bbcode_enabled = true
+text = "Left Click to \"Take Control\" with the Soul
+Rigth Click to \"Release\"
+Some Animals can be manually controlled"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtonsMargin" type="MarginContainer" parent="OverlaidWindow2/ContentContainer/BoxContainer" unique_id=1570486336]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+
+[node name="MenuButtons" type="BoxContainer" parent="OverlaidWindow2/ContentContainer/BoxContainer/MenuButtonsMargin" unique_id=574845373]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+alignment = 1
+vertical = true
+script = ExtResource("27_6wted")
+
+[node name="CloseButton" type="Button" parent="OverlaidWindow2/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" unique_id=1450269040]
+layout_mode = 2
+text = "Close"
+
+[connection signal="pressed" from="OverlaidWindow/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons/CloseButton" to="OverlaidWindow" method="_on_close_button_pressed"]
+[connection signal="pressed" from="OverlaidWindow2/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons/CloseButton" to="OverlaidWindow2" method="_on_close_button_pressed"]

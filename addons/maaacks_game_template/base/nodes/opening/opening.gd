@@ -116,5 +116,5 @@ func _show_next_image(animated : bool = true) -> void:
 
 func _ready() -> void:
 	SceneLoader.load_scene(get_next_scene_path(), true)
-	##_add_textures_to_container(images)
+	#_add_textures_to_container(images)
 	_transition_in()

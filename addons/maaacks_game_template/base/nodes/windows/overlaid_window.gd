@@ -2,6 +2,7 @@
 class_name OverlaidWindow
 extends WindowContainer
 
+		
 @export var pauses_game : bool = false :
 	set(value):
 		pauses_game = value

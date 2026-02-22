@@ -5,13 +5,27 @@
 [ext_resource type="PackedScene" uid="uid://ovjq5oev4rmm" path="res://soul/soul.tscn" id="3_2ey7n"]
 [ext_resource type="Script" uid="uid://cqq4mkrtsep5w" path="res://world/world.gd" id="3_xbaqx"]
 [ext_resource type="Script" uid="uid://1dqm6j05a23n" path="res://addons/maaacks_game_template/examples/scenes/game_scene/levels/settings_button.gd" id="4_ctwju"]
+[ext_resource type="PackedScene" uid="uid://j4n0vtfrpc6y" path="res://actors/actor.tscn" id="4_e3xq8"]
 [ext_resource type="Script" uid="uid://pr360oagdbm2" path="res://camera/camera.gd" id="5_e3xq8"]
+[ext_resource type="Script" uid="uid://cav2oeoljt2mr" path="res://animations/scripted_waypoint.gd" id="6_is4cv"]
 [ext_resource type="AudioStream" uid="uid://dnxpxlykv10ue" path="res://sound/WAV_Arcane_loop.wav" id="6_oa15a"]
+[ext_resource type="Script" uid="uid://c3oa53r66ubaw" path="res://animations/scripted_possession.gd" id="7_i7uqc"]
 [ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
 [ext_resource type="PackedScene" uid="uid://ceosghqutgxop" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_2.tscn" id="8_ic8rr"]
 [ext_resource type="Texture2D" uid="uid://cmbbos3fywjen" path="res://sprites/back_lvl_5.png" id="8_oa15a"]
+[ext_resource type="SpriteFrames" uid="uid://3p2jmymqivcr" path="res://animations/finalhoja.tres" id="12_56rs4"]
 [ext_resource type="PackedScene" uid="uid://bkcsjsk2ciff" path="res://addons/maaacks_game_template/base/nodes/music_players/background_music_player.tscn" id="14_oycfg"]
+[ext_resource type="Shader" uid="uid://blxghueacm816" path="res://actors/outline.gdshader" id="16_2kp3q"]
 [ext_resource type="Texture2D" uid="uid://c77y4tlusuy8e" path="res://sprites/gear.png" id="17_y3fp6"]
+[ext_resource type="Script" uid="uid://xfugmpspqbcc" path="res://addons/maaacks_game_template/base/nodes/windows/overlaid_window.gd" id="18_5yi45"]
+[ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_game_template/base/nodes/utilities/capture_focus.gd" id="19_ww1k6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k3sg3"]
+shader = ExtResource("16_2kp3q")
+shader_parameter/outline_color = Color(0.97278553, 0.7645439, 0.4533338, 1)
+shader_parameter/outline_size = 0.0
+shader_parameter/samples = 24
+shader_parameter/max_outline_size = 6.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1har"]
 size = Vector2(4898, 2613.5)
@@ -27,7 +41,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_awc2m")
-next_level_path = "res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level_2.tscn"
+next_level_path = "uid://bagraegk311h0"
 intro_zoom = Vector2(0.45, 0.45)
 camera_rig = NodePath("World/CameraRig")
 intro_from = NodePath("World/Markers/Marker1")
@@ -82,9 +96,39 @@ texture = ExtResource("8_oa15a")
 centered = false
 
 [node name="Soul" parent="World" unique_id=472843395 instance=ExtResource("3_2ey7n")]
-position = Vector2(2640, 1360.0002)
+position = Vector2(2794, 1165)
 scale = Vector2(5, 5)
 max_speed = 600.0
+
+[node name="END" parent="World" unique_id=939119080 instance=ExtResource("4_e3xq8")]
+position = Vector2(3305, 1066)
+scale = Vector2(2, 2)
+outline_material = SubResource("ShaderMaterial_k3sg3")
+override_prompt_transform = false
+prompt_position_override = Vector2(0, 0)
+prompt_scale_override = Vector2(1, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="World/END" unique_id=520959395]
+sprite_frames = ExtResource("12_56rs4")
+animation = &"idle"
+
+[node name="Node2D" type="Node2D" parent="World/END" unique_id=1772376206]
+
+[node name="1" type="Marker2D" parent="World/END/Node2D" unique_id=964794728]
+script = ExtResource("6_is4cv")
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="2" type="Marker2D" parent="World/END/Node2D" unique_id=683208580]
+script = ExtResource("6_is4cv")
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="ScriptedPossession" type="Node" parent="World/END" unique_id=1025234763 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../Node2D")
+animated_sprite_path = NodePath("../AnimatedSprite2D")
+win_level_on_finish = true
+win_level_path_override = "uid://bagraegk311h0"
+metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 
 [node name="CameraRegions" type="Node2D" parent="World" unique_id=1243428056]
 visible = false
@@ -131,3 +175,187 @@ position = Vector2(3069, 1552)
 unique_name_in_owner = true
 script = ExtResource("7_j40lb")
 tutorial_scenes = Array[PackedScene]([ExtResource("8_ic8rr")])
+
+[node name="OverlaidWindow" type="PanelContainer" parent="." unique_id=20518218]
+visible = false
+custom_minimum_size = Vector2(420, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2165.0
+offset_top = 651.0
+offset_right = -1745.0
+offset_bottom = 851.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("18_5yi45")
+exclusive = false
+exclusive_background_color = Color(0, 0, 0, 0.5)
+ui_cancel_closes = false
+update_content = true
+text = "Click the Win button to progress.
+Click the Lose button to try again."
+title = "Tutorial"
+title_font_size = 20
+
+[node name="ContentContainer" type="MarginContainer" parent="OverlaidWindow" unique_id=1027321679]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="BoxContainer" type="BoxContainer" parent="OverlaidWindow/ContentContainer" unique_id=1260967198]
+layout_mode = 2
+vertical = true
+
+[node name="TitleMargin" type="MarginContainer" parent="OverlaidWindow/ContentContainer/BoxContainer" unique_id=1420655458]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = -14
+theme_override_constants/margin_top = -14
+theme_override_constants/margin_right = -14
+theme_override_constants/margin_bottom = 8
+
+[node name="BoxContainer" type="BoxContainer" parent="OverlaidWindow/ContentContainer/BoxContainer/TitleMargin" unique_id=1124179955]
+layout_mode = 2
+theme_override_constants/separation = 0
+vertical = true
+
+[node name="TitleLabel" type="Label" parent="OverlaidWindow/ContentContainer/BoxContainer/TitleMargin/BoxContainer" unique_id=651461721]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Tutorial"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="OverlaidWindow/ContentContainer/BoxContainer/TitleMargin/BoxContainer" unique_id=1137378435]
+layout_mode = 2
+
+[node name="BodyMargin" type="MarginContainer" parent="OverlaidWindow/ContentContainer/BoxContainer" unique_id=938584502]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="OverlaidWindow/ContentContainer/BoxContainer/BodyMargin" unique_id=1636842158]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Left Click to \"Take Control\" with the Soul
+Rigth Click to \"Release\""
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtonsMargin" type="MarginContainer" parent="OverlaidWindow/ContentContainer/BoxContainer" unique_id=1676918522]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+
+[node name="MenuButtons" type="BoxContainer" parent="OverlaidWindow/ContentContainer/BoxContainer/MenuButtonsMargin" unique_id=617008051]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+alignment = 1
+vertical = true
+script = ExtResource("19_ww1k6")
+
+[node name="CloseButton" type="Button" parent="OverlaidWindow/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" unique_id=642566802]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"
+
+[node name="OverlaidWindow2" type="PanelContainer" parent="." unique_id=1695945999]
+custom_minimum_size = Vector2(420, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -629.0
+offset_top = -571.0
+offset_right = -209.0
+offset_bottom = -371.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("18_5yi45")
+exclusive = false
+exclusive_background_color = Color(0, 0, 0, 0.5)
+update_content = true
+text = "Click the Win button to progress.
+Click the Lose button to try again."
+title = "Tutorial"
+title_font_size = 20
+
+[node name="ContentContainer" type="MarginContainer" parent="OverlaidWindow2" unique_id=305983100]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="BoxContainer" type="BoxContainer" parent="OverlaidWindow2/ContentContainer" unique_id=1138884509]
+layout_mode = 2
+vertical = true
+
+[node name="TitleMargin" type="MarginContainer" parent="OverlaidWindow2/ContentContainer/BoxContainer" unique_id=1191271248]
+layout_mode = 2
+theme_override_constants/margin_left = -14
+theme_override_constants/margin_top = -14
+theme_override_constants/margin_right = -14
+theme_override_constants/margin_bottom = 8
+
+[node name="BoxContainer" type="BoxContainer" parent="OverlaidWindow2/ContentContainer/BoxContainer/TitleMargin" unique_id=1636231993]
+layout_mode = 2
+theme_override_constants/separation = 0
+vertical = true
+
+[node name="TitleLabel" type="Label" parent="OverlaidWindow2/ContentContainer/BoxContainer/TitleMargin/BoxContainer" unique_id=1568459151]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Thank you for playing"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="OverlaidWindow2/ContentContainer/BoxContainer/TitleMargin/BoxContainer" unique_id=626612117]
+layout_mode = 2
+
+[node name="BodyMargin" type="MarginContainer" parent="OverlaidWindow2/ContentContainer/BoxContainer" unique_id=1829245294]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="OverlaidWindow2/ContentContainer/BoxContainer/BodyMargin" unique_id=1418619729]
+layout_mode = 2
+bbcode_enabled = true
+text = "You have saved this world!"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtonsMargin" type="MarginContainer" parent="OverlaidWindow2/ContentContainer/BoxContainer" unique_id=124689487]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+
+[node name="MenuButtons" type="BoxContainer" parent="OverlaidWindow2/ContentContainer/BoxContainer/MenuButtonsMargin" unique_id=866485728]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+alignment = 1
+vertical = true
+script = ExtResource("19_ww1k6")
+
+[node name="CloseButton" type="Button" parent="OverlaidWindow2/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons" unique_id=1846400049]
+layout_mode = 2
+text = "Close"
+
+[connection signal="pressed" from="OverlaidWindow/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons/CloseButton" to="OverlaidWindow" method="_on_close_button_pressed"]
+[connection signal="pressed" from="OverlaidWindow2/ContentContainer/BoxContainer/MenuButtonsMargin/MenuButtons/CloseButton" to="OverlaidWindow2" method="_on_close_button_pressed"]

@@ -25,12 +25,11 @@
 [ext_resource type="SpriteFrames" uid="uid://ufupliay0il0" path="res://animations/bird2.tres" id="19_ft7qh"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rqmw3"]
-friction = 0.63
-bounce = 0.16
+friction = 0.2
 absorbent = true
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_rqmw3"]
-a = Vector2(9, -86.5)
+a = Vector2(10, -87.5)
 b = Vector2(409, 12.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0n0hf"]
@@ -101,10 +100,10 @@ size = Vector2(2543, 1052)
 size = Vector2(2223, 1044)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qv0ju"]
-size = Vector2(1784.5, 1428.5)
+size = Vector2(2030.5, 1428.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6kkpw"]
-size = Vector2(1381.25, 1428.5)
+size = Vector2(1122, 1428.5)
 
 [node name="Level2" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "intro_from", "intro_to", "soul", "camera_regions")]
 layout_mode = 3
@@ -117,7 +116,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_awc2m")
-next_level_path = "uid://cunymh3lkx4hy"
+next_level_path = "uid://bqef2ed87jfgm"
 intro_duration = 3.0
 camera_rig = NodePath("World/CameraRig")
 intro_from = NodePath("World/Markers/Marker1")
@@ -456,7 +455,7 @@ idle_anim = &"idle"
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
 [node name="5" type="Marker2D" parent="World/Worm2/ScriptedPath" unique_id=751694741]
-position = Vector2(1013, 49)
+position = Vector2(894, 102)
 script = ExtResource("6_is4cv")
 move_anim = &"walk"
 idle_anim = &"idle"
@@ -470,7 +469,7 @@ animated_sprite_path = NodePath("../AnimatedWorm")
 default_move_anim = &"walk"
 default_idle_anim = &"idle"
 win_level_on_finish = true
-win_level_path_override = "uid://cunymh3lkx4hy"
+win_level_path_override = "uid://bqef2ed87jfgm"
 metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 
 [node name="CameraRegions" type="Node2D" parent="World" unique_id=1243428056]
@@ -501,14 +500,14 @@ shape = SubResource("RectangleShape2D_ft7qh")
 position = Vector2(1481, 1088)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionD" unique_id=1118145846]
-position = Vector2(1988.75, -201.25)
+position = Vector2(2111.75, -201.25)
 shape = SubResource("RectangleShape2D_qv0ju")
 
 [node name="RegionE" type="Area2D" parent="World/CameraRegions" unique_id=2101575514]
 position = Vector2(1481, 1088)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionE" unique_id=1831794324]
-position = Vector2(3583.375, -220)
+position = Vector2(3713, -220)
 shape = SubResource("RectangleShape2D_6kkpw")
 
 [node name="CameraRig" type="Node2D" parent="World" unique_id=356133625 node_paths=PackedStringArray("camera", "background_sprite", "fade_rect")]

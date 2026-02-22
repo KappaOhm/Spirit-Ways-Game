@@ -9,7 +9,7 @@ extends Node
 @export var auto_open_delay : float = 0.25
 
 func open_tutorials() -> void:
-
+	"""
 	var _initial_focus_control : Control = get_viewport().gui_get_focus_owner()
 	for tutorial_scene in tutorial_scenes:
 		var tutorial_menu : Control = tutorial_scene.instantiate()
@@ -23,7 +23,7 @@ func open_tutorials() -> void:
 			await tutorial_menu.tree_exited
 		if is_inside_tree() and _initial_focus_control:
 			_initial_focus_control.grab_focus()
-
+	"""
 
 func _ready() -> void:
 	if auto_open:
