@@ -11,7 +11,7 @@ animations = [{
 "texture": ExtResource("2_p0cx2")
 }],
 "loop": true,
-"name": &"penguin_slide",
+"name": &"slide",
 "speed": 1.0
 }, {
 "frames": [{
@@ -22,6 +22,6 @@ animations = [{
 "texture": ExtResource("3_p0cx2")
 }],
 "loop": true,
-"name": &"penguin_walk",
+"name": &"walk",
 "speed": 4.0
 }]

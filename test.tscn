@@ -16,9 +16,9 @@ visible = false
 texture_filter = 1
 position = Vector2(3, -2)
 sprite_frames = ExtResource("1_37kl0")
-animation = &"penguin_walk"
-autoplay = "penguin_walk"
-frame_progress = 0.5617623
+animation = &"slide"
+autoplay = "walk"
+frame_progress = 0.58626086
 
 [node name="WhiteRabbit" type="AnimatedSprite2D" parent="." unique_id=375071069]
 visible = false

@@ -511,6 +511,7 @@ position = Vector2(1058, 2594)
 motion_mode = 1
 outline_material = SubResource("ShaderMaterial_k3sg3")
 camera_return_mode = 2
+initially_locked = true
 unlocks_on_interact = [NodePath("../Rabbit")]
 override_prompt_transform = null
 prompt_position_override = null
@@ -525,7 +526,6 @@ animation = &"idle"
 [node name="P1" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=208536288]
 script = ExtResource("6_is4cv")
 idle_anim = &"idle"
-speed_override = 1000.0
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
 [node name="P2" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=1367341957]
@@ -534,20 +534,20 @@ script = ExtResource("6_is4cv")
 move_anim = &"walk"
 idle_anim = &"idle"
 reverse_anim = &"walk"
-speed_override = 1000.0
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
 [node name="P3" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=1009664586]
 position = Vector2(3012, -1499)
 script = ExtResource("6_is4cv")
+move_anim = &"walk"
 idle_anim = &"idle"
-speed_override = 1000.0
+reverse_anim = &"walk"
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
 [node name="ScriptedPossession" type="Node" parent="World/Snail" unique_id=414890704 node_paths=PackedStringArray("waypoints_root")]
 script = ExtResource("7_i7uqc")
 waypoints_root = NodePath("../ScriptedPath")
-speed_px_per_sec = 1200.0
+speed_px_per_sec = 300.0
 animated_sprite_path = NodePath("../AnimationSnail")
 
 [node name="Penguin" parent="World" unique_id=1162706492 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
@@ -561,31 +561,31 @@ prompt_scale_override = null
 [node name="PenguinAnimation" type="AnimatedSprite2D" parent="World/Penguin" unique_id=1535855259]
 material = SubResource("ShaderMaterial_2kp3q")
 sprite_frames = ExtResource("16_41mty")
-animation = &"penguin_walk"
+animation = &"walk"
 
 [node name="Node2D" type="Node2D" parent="World/Penguin" unique_id=162308290]
 
 [node name="1" type="Marker2D" parent="World/Penguin/Node2D" unique_id=632987235]
 script = ExtResource("6_is4cv")
 wait_seconds = 1.0
-move_anim = &"penguin_slide"
-idle_anim = &"penguin_walk"
+move_anim = &"slide"
+idle_anim = &"walk"
 speed_override = 800.0
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
 [node name="2" type="Marker2D" parent="World/Penguin/Node2D" unique_id=785164847]
 position = Vector2(654, 298)
 script = ExtResource("6_is4cv")
-move_anim = &"penguin_slide"
-idle_anim = &"penguin_walk"
+move_anim = &"slide"
+idle_anim = &"walk"
 speed_override = 800.0
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
 [node name="3" type="Marker2D" parent="World/Penguin/Node2D" unique_id=280392447]
 position = Vector2(1679, -48)
 script = ExtResource("6_is4cv")
-move_anim = &"penguin_slide"
-idle_anim = &"penguin_walk"
+move_anim = &"slide"
+idle_anim = &"walk"
 speed_override = 700.0
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 
@@ -593,8 +593,8 @@ metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 script = ExtResource("7_i7uqc")
 waypoints_root = NodePath("../Node2D")
 animated_sprite_path = NodePath("../PenguinAnimation")
-default_move_anim = &"walk"
-default_idle_anim = &"idle"
+default_move_anim = &"slide"
+default_idle_anim = &"walk"
 metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 
 [node name="Goat" parent="World" unique_id=1578083524 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]

@@ -28,7 +28,7 @@ size = Vector2(1921, 1140)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hk3x6"]
 size = Vector2(2340, 1350)
 
-[node name="Level2" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "soul", "camera_regions")]
+[node name="Level2" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "intro_from", "intro_to", "soul", "camera_regions")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,6 +42,8 @@ script = ExtResource("1_awc2m")
 next_level_path = "res://addons/maaacks_game_template/examples/scenes/game_scene/levels/level_2.tscn"
 intro_duration = 0.0
 camera_rig = NodePath("World/CameraRig")
+intro_from = NodePath("World/Markers/Marker1")
+intro_to = NodePath("World/Markers/Marker2")
 soul = NodePath("World/Soul")
 camera_regions = NodePath("World/CameraRegions")
 
@@ -159,10 +161,10 @@ color = Color(0, 0, 0, 0)
 [node name="Markers" type="Node2D" parent="World" unique_id=26976162]
 
 [node name="Marker1" type="Marker2D" parent="World/Markers" unique_id=89859611]
-position = Vector2(67, 875)
+position = Vector2(134, 1230)
 
 [node name="Marker2" type="Marker2D" parent="World/Markers" unique_id=1679573421]
-position = Vector2(1847, 1278)
+position = Vector2(2085, 935)
 
 [node name="TutorialManager" type="Node" parent="." unique_id=169414830]
 unique_name_in_owner = true
