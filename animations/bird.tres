@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bxblrm8x3yhg7"]
+
+[ext_resource type="Texture2D" uid="uid://cywto7n7yvp4n" path="res://sprites/props/proop__0033_bird-35.png" id="1_8b4m2"]
+[ext_resource type="Texture2D" uid="uid://c4h237bvln1ix" path="res://sprites/props/proop__0034_bird-36.png" id="2_riuod"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8b4m2")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_riuod")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_8b4m2")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 4.0
+}]

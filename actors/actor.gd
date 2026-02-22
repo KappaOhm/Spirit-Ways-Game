@@ -34,6 +34,26 @@ var _has_triggered_unlocks: bool = false
 		actor_scale = value
 		_apply_visual_overrides()
 
+@export_category("Prompt")
+# If false, the prompt uses the position/scale as authored in actor.tscn.
+# If true, the overrides below are applied per-instance.
+@export var override_prompt_transform: bool = false:
+	set(value):
+		override_prompt_transform = value
+		_apply_prompt_overrides()
+
+# Local position relative to this actor (same space as PossesPrompt.position).
+@export var prompt_position_override: Vector2 = Vector2.ZERO:
+	set(value):
+		prompt_position_override = value
+		_apply_prompt_overrides()
+
+# Optional; if you don't want scale override, leave at (1,1) and keep override_prompt_transform=false.
+@export var prompt_scale_override: Vector2 = Vector2.ONE:
+	set(value):
+		prompt_scale_override = value
+		_apply_prompt_overrides()
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var hover_area: Area2D = $HoverArea
 @onready var possess_prompt: Sprite2D = get_node_or_null("PossesPrompt") as Sprite2D
@@ -47,6 +67,11 @@ var _soul_inside: bool = false
 
 # The node we actually outline (AnimatedSprite2D if present on the instance, else Sprite2D)
 var _outline_visual: CanvasItem = null
+
+# Cached defaults from actor.tscn authoring (per-instance cache, not shared)
+var _prompt_default_pos: Vector2 = Vector2.ZERO
+var _prompt_default_scale: Vector2 = Vector2.ONE
+var _prompt_defaults_cached: bool = false
 
 func _ready() -> void:
 	add_to_group("possessable")
@@ -81,6 +106,9 @@ func _ready() -> void:
 		possess_prompt.visible = false
 		possess_prompt.modulate.a = 0.0
 
+	_cache_prompt_defaults_if_needed()
+	_apply_prompt_overrides()
+
 	# Start at configured thickness if you want it visible immediately, otherwise 0.
 	_set_outline(outline_thickness_on_hover if (_unlocked and _soul_inside) else 0.0)
 
@@ -90,6 +118,11 @@ func _ready() -> void:
 
 	_apply_visual_overrides()
 	_update_prompt()
+
+func _process(_delta: float) -> void:
+	# Editor-only: keep prompt overrides reacting to inspector changes live
+	if Engine.is_editor_hint():
+		_apply_prompt_overrides()
 
 func _resolve_outline_visual() -> CanvasItem:
 	# Prefer any AnimatedSprite2D anywhere under this actor instance.
@@ -190,3 +223,28 @@ func _on_interaction_completed() -> void:
 	for a in unlocks_on_interact:
 		if a != null:
 			a.set_unlocked(true)
+
+# -------------------------
+# Prompt override helpers
+# -------------------------
+
+func _cache_prompt_defaults_if_needed() -> void:
+	if _prompt_defaults_cached:
+		return
+	if not possess_prompt:
+		return
+	_prompt_default_pos = possess_prompt.position
+	_prompt_default_scale = possess_prompt.scale
+	_prompt_defaults_cached = true
+
+func _apply_prompt_overrides() -> void:
+	if not possess_prompt:
+		return
+	_cache_prompt_defaults_if_needed()
+
+	if override_prompt_transform:
+		possess_prompt.position = prompt_position_override
+		possess_prompt.scale = prompt_scale_override
+	else:
+		possess_prompt.position = _prompt_default_pos
+		possess_prompt.scale = _prompt_default_scale

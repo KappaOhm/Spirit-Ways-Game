@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dp4q2dt3cex20"]
+
+[ext_resource type="Texture2D" uid="uid://1be46imsrafg" path="res://sprites/props/proop__0054_foca-56.png" id="1_gpg1t"]
+[ext_resource type="Texture2D" uid="uid://bqxlhdm6b1jor" path="res://sprites/props/proop__0053_foca-55.png" id="2_xirf1"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gpg1t")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gpg1t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_xirf1")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 3.0
+}]
