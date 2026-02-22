@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
 [ext_resource type="PackedScene" uid="uid://ceosghqutgxop" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorials/tutorial_2.tscn" id="8_ic8rr"]
 [ext_resource type="PackedScene" uid="uid://bkcsjsk2ciff" path="res://addons/maaacks_game_template/base/nodes/music_players/background_music_player.tscn" id="14_oycfg"]
+[ext_resource type="Texture2D" uid="uid://dis5djr5pva58" path="res://sprites/penguin.png" id="16_41mty"]
+[ext_resource type="Texture2D" uid="uid://dlta2ifm1rtp0" path="res://sprites/goat.png" id="17_41mty"]
 [ext_resource type="Texture2D" uid="uid://c77y4tlusuy8e" path="res://sprites/gear.png" id="17_y3fp6"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j40lb"]
@@ -25,13 +27,34 @@ bounce = 0.16
 absorbent = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j40lb"]
-size = Vector2(377.90225, 56)
+size = Vector2(16.726446, 61.743546)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ctwju"]
+size = Vector2(138.15228, 202.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fcirw"]
+size = Vector2(39.61061, 285.00015)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_41mty"]
+size = Vector2(39.61061, 285.00015)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kp3q"]
+size = Vector2(27.174015, 245.8755)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1har"]
 size = Vector2(2118, 1310)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ic8rr"]
 size = Vector2(1658.5, 1313)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ohobd"]
+size = Vector2(2781, 1371)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pw1po"]
+size = Vector2(1921, 1140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hk3x6"]
+size = Vector2(2340, 1350)
 
 [node name="Level1" type="Control" unique_id=235822082 node_paths=PackedStringArray("camera_rig", "intro_from", "intro_to", "soul", "camera_regions")]
 layout_mode = 3
@@ -78,6 +101,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -26.0
+offset_top = 3.0
+offset_right = -248.0
+offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -88,19 +115,40 @@ script = ExtResource("3_xbaqx")
 camera_rig = NodePath("CameraRig")
 
 [node name="Background" type="Sprite2D" parent="World" unique_id=1713924707]
+scale = Vector2(0.958, 1)
 texture = ExtResource("2_xbaqx")
 centered = false
 
-[node name="WorldCollision" type="StaticBody2D" parent="World" unique_id=886124908]
-position = Vector2(1978, 2112)
+[node name="RabbitCollision" type="StaticBody2D" parent="World" unique_id=886124908]
+position = Vector2(3254.0002, 1831)
 scale = Vector2(2.7599976, 1)
 collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_j40lb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WorldCollision" unique_id=1172648073]
-position = Vector2(-17.93634, -2)
-scale = Vector2(0.9999999, 0.9999999)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1172648073]
+position = Vector2(-169.20302, 71)
+scale = Vector2(2.973227, 5.496302)
 shape = SubResource("RectangleShape2D_j40lb")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=687086133]
+position = Vector2(33.82251, 156)
+scale = Vector2(0.99999994, 0.9999997)
+shape = SubResource("RectangleShape2D_ctwju")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1880342293]
+position = Vector2(97.10144, -85.50012)
+scale = Vector2(0.99999946, 0.9999987)
+shape = SubResource("RectangleShape2D_fcirw")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1900447298]
+position = Vector2(-221.01471, -255)
+scale = Vector2(0.9999997, 0.9999994)
+shape = SubResource("RectangleShape2D_41mty")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="World/RabbitCollision" unique_id=1232066692]
+position = Vector2(-48.913086, 111.93738)
+scale = Vector2(0.9999989, 0.999997)
+shape = SubResource("RectangleShape2D_2kp3q")
 
 [node name="Soul" parent="World" unique_id=472843395 instance=ExtResource("3_2ey7n")]
 position = Vector2(296.00003, 2379)
@@ -108,9 +156,8 @@ scale = Vector2(5, 5)
 max_speed = 600.0
 
 [node name="Rabbit" parent="World" unique_id=1578154486 instance=ExtResource("4_e3xq8")]
-position = Vector2(1470, 1990)
+position = Vector2(2786, 1633.0001)
 scale = Vector2(3, 3)
-possessed_zoom = Vector2(inf, inf)
 initially_locked = true
 actor_texture = ExtResource("5_is4cv")
 actor_scale = Vector2(0.02, 0.02)
@@ -121,8 +168,7 @@ script = ExtResource("5_g4os0")
 [node name="Snail" parent="World" unique_id=180562038 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
 position = Vector2(947, 2618)
 motion_mode = 1
-possessed_zoom = Vector2(inf, inf)
-initially_locked = false
+initially_locked = true
 unlocks_on_interact = [NodePath("../Rabbit")]
 actor_texture = ExtResource("7_3xdoi")
 actor_scale = Vector2(0.07, 0.07)
@@ -134,12 +180,12 @@ script = ExtResource("6_is4cv")
 speed_override = 1000.0
 
 [node name="P2" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=834543447]
-position = Vector2(307, -11)
+position = Vector2(573, -49)
 script = ExtResource("6_is4cv")
 speed_override = 1000.0
 
 [node name="P3" type="Marker2D" parent="World/Snail/ScriptedPath" unique_id=865747851]
-position = Vector2(647, -97)
+position = Vector2(1579, -590)
 script = ExtResource("6_is4cv")
 speed_override = 1000.0
 
@@ -147,7 +193,73 @@ speed_override = 1000.0
 script = ExtResource("7_i7uqc")
 waypoints_root = NodePath("../ScriptedPath")
 
+[node name="Penguin" parent="World" unique_id=939119080 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
+position = Vector2(786, 277)
+possessed_zoom = Vector2(0.7, 0.7)
+unlocks_on_interact = [NodePath("../Goat")]
+actor_texture = ExtResource("16_41mty")
+
+[node name="Node2D" type="Node2D" parent="World/Penguin" unique_id=162308290]
+
+[node name="1" type="Marker2D" parent="World/Penguin/Node2D" unique_id=632987235]
+position = Vector2(45, -13)
+script = ExtResource("6_is4cv")
+wait_seconds = 1.0
+speed_override = 900.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="2" type="Marker2D" parent="World/Penguin/Node2D" unique_id=785164847]
+position = Vector2(793, 284)
+script = ExtResource("6_is4cv")
+speed_override = 1000.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="6" type="Marker2D" parent="World/Penguin/Node2D" unique_id=280392447]
+position = Vector2(1679, -48)
+script = ExtResource("6_is4cv")
+speed_override = 800.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="ScriptedPossession" type="Node" parent="World/Penguin" unique_id=115695208 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../Node2D")
+metadata/_custom_type_script = "uid://c3oa53r66ubaw"
+
+[node name="Goat" parent="World" unique_id=1578083524 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
+position = Vector2(697, 1867)
+possessed_zoom = Vector2(0.6, 0.6)
+unlocks_on_interact = [NodePath("../Snail")]
+actor_texture = ExtResource("17_41mty")
+actor_scale = Vector2(0.1, 0.1)
+
+[node name="Path" type="Node2D" parent="World/Goat" unique_id=1134455392]
+
+[node name="p1" type="Marker2D" parent="World/Goat/Path" unique_id=813613508]
+script = ExtResource("6_is4cv")
+wait_seconds = 1.0
+speed_override = 500.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="p2" type="Marker2D" parent="World/Goat/Path" unique_id=927324759]
+position = Vector2(440, -351)
+script = ExtResource("6_is4cv")
+wait_seconds = 1.0
+speed_override = 600.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="p3" type="Marker2D" parent="World/Goat/Path" unique_id=1243686570]
+position = Vector2(297, -1088)
+script = ExtResource("6_is4cv")
+speed_override = 500.0
+metadata/_custom_type_script = "uid://cav2oeoljt2mr"
+
+[node name="ScriptedPossession" type="Node" parent="World/Goat" unique_id=858466250 node_paths=PackedStringArray("waypoints_root")]
+script = ExtResource("7_i7uqc")
+waypoints_root = NodePath("../Path")
+metadata/_custom_type_script = "uid://c3oa53r66ubaw"
+
 [node name="CameraRegions" type="Node2D" parent="World" unique_id=1243428056]
+visible = false
 
 [node name="RegionA" type="Area2D" parent="World/CameraRegions" unique_id=1078874288]
 position = Vector2(1060, 2086)
@@ -161,6 +273,29 @@ position = Vector2(2957, 2085)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionB" unique_id=991780028]
 shape = SubResource("RectangleShape2D_ic8rr")
+metadata/_edit_lock_ = true
+
+[node name="RegionC" type="Area2D" parent="World/CameraRegions" unique_id=1441626182]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionC" unique_id=26504545]
+position = Vector2(1380.5, 698.5)
+shape = SubResource("RectangleShape2D_ohobd")
+metadata/_edit_lock_ = true
+
+[node name="RegionD" type="Area2D" parent="World/CameraRegions" unique_id=1907885736]
+position = Vector2(3849, 1527)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionD" unique_id=111477691]
+position = Vector2(920.5, 624)
+shape = SubResource("RectangleShape2D_pw1po")
+metadata/_edit_lock_ = true
+
+[node name="RegioE" type="Area2D" parent="World/CameraRegions" unique_id=245648073]
+position = Vector2(3401, 541)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegioE" unique_id=584928149]
+position = Vector2(1184, 197)
+shape = SubResource("RectangleShape2D_hk3x6")
 metadata/_edit_lock_ = true
 
 [node name="Markers" type="Node2D" parent="World" unique_id=64962265]
@@ -187,6 +322,8 @@ limit_enabled = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -23.0
+offset_top = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
