@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://3p2jmymqivcr"]
 
-[ext_resource type="Texture2D" uid="uid://byb5q08rcchrn" path="res://sprites/props/proop__0064_leave-66.png" id="1_i5ah0"]
+[ext_resource type="Texture2D" uid="uid://civecac8jx4v7" path="res://sprites/logo.png" id="1_i5ah0"]
 
 [resource]
 animations = [{
@@ -8,7 +8,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_i5ah0")
 }],
-"loop": true,
+"loop": false,
 "name": &"idle",
-"speed": 5.0
+"speed": 0.0
 }]

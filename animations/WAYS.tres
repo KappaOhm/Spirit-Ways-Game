@@ -1,0 +1,14 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://e7sq586b0fg7"]
+
+[ext_resource type="Texture2D" uid="uid://civecac8jx4v7" path="res://sprites/logo.png" id="1_jpds7"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jpds7")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 0.0
+}]

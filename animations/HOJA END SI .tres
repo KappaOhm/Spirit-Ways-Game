@@ -1,0 +1,14 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://nc68cqlk64vj"]
+
+[ext_resource type="Texture2D" uid="uid://byb5q08rcchrn" path="res://sprites/props/proop__0064_leave-66.png" id="1_fd1yn"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fd1yn")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 0.0
+}]

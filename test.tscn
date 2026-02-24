@@ -18,7 +18,8 @@
 [ext_resource type="SpriteFrames" uid="uid://btng4vjj341o5" path="res://animations/hoja.tres" id="16_a3se8"]
 [ext_resource type="SpriteFrames" uid="uid://cljlxqocnlvgu" path="res://animations/snake.tres" id="17_uty7l"]
 [ext_resource type="SpriteFrames" uid="uid://bejtq3vu3tfsa" path="res://animations/finalsnail.tres" id="18_45l4g"]
-[ext_resource type="SpriteFrames" uid="uid://3p2jmymqivcr" path="res://animations/finalhoja.tres" id="19_4uo0j"]
+[ext_resource type="SpriteFrames" uid="uid://nc68cqlk64vj" path="res://animations/HOJA END SI .tres" id="19_4uo0j"]
+[ext_resource type="SpriteFrames" uid="uid://e7sq586b0fg7" path="res://animations/WAYS.tres" id="20_vxl6d"]
 
 [node name="Node2D" type="Node2D" unique_id=2113464922]
 
@@ -176,8 +177,16 @@ animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.37553972
 
-[node name="FinalSnail2" type="AnimatedSprite2D" parent="." unique_id=1975643308]
+[node name="HOJA" type="AnimatedSprite2D" parent="." unique_id=303497381]
+visible = false
+texture_filter = 1
+position = Vector2(6, -4)
+sprite_frames = ExtResource("19_4uo0j")
+animation = &"idle"
+
+[node name="WAYS" type="AnimatedSprite2D" parent="." unique_id=123913532]
+visible = false
 texture_filter = 1
 position = Vector2(3, -2)
-sprite_frames = ExtResource("19_4uo0j")
+sprite_frames = ExtResource("20_vxl6d")
 animation = &"idle"

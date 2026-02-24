@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://bwek021heb83a" path="res://sprites/back_lvl_1.png" id="2_xbaqx"]
 [ext_resource type="Theme" uid="uid://cc7juu78cpxfb" path="res://addons/maaacks_game_template/examples/resources/themes/expedition.tres" id="2_y3fp6"]
 [ext_resource type="PackedScene" uid="uid://ovjq5oev4rmm" path="res://soul/soul.tscn" id="3_2ey7n"]
-[ext_resource type="AudioStream" uid="uid://f3bls0lf6cdj" path="res://sound/night_theme_1.wav" id="3_oycfg"]
 [ext_resource type="Script" uid="uid://cqq4mkrtsep5w" path="res://world/world.gd" id="3_xbaqx"]
 [ext_resource type="Script" uid="uid://1dqm6j05a23n" path="res://addons/maaacks_game_template/examples/scenes/game_scene/levels/settings_button.gd" id="4_ctwju"]
 [ext_resource type="PackedScene" uid="uid://j4n0vtfrpc6y" path="res://actors/actor.tscn" id="4_e3xq8"]
 [ext_resource type="Script" uid="uid://pr360oagdbm2" path="res://camera/camera.gd" id="5_e3xq8"]
 [ext_resource type="Script" uid="uid://sm71ksdoedxk" path="res://movement controller/movement_controller.gd" id="5_g4os0"]
+[ext_resource type="AudioStream" uid="uid://b34bbrfb8skbt" path="res://sound/night_theme_1.mp3" id="5_j3d2e"]
 [ext_resource type="Script" uid="uid://cav2oeoljt2mr" path="res://animations/scripted_waypoint.gd" id="6_is4cv"]
 [ext_resource type="Script" uid="uid://c3oa53r66ubaw" path="res://animations/scripted_possession.gd" id="7_i7uqc"]
 [ext_resource type="Texture2D" uid="uid://c00faopaxu1xm" path="res://sprites/lvl1par.png" id="8_lwg47"]
@@ -32,6 +32,7 @@ load_path = "res://.godot/imported/gear.png-f1499eaf819d29bbfe0512cdc07cc05c.cte
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j40lb"]
 friction = 0.25
+rough = true
 bounce = 0.16
 absorbent = true
 
@@ -144,8 +145,8 @@ flat = true
 script = ExtResource("4_ctwju")
 
 [node name="BackgroundMusicPlayer" parent="." unique_id=1446051342 instance=ExtResource("14_oycfg")]
-stream = ExtResource("3_oycfg")
-volume_db = -2.909
+stream = ExtResource("5_j3d2e")
+volume_db = -5.0
 
 [node name="World" type="Node2D" parent="." unique_id=1168974750 node_paths=PackedStringArray("camera_rig")]
 script = ExtResource("3_xbaqx")
@@ -209,7 +210,6 @@ one_way_collision = true
 [node name="Worm" parent="World" unique_id=939119080 instance=ExtResource("4_e3xq8")]
 position = Vector2(3233, 2090)
 outline_material = SubResource("ShaderMaterial_mtoqg")
-initially_locked = true
 
 [node name="AnimatedWorm" type="AnimatedSprite2D" parent="World/Worm" unique_id=756400762]
 material = SubResource("ShaderMaterial_mtoqg")
@@ -317,7 +317,7 @@ metadata/_custom_type_script = "uid://cav2oeoljt2mr"
 [node name="4" type="Marker2D" parent="World/Bird/NodePath" unique_id=1073392594]
 position = Vector2(1229.9999, -948.75)
 script = ExtResource("6_is4cv")
-wait_seconds = 3.0
+wait_seconds = 1.0
 move_anim = &"walk"
 idle_anim = &"idle"
 metadata/_custom_type_script = "uid://cav2oeoljt2mr"
@@ -398,7 +398,6 @@ position = Vector2(2790, 1654.0001)
 scale = Vector2(3, 3)
 floor_snap_length = 2.1
 outline_material = SubResource("ShaderMaterial_6wted")
-initially_locked = true
 unlocks_on_interact = [NodePath("../Worm")]
 actor_scale = Vector2(0.3, 0.3)
 override_prompt_transform = true
@@ -514,12 +513,12 @@ outline_material = SubResource("ShaderMaterial_eeecd")
 camera_return_mode = 2
 unlocks_on_interact = [NodePath("../Snail")]
 override_prompt_transform = true
-prompt_position_override = Vector2(0, -100)
+prompt_position_override = Vector2(100, -30)
 
 [node name="GoatAnimation" type="AnimatedSprite2D" parent="World/Goat" unique_id=1006872316]
 material = SubResource("ShaderMaterial_eeecd")
 sprite_frames = ExtResource("18_2kp3q")
-animation = &"jump up"
+animation = &"idle"
 
 [node name="Path" type="Node2D" parent="World/Goat" unique_id=1134455392]
 

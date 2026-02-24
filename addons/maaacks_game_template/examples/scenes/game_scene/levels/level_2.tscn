@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://j4n0vtfrpc6y" path="res://actors/actor.tscn" id="4_e3xq8"]
 [ext_resource type="Script" uid="uid://pr360oagdbm2" path="res://camera/camera.gd" id="5_e3xq8"]
 [ext_resource type="Script" uid="uid://sm71ksdoedxk" path="res://movement controller/movement_controller.gd" id="5_g4os0"]
-[ext_resource type="AudioStream" uid="uid://yfw5ye24tahl" path="res://sound/field_theme_2.wav" id="6_ev875"]
+[ext_resource type="AudioStream" uid="uid://s5cdxl16br86" path="res://sound/field_theme_2.mp3" id="5_qv0ju"]
 [ext_resource type="Texture2D" uid="uid://cih28g5qo5l75" path="res://sprites/lvl2.png" id="6_ft7qh"]
 [ext_resource type="Script" uid="uid://cav2oeoljt2mr" path="res://animations/scripted_waypoint.gd" id="6_is4cv"]
 [ext_resource type="Script" uid="uid://c3oa53r66ubaw" path="res://animations/scripted_possession.gd" id="7_i7uqc"]
@@ -28,35 +28,15 @@
 load_path = "res://.godot/imported/gear.png-f1499eaf819d29bbfe0512cdc07cc05c.ctex"
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rqmw3"]
-friction = 0.2
+friction = 0.67
+rough = true
 absorbent = true
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_rqmw3"]
-a = Vector2(10, -87.5)
-b = Vector2(409, 12.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0n0hf"]
-size = Vector2(48.125, 554.75)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_0n0hf"]
-a = Vector2(-229, -41)
-b = Vector2(163, -128)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rqmw3"]
-size = Vector2(71.0625, 188.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_j50d3"]
-size = Vector2(238.0625, 153.25)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uavpa"]
-size = Vector2(917.0156, 102.5)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_3fi6q"]
-a = Vector2(181, -382)
-b = Vector2(-742.0156, 156.1875)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ev875"]
-size = Vector2(71.0625, 415.5)
+size = Vector2(37, 551)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4x0qi"]
+size = Vector2(37, 551)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rqmw3"]
 shader = ExtResource("16_2kp3q")
@@ -94,7 +74,7 @@ shader_parameter/samples = 24
 shader_parameter/max_outline_size = 6.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1har"]
-size = Vector2(2118, 1310)
+size = Vector2(2388, 1310)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3fi6q"]
 size = Vector2(2543, 1052)
@@ -145,8 +125,8 @@ flat = true
 script = ExtResource("4_ctwju")
 
 [node name="BackgroundMusicPlayer" parent="." unique_id=1446051342 instance=ExtResource("14_oycfg")]
-stream = ExtResource("6_ev875")
-volume_db = -2.909
+stream = ExtResource("5_qv0ju")
+volume_db = -5.0
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=1389548597]
 unique_name_in_owner = true
@@ -167,9 +147,10 @@ color = Color(0.6211651, 0.7788169, 0.8266516, 0.6313726)
 script = ExtResource("3_xbaqx")
 camera_rig = NodePath("CameraRig")
 
-[node name="Background2" type="Sprite2D" parent="World" unique_id=674211623]
-position = Vector2(-2035, -496)
-scale = Vector2(4.8, 3.2)
+[node name="BACK" type="Sprite2D" parent="World" unique_id=674211623]
+modulate = Color(0.8238249, 0.7698625, 0.7062913, 0.74100006)
+position = Vector2(-1024, -138)
+scale = Vector2(4, 3)
 texture = ExtResource("6_ft7qh")
 centered = false
 
@@ -179,7 +160,7 @@ texture = ExtResource("8_ev875")
 centered = false
 
 [node name="Soul" parent="World" unique_id=472843395 instance=ExtResource("3_2ey7n")]
-position = Vector2(1385.9999, 689.0001)
+position = Vector2(906, 852.00006)
 scale = Vector2(5, 5)
 max_speed = 600.0
 
@@ -188,37 +169,18 @@ position = Vector2(606, 1277)
 collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_rqmw3")
 
-[node name="1" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=1315085906]
-position = Vector2(329, -49.5)
-shape = SubResource("SegmentShape2D_rqmw3")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="World/RabbitCollisions" unique_id=771672018]
+position = Vector2(748, -28)
+build_mode = 1
+polygon = PackedVector2Array(-29, -9, -135, -30, -371, -88, -424, -90, -521, -78, -756, -20, -808, 2, -704, 7, -426, -46, -161, 26, -41, 70, 187, 175, 363, 219, 728, 10, 1198, -218, 1570, -446, 1542, -613, 1074, -348, 880, -203, 597, 19, 418, 97, 292, 67, 188, 48, 99, 30)
 
-[node name="2" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=1164641101]
-position = Vector2(-74, -348.625)
-shape = SubResource("RectangleShape2D_0n0hf")
-
-[node name="3" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=628643135]
-position = Vector2(177, -9)
-shape = SubResource("SegmentShape2D_0n0hf")
-
-[node name="4" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=1224530739]
-position = Vector2(772, -143.75)
-shape = SubResource("RectangleShape2D_rqmw3")
-
-[node name="5" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=1495832501]
-position = Vector2(932, 12.375)
-shape = SubResource("RectangleShape2D_j50d3")
-
-[node name="6" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=528488170]
-position = Vector2(1461.4922, 151)
-shape = SubResource("RectangleShape2D_uavpa")
-
-[node name="7" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=1981611993]
-position = Vector2(1919, -114)
-shape = SubResource("SegmentShape2D_3fi6q")
-
-[node name="9" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=73598940]
-position = Vector2(2120, -691)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=54839271]
+position = Vector2(-33.5, -332.5)
 shape = SubResource("RectangleShape2D_ev875")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=335112331]
+position = Vector2(2166, -704)
+shape = SubResource("RectangleShape2D_4x0qi")
 
 [node name="Rabbit" parent="World" unique_id=939119080 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
 position = Vector2(1206, 1131)
@@ -248,7 +210,6 @@ anim_fall = &"walk"
 [node name="Penguin" parent="World" unique_id=1184656643 node_paths=PackedStringArray("unlocks_on_interact") instance=ExtResource("4_e3xq8")]
 position = Vector2(580, 1330)
 outline_material = SubResource("ShaderMaterial_uavpa")
-initially_locked = true
 unlocks_on_interact = [NodePath("../Bird2"), NodePath("../Worm2")]
 
 [node name="PenguinAnimation" type="AnimatedSprite2D" parent="World/Penguin" unique_id=398472843]
@@ -359,7 +320,6 @@ centered = false
 [node name="Bird2" parent="World" unique_id=1086504584 instance=ExtResource("4_e3xq8")]
 position = Vector2(2833, 1175)
 outline_material = SubResource("ShaderMaterial_k3sg3")
-initially_locked = true
 
 [node name="AnimatedBird2" type="AnimatedSprite2D" parent="World/Bird2" unique_id=399127951]
 material = SubResource("ShaderMaterial_k3sg3")
@@ -408,7 +368,6 @@ metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 [node name="Worm2" parent="World" unique_id=674075264 instance=ExtResource("4_e3xq8")]
 position = Vector2(3470, 1209)
 outline_material = SubResource("ShaderMaterial_qv0ju")
-initially_locked = true
 
 [node name="AnimatedWorm" type="AnimatedSprite2D" parent="World/Worm2" unique_id=68833355]
 material = SubResource("ShaderMaterial_qv0ju")
@@ -476,8 +435,8 @@ visible = false
 position = Vector2(1481, 1088)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/CameraRegions/RegionA" unique_id=379642252]
+position = Vector2(-99, -150)
 shape = SubResource("RectangleShape2D_e1har")
-metadata/_edit_lock_ = true
 
 [node name="RegionB" type="Area2D" parent="World/CameraRegions" unique_id=1311709280]
 position = Vector2(1481, 1088)
@@ -536,7 +495,7 @@ color = Color(0, 0, 0, 0)
 position = Vector2(134, 1230)
 
 [node name="Marker2" type="Marker2D" parent="World/Markers" unique_id=1679573421]
-position = Vector2(2085, 935)
+position = Vector2(1312, 958)
 
 [node name="TutorialManager" type="Node" parent="." unique_id=169414830]
 unique_name_in_owner = true
