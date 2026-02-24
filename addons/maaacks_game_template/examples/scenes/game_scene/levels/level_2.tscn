@@ -8,7 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://j4n0vtfrpc6y" path="res://actors/actor.tscn" id="4_e3xq8"]
 [ext_resource type="Script" uid="uid://pr360oagdbm2" path="res://camera/camera.gd" id="5_e3xq8"]
 [ext_resource type="Script" uid="uid://sm71ksdoedxk" path="res://movement controller/movement_controller.gd" id="5_g4os0"]
-[ext_resource type="AudioStream" uid="uid://l3nm832shrq1" path="res://sound/field_theme_2.wav" id="6_ev875"]
+[ext_resource type="AudioStream" uid="uid://yfw5ye24tahl" path="res://sound/field_theme_2.wav" id="6_ev875"]
+[ext_resource type="Texture2D" uid="uid://cih28g5qo5l75" path="res://sprites/lvl2.png" id="6_ft7qh"]
 [ext_resource type="Script" uid="uid://cav2oeoljt2mr" path="res://animations/scripted_waypoint.gd" id="6_is4cv"]
 [ext_resource type="Script" uid="uid://c3oa53r66ubaw" path="res://animations/scripted_possession.gd" id="7_i7uqc"]
 [ext_resource type="Script" uid="uid://1aoiji5yh0sy" path="res://addons/maaacks_game_template/examples/scenes/game_scene/tutorial_manager.gd" id="7_j40lb"]
@@ -20,9 +21,11 @@
 [ext_resource type="Shader" uid="uid://blxghueacm816" path="res://actors/outline.gdshader" id="16_2kp3q"]
 [ext_resource type="SpriteFrames" uid="uid://budorixr36ru8" path="res://animations/penguin.tres" id="16_41mty"]
 [ext_resource type="SpriteFrames" uid="uid://cxk3qghvt5ylj" path="res://animations/snail2.tres" id="17_b1dij"]
-[ext_resource type="Texture2D" uid="uid://c77y4tlusuy8e" path="res://sprites/gear.png" id="17_y3fp6"]
 [ext_resource type="Texture2D" uid="uid://bsfbqlwrbaoke" path="res://sprites/snail2back.png" id="18_3fi6q"]
 [ext_resource type="SpriteFrames" uid="uid://ufupliay0il0" path="res://animations/bird2.tres" id="19_ft7qh"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ft7qh"]
+load_path = "res://.godot/imported/gear.png-f1499eaf819d29bbfe0512cdc07cc05c.ctex"
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rqmw3"]
 friction = 0.2
@@ -40,7 +43,7 @@ a = Vector2(-229, -41)
 b = Vector2(163, -128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rqmw3"]
-size = Vector2(71.0625, 261)
+size = Vector2(71.0625, 188.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j50d3"]
 size = Vector2(238.0625, 153.25)
@@ -137,7 +140,7 @@ grow_vertical = 0
 scale = Vector2(0.3, 0.3)
 focus_mode = 0
 theme = ExtResource("2_y3fp6")
-icon = ExtResource("17_y3fp6")
+icon = SubResource("CompressedTexture2D_ft7qh")
 flat = true
 script = ExtResource("4_ctwju")
 
@@ -163,6 +166,12 @@ color = Color(0.6211651, 0.7788169, 0.8266516, 0.6313726)
 [node name="World" type="Node2D" parent="." unique_id=1168974750 node_paths=PackedStringArray("camera_rig")]
 script = ExtResource("3_xbaqx")
 camera_rig = NodePath("CameraRig")
+
+[node name="Background2" type="Sprite2D" parent="World" unique_id=674211623]
+position = Vector2(-2035, -496)
+scale = Vector2(4.8, 3.2)
+texture = ExtResource("6_ft7qh")
+centered = false
 
 [node name="Background" type="Sprite2D" parent="World" unique_id=1713924707]
 scale = Vector2(0.958, 1)
@@ -192,7 +201,7 @@ position = Vector2(177, -9)
 shape = SubResource("SegmentShape2D_0n0hf")
 
 [node name="4" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=1224530739]
-position = Vector2(772, -180)
+position = Vector2(772, -143.75)
 shape = SubResource("RectangleShape2D_rqmw3")
 
 [node name="5" type="CollisionShape2D" parent="World/RabbitCollisions" unique_id=1495832501]
@@ -241,9 +250,6 @@ position = Vector2(580, 1330)
 outline_material = SubResource("ShaderMaterial_uavpa")
 initially_locked = true
 unlocks_on_interact = [NodePath("../Bird2"), NodePath("../Worm2")]
-override_prompt_transform = false
-prompt_position_override = Vector2(0, 0)
-prompt_scale_override = Vector2(1, 1)
 
 [node name="PenguinAnimation" type="AnimatedSprite2D" parent="World/Penguin" unique_id=398472843]
 material = SubResource("ShaderMaterial_uavpa")
@@ -291,9 +297,6 @@ motion_mode = 1
 outline_material = SubResource("ShaderMaterial_3fi6q")
 camera_return_mode = 2
 unlocks_on_interact = [null]
-override_prompt_transform = false
-prompt_position_override = Vector2(0, 0)
-prompt_scale_override = Vector2(1, 1)
 
 [node name="AnimationSnail" type="AnimatedSprite2D" parent="World/Snail2" unique_id=454934468]
 material = SubResource("ShaderMaterial_3fi6q")
@@ -357,9 +360,6 @@ centered = false
 position = Vector2(2833, 1175)
 outline_material = SubResource("ShaderMaterial_k3sg3")
 initially_locked = true
-override_prompt_transform = false
-prompt_position_override = Vector2(0, 0)
-prompt_scale_override = Vector2(1, 1)
 
 [node name="AnimatedBird2" type="AnimatedSprite2D" parent="World/Bird2" unique_id=399127951]
 material = SubResource("ShaderMaterial_k3sg3")
@@ -409,9 +409,6 @@ metadata/_custom_type_script = "uid://c3oa53r66ubaw"
 position = Vector2(3470, 1209)
 outline_material = SubResource("ShaderMaterial_qv0ju")
 initially_locked = true
-override_prompt_transform = false
-prompt_position_override = Vector2(0, 0)
-prompt_scale_override = Vector2(1, 1)
 
 [node name="AnimatedWorm" type="AnimatedSprite2D" parent="World/Worm2" unique_id=68833355]
 material = SubResource("ShaderMaterial_qv0ju")

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://wm41ivypfmq1"]
+
+[ext_resource type="Script" uid="uid://cjg5wcy1k8l8l" path="res://world/prompt_sign.gd" id="1_fr7ko"]
+[ext_resource type="Theme" uid="uid://cc7juu78cpxfb" path="res://addons/maaacks_game_template/examples/resources/themes/expedition.tres" id="2_7qxfd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8j1m"]
+
+[node name="PromptSign" type="Area2D" unique_id=1154474664]
+script = ExtResource("1_fr7ko")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=780487228]
+shape = SubResource("RectangleShape2D_r8j1m")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=198727729]
+offset_right = 239.0
+offset_bottom = 92.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=482643433]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer" unique_id=250481868]
+layout_mode = 2
+theme = ExtResource("2_7qxfd")
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 5

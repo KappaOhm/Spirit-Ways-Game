@@ -12,22 +12,29 @@ shader_parameter/samples = 24
 shader_parameter/max_outline_size = 6.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rs0au"]
-radius = 12.790699
-height = 25.581398
+radius = 6.5843716
+height = 13.168743
 
 [node name="ActorBody" type="CharacterBody2D" unique_id=939119080]
 collision_mask = 2
 script = ExtResource("1_y4hdp")
 outline_thickness_on_hover = 80.0
-override_prompt_transform = null
-prompt_position_override = null
-prompt_scale_override = null
+outline_material = SubResource("ShaderMaterial_k3sg3")
+
+[node name="HoverArea" type="Area2D" parent="." unique_id=1366400641]
+position = Vector2(-1, -1)
+scale = Vector2(3.8191972, 2.8399987)
+
+[node name="HoverCollision" type="CollisionShape2D" parent="HoverArea" unique_id=1813986499]
+position = Vector2(0.5236703, -3.1690154)
+scale = Vector2(1.7966667, 2.1458824)
+shape = SubResource("CapsuleShape2D_rs0au")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1629444240]
 material = SubResource("ShaderMaterial_k3sg3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=893400231]
-position = Vector2(0, 3.000001)
+position = Vector2(0.99999994, 11)
 scale = Vector2(1.7199998, 1.8399993)
 shape = SubResource("CapsuleShape2D_rs0au")
 
@@ -35,11 +42,3 @@ shape = SubResource("CapsuleShape2D_rs0au")
 modulate = Color(1, 1, 1, 0)
 position = Vector2(0, -78)
 texture = ExtResource("5_qk0bj")
-
-[node name="HoverArea" type="Area2D" parent="." unique_id=1366400641]
-
-[node name="HoverCollision" type="CollisionShape2D" parent="HoverArea" unique_id=1813986499]
-position = Vector2(1, 1.000001)
-scale = Vector2(1.7966667, 2.1458824)
-shape = SubResource("CapsuleShape2D_rs0au")
-metadata/_edit_lock_ = true
